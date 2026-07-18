@@ -1,0 +1,67 @@
+# Resource Guide: Images, Icons, Components, and Motion
+
+Last reviewed: July 17, 2026
+
+Use fewer, better-chosen assets. A consistent icon family, a few purposeful photos, and real app content usually look more professional than a page full of unrelated visual effects.
+
+## The safe default
+
+1. Start with no external image. Good layout, hierarchy, and wording come first.
+2. Add a photo or illustration only if it explains the content, sets a relevant mood, or makes an empty state easier to understand.
+3. Use **one icon family** in an app. The default is [Lucide](https://lucide.dev/).
+4. Record every external item in the project’s `ASSET-SOURCES.md`: page URL, creator, license, download date, where it appears, and any required credit.
+5. Recheck the source’s license before publishing. This guide is practical help, not legal advice.
+
+## Recommended sources
+
+| Need | Recommended source | Cost starting point | Best for | Important licensing / handoff note |
+| --- | --- | --- | --- |
+| Real photography | [Unsplash](https://unsplash.com/) | Free | Editorial-feeling hero or context photos. | The [Unsplash License](https://unsplash.com/license) permits broad free commercial and non-commercial use, but do not resell an unmodified image or use it to build a competing image service. Credit is appreciated. Record the photo and photographer anyway. |
+| Real photography or video | [Pexels](https://www.pexels.com/) | Free | Diverse stock photos and short video. | Use the [Pexels License information](https://help.pexels.com/hc/en-us/articles/360042295174-What-is-the-license-of-the-photos-and-videos-on-Pexels). Confirm the individual asset and avoid using recognizable people to imply an endorsement. |
+| Friendly illustrations | [unDraw](https://undraw.co/illustrations) | Free | Empty states, onboarding context, and simple explanatory moments. | Check the current [unDraw license](https://undraw.co/license) before use. Recolor to the app’s palette and use sparingly so the app does not feel generic. |
+| Premium-style illustrations | [Icons8 Ouch](https://icons8.com/illustrations) | Free with attribution; paid options exist | When a custom-looking illustration is truly useful. | The exact asset and account level determine attribution and other terms. Read the [Icons8 license](https://icons8.com/license) before download, record the creator/source, and do not remove required credit. |
+| Interface icons | [Lucide](https://lucide.dev/) | Free, open source | Buttons, navigation, status, and utility actions. | Use one Lucide style and pair unfamiliar icons with a text label. See its [ISC license](https://github.com/lucide-icons/lucide/blob/main/LICENSE). |
+| Small purposeful animation | [LottieFiles](https://lottiefiles.com/) | Free and paid items | A successful save, a lightweight empty state, or explaining a transition. | Check the license on the exact animation and its [terms](https://lottiefiles.com/terms). Respect reduced-motion settings; never make animation the only way to understand something. |
+| Code-driven motion | [Motion](https://motion.dev/) | Free/open-source core; services may vary | Small transitions that clarify state or hierarchy. | Use only when it communicates a change. Follow its current [license](https://github.com/motiondivision/motion/blob/main/LICENSE.md) and keep an accessible reduced-motion fallback. |
+| Interface building blocks | [shadcn/ui](https://ui.shadcn.com/) | Free, open source | React/Next.js app foundations. | Start with its documented components and [blocks](https://ui.shadcn.com/blocks), then make them match the project’s tokens. Review copied code like any other dependency. |
+| Carefully selected finishing component | [21st.dev](https://21st.dev/) | Limited free access; membership options | One special interaction after the main system is solid. | Not the default. Check the exact component and [terms](https://21st.dev/terms); do not scrape or redistribute marketplace content. |
+| Pattern research | [Mobbin](https://mobbin.com/) | Browsing options vary | Seeing how established apps arrange a familiar task. | Learn the pattern, then create original content, layout, and styling. Do not copy screenshots, branding, or protected assets. |
+
+## A practical image choice guide
+
+Choose a **photo** when the person, place, product, or emotion is specific and real. A community event, local food, trip, or real customer story often benefits from photography.
+
+Choose an **illustration** when the idea is abstract or when no real image is needed: a first empty inbox, a missing search result, a completed setup step. Do not use an illustration merely to fill blank space.
+
+Choose an **icon** when the action is common and compact: search, close, settings, share, edit. Put a written label beside the icon when there is any chance it could be misread.
+
+Choose **no visual asset** when a simple heading, example, input, and button would make the next step clearer.
+
+## The asset handoff checklist
+
+When telling Codex, Claude, or Antigravity to use an asset, give the agent:
+
+- The exact source page, not a search-result page.
+- The reason this asset belongs in the screen.
+- The required crop, focal point, and placement.
+- The creator and license summary.
+- The accessible description if the asset conveys information.
+- A confirmation that it was added to `ASSET-SOURCES.md`.
+
+Example:
+
+```text
+Use this photo only in the event-detail header. Crop it wide with the subject on
+the right so text can sit safely on the left. It is decorative, so use empty alt
+text. Record its source URL, photographer, Unsplash License, and today’s date in
+ASSET-SOURCES.md. Do not reuse it elsewhere in the app.
+```
+
+## Avoid these common problems
+
+- Mixing outlined, filled, hand-drawn, and 3-D icon styles in one app.
+- Choosing visual assets before the important information and action are clear.
+- Using a trendy animation, gradient, or glass effect as a substitute for hierarchy.
+- Showing a stock photo of a person that could imply they endorse the app or service.
+- Copying a competitor’s distinctive screen, wording, brand, image, or component exactly.
+- Treating a “free” asset as license-free. Save the source and license evidence when it is used.

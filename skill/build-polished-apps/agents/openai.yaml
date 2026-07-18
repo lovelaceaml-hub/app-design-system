@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Polished Apps"
+  short_description: "Design clear, modern, accessible app interfaces"
+  default_prompt: "Use $build-polished-apps to design and verify a polished, intuitive app interface."

@@ -1,0 +1,26 @@
+# Usability and Accessibility Quality Gate
+
+## First-use design
+
+Make the next step obvious without an explanation. Use familiar language, visible labels, sensible defaults, progressive disclosure, immediate feedback, and recovery/Undo for consequential actions. Make important controls available by pointer, keyboard, and plain text—not by color, hover, icon-only controls, gestures, or remembered instructions.
+
+## WCAG 2.2 AA baseline
+
+Verify keyboard completion, visible focus, semantic headings and landmarks, labels/instructions, readable error messages, text zoom/reflow, contrast, target size, and alternatives to dragging or complex gestures. Use automated scanning to find issues, then inspect real interactions manually.
+
+## Playwright development-only harness
+
+Add Playwright and `@axe-core/playwright` as development dependencies only. Cover:
+
+- Critical user journeys on desktop and a narrow phone viewport.
+- Screenshots for stable visual regression checks.
+- Axe scans of key states.
+- Tab/focus order, Escape/Enter behavior, dialog focus restoration, and no-mouse completion.
+- Empty, loading, error, success, long-content, and narrow-screen states.
+
+Do not claim that axe or a passing test suite proves usability or accessibility. Record both automated and manual evidence in `UI-QUALITY-REPORT.md`.
+
+## No-instructions test
+
+Give a first-time user a realistic goal without telling them how to use the app. Record completion, elapsed time, wrong turns, hesitation, false completion, errors, and confidence. Use Anthony plus one unfamiliar tester for a personal app; use 5–8 representative first-time users for shared/public work. Fix recurring blockers before release.
+
