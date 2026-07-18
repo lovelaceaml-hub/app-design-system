@@ -5,10 +5,10 @@ This project is a reusable operating system for design decisions. It helps an ag
 ## What is inside this project
 
 - `skill/build-polished-apps/` is the instruction set used by Codex, Claude, and Antigravity when they create, redesign, or review an interface.
-- `starter-kit/` contains neutral design tokens, accessible reusable interface examples, and a responsive gallery. It has two tracks: lightweight vanilla JavaScript/Firebase projects and React/Next.js projects.
-- `templates/` contains the five project contracts: product brief, user journeys, design record, asset sources, and quality report.
+- `starter-kit/` contains neutral design tokens, accessible reusable interface examples, and a responsive framework-free gallery.
+- `skill/build-polished-apps/assets/project-contracts/` contains the five project contracts: product brief, user journeys, design record, asset sources, and quality report.
 - `docs/` contains the guides Anthony reads: the user manual, setup guide, creation guide, research guide, and resource guide.
-- `quality-harness/` is development-only browser testing support. It does not ship in a lightweight production app.
+- `tests/` and `playwright.config.js` are the development-only browser quality harness. They do not ship in a lightweight production app.
 
 ## The flow an agent must follow
 

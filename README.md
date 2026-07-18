@@ -19,6 +19,8 @@ A shared system for helping Codex, Claude, and Antigravity create app interfaces
 - `tests/` — desktop, mobile, accessibility, keyboard, journey, and screenshot checks.
 - `docs/` — Anthony's handbook, setup instructions, research, and resource guide.
 
+The completed starter-kit verification is recorded in [UI Quality Report](docs/UI-QUALITY-REPORT.md). The current tool and asset recommendations are in the [Research Guide](docs/RESEARCH-GUIDE.md) and [Resource Guide](docs/RESOURCE-GUIDE.md).
+
 ## The workflow
 
 1. Define who the app is for and their first successful moment.

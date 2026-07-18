@@ -27,6 +27,8 @@ That is the app's *first successful moment*. It tells the design agent what to o
 
 People make quick guesses from labels, placement, feedback, and patterns they already know. A good interface rewards those guesses.
 
+These rules draw on [Nielsen Norman Group’s usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), especially visibility of system status, matching real-world language, user control, consistency, error prevention, and recognition rather than recall. They also follow [Apple’s onboarding guidance](https://developer.apple.com/design/human-interface-guidelines/onboarding): let people learn by doing, keep help optional and contextual, and delay nonessential setup until it is needed. [GOV.UK’s service standard](https://www.gov.uk/service-manual/service-standard/point-4-make-the-service-simple-to-use) reinforces the central test—people should succeed the first time with minimal help.
+
 - Put one dominant, clearly worded action on each screen. “Add appointment” is clearer than a plus icon with no label.
 - Put information in the order someone needs it. Show the next decision before optional settings.
 - Use familiar controls for familiar jobs: buttons for actions, text fields for text, checkboxes for multiple choices, radios for one choice, and links for navigation.
@@ -116,6 +118,9 @@ write production code until I approve one direction.
 - [W3C: Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/)
 - [W3C: What’s new in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
 - [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing)
+- [Nielsen Norman Group: 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
+- [Apple: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding)
+- [GOV.UK: Make the service simple to use](https://www.gov.uk/service-manual/service-standard/point-4-make-the-service-simple-to-use)
 - [Anthropic: Introducing Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs)
 - [Google Developers Blog: Introducing Stitch](https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/)
 - [Figma: MCP server introduction](https://developers.figma.com/docs/figma-mcp-server/)

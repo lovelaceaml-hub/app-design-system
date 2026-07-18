@@ -4,7 +4,7 @@
   "private": true,
   "description": "Anthony's shared workflow, skill, and starter kit for polished, intuitive app interfaces.",
   "scripts": {
-    "preview": "python3 -m http.server 4173 --directory starter-kit",
+    "preview": "python3 -m http.server 43917 --directory starter-kit",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:update-screenshots": "playwright test --update-snapshots"
@@ -14,4 +14,3 @@
     "@playwright/test": "^1.55.0"
   }
 }
-
