@@ -2,7 +2,7 @@ const { defineConfig, devices } = require("@playwright/test");
 
 module.exports = defineConfig({
   testDir: "./tests",
-  testIgnore: ["**/design-fidelity-tool.test.mjs"],
+  testIgnore: ["**/*.test.mjs"],
   outputDir: "test-results",
   forbidOnly: true,
   retries: 0,

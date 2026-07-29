@@ -19,10 +19,11 @@ That is the app's *first successful moment*. It tells the design agent what to o
 1. **Write the product brief.** Name the people using the app, their first successful moment, their three main tasks, what could go wrong, and what the app will not do yet.
 2. **Build an art direction.** Use a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. Do not begin with a vague trend name such as “modern” or “make it glassmorphism.”
 3. **Explore three structural directions.** Use the browser direction lab, Claude Design, Stitch, or Figma to make three complete directions for the main task. Require differences on at least four axes and a silhouette test. Compare clarity and fit, not just which screenshot is prettiest.
-4. **Complete one clickable journey.** Before building the full app, make the main path work from beginning to end. Include its empty, loading, error, and success moments, and check it on a narrow phone screen.
-5. **Build with shared rules.** Codex or Claude implements the approved concept, composition, tokens, and components without falling back to framework defaults.
-6. **Run the human-craft pass.** Review full-size phone and desktop screenshots for type, line breaks, rhythm, optical alignment, purposeful containers, realistic content, and platform behavior. Name three details that show product-specific care.
-7. **Test the actual experience.** Run automated checks, then give a first-time person one realistic goal without explaining the interface. Fix what blocks, confuses, or delays them.
+4. **Audition external material deliberately.** After the concept exists, compare at most three purpose-fit component, icon, image, font, or motion candidates inside the real phone and desktop composition. Reject anything with unclear terms, weak accessibility, unjustified dependencies, or generic template character.
+5. **Complete one clickable journey.** Before building the full app, make the main path work from beginning to end. Include its empty, loading, error, and success moments, and check it on a narrow phone screen.
+6. **Build with shared rules.** Codex or Claude implements the approved concept, composition, tokens, components, and reviewed assets without falling back to framework defaults.
+7. **Run the human-craft pass.** Review full-size phone and desktop screenshots for type, line breaks, rhythm, optical alignment, purposeful containers, realistic content, motion, and platform behavior. Name three details that show product-specific care.
+8. **Test the actual experience.** Run automated checks, then give a first-time person one realistic goal without explaining the interface. Fix what blocks, confuses, or delays them.
 
 ## What makes an interface easy without instructions
 
@@ -98,6 +99,7 @@ For a personal/internal app, Anthony and one person unfamiliar with the app are 
 | Google Stitch | Explore prompt- or image-based UI directions, especially in a Google/Antigravity workflow. | Optional alternative to Claude Design. |
 | Figma Starter + Figma MCP | Optionally preserve the approved journey, variables, components, and layouts for a team or long-lived handoff. | Skip it for normal solo work; explore locally first and add it only when a durable shared source of truth has clear value. |
 | Codex or Claude | Turn the approved design and project rules into working, accessible code. | Use for implementation and review. |
+| Shared external asset system | Search 21st.dev and the reviewed free-first source catalog for selective components, icons, imagery, fonts, and motion. | Use only after art direction exists; customize, license-check, test, and include the selection in fidelity evidence. |
 | Antigravity or another independent agent | Browser-test and critique the result without the builder’s assumptions. | Use as a second set of eyes before handoff. |
 
 Anthropic describes [Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs) as a research-preview visual-work tool. Google describes [Stitch](https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/) as an experiment for generating UI designs and front-end code from prompts or images. Figma’s [MCP documentation](https://developers.figma.com/docs/figma-mcp-server/) explains that it passes structured design context to agents; it is not a magic one-click conversion to perfect final code.

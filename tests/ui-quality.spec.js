@@ -13,9 +13,12 @@ test("the primary journey is understandable and interactive", async ({ page }) =
   await expect(page).toHaveTitle(/Quiet Current/i);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   const form = page.locator("[data-example-form]");
-  await form.getByRole("textbox", { name: /project name/i }).fill("Prepare weekly schedule");
-  await form.getByRole("button", { name: /continue/i }).click();
-  await expect(page.locator(".toast")).toContainText(/saved/i);
+  const projectName = form.getByRole("textbox", { name: /project name/i });
+  await projectName.fill("Prepare weekly schedule");
+  await Promise.all([
+    expect(page.locator(".toast")).toContainText(/saved/i),
+    projectName.press("Enter"),
+  ]);
 });
 
 test("the page has no automatically detectable accessibility violations", async ({ page }) => {

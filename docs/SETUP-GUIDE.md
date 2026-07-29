@@ -36,6 +36,36 @@ npm run design:review
 
 Anthony does not need to run them. Codex or Claude owns the setup and verification.
 
+## External assets and motion shared by Claude and Codex
+
+The reviewed 21st.dev connector is installed once at:
+
+```text
+/Users/anthony/.local/bin/21st
+```
+
+Claude and Codex share its sign-in from `~/.config/21st`, so Anthony signs in once rather than configuring every project. The token stays local and must never be printed, copied into a prompt, committed, or stored in an app.
+
+After sign-in, agents can use:
+
+```text
+21st whoami
+21st usage
+21st search "calm animated task confirmation" --type component
+```
+
+Search is free; free component-code retrieval has a current allowance. The agents search first and retrieve only a candidate that fits the product. If the allowance is unavailable, they continue with React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, Google Fonts, or a project-owned implementation rather than buying a plan.
+
+The shared source catalog is `skill/build-polished-apps/assets/external-assets/source-catalog.json`. Claude and Codex must:
+
+1. Start with the app’s product concept, not an external template.
+2. Audition no more than three relevant assets inside the real phone and desktop screen.
+3. Check the exact license, dependencies, network behavior, accessibility, and performance.
+4. Record the selected item in `ASSET-SOURCES.md`.
+5. Include its normal and reduced-motion behavior in the approved design and fidelity evidence.
+
+The connector is read-only by default. Agents may search and retrieve, but never publish, edit, delete, submit, change a profile, use paid generation, or spend credits without Anthony’s explicit request.
+
 ## Option A: Claude Design — the default visual workspace when available
 
 Claude Design is the preferred visual exploration tool in this system when it is already available in your Claude account. Anthropic lists it as a research preview for certain paid Claude plans, so do not purchase a plan just to follow this guide. See [Anthropic’s Claude Design announcement](https://www.anthropic.com/news/claude-design-anthropic-labs).
@@ -122,3 +152,7 @@ Then restart Claude Code, type `/mcp`, select **figma**, and follow the sign-in 
 **The design looks like a generic AI dashboard.** Ask the agent to run the distinctiveness test, name three anti-goals, replace fake content, remove unjustified cards/effects, and make the three directions differ on at least four axes.
 
 **A design is pretty on desktop but fails on phone.** Treat the phone version as unfinished. Ask the agent to rebuild the hierarchy for narrow screens instead of simply shrinking the desktop layout.
+
+**21st says “Not logged in.”** Run `21st login`, complete the free browser sign-in, and return to the agent. This is the only account step; do not paste the saved token into chat.
+
+**An animated component looks impressive but makes the app harder to use.** Remove it or replace it with a quieter transition. Motion must explain change, confirm feedback, direct attention, or express one restrained signature moment while preserving a reduced-motion equivalent.

@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-07-29",
+  "policy": {
+    "cost": "free-first",
+    "externalWrites": "explicit-request-only",
+    "paidGeneration": "never-without-Anthony-approval",
+    "licenseCheck": "required-per-shipped-asset",
+    "sourceRecord": "docs/ASSET-SOURCES.md",
+    "motionRule": "must-improve-comprehension-feedback-or-character-without-blocking-the-task"
+  },
+  "sources": [
+    {
+      "id": "21st-dev",
+      "name": "21st.dev",
+      "categories": ["react-components", "themes", "templates", "svg-logos"],
+      "platforms": ["web", "react"],
+      "url": "https://21st.dev/",
+      "currentTermsUrl": "https://21st.dev/terms",
+      "pricingUrl": "https://21st.dev/pricing",
+      "access": "21st search",
+      "cost": "search-free-component-code-metered",
+      "licenseMode": "verify-each-component-and-dependency",
+      "shipRule": "Use the official CLI rather than scraping. Retrieve only after visual fit is established, verify the exact item license and dependencies, and never reuse marketplace previews, media, or metadata as product assets. If redistributing a marketplace component outside 21st, preserve a clear visible link to its original 21st component page."
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "categories": ["animated-react-components", "backgrounds", "text-effects"],
+      "platforms": ["web", "react"],
+      "url": "https://reactbits.dev/",
+      "currentTermsUrl": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+      "access": "website-or-shadcn-registry",
+      "cost": "free",
+      "licenseMode": "MIT-plus-Commons-Clause",
+      "shipRule": "May use, copy, modify, publish, and distribute components only as part of an application, website, or product. Preserve the copyright and permission notice. Do not sell, sublicense, or redistribute the components themselves, whether alone, in a bundle, or as a port."
+    },
+    {
+      "id": "motion-primitives",
+      "name": "Motion Primitives",
+      "categories": ["animated-react-components", "transitions", "microinteractions"],
+      "platforms": ["web", "react"],
+      "url": "https://motion-primitives.com/",
+      "currentTermsUrl": "https://github.com/ibelick/motion-primitives",
+      "access": "website-copy-source",
+      "cost": "free",
+      "licenseMode": "MIT",
+      "shipRule": "Use for purposeful interaction feedback; preserve semantics and provide an equivalent reduced-motion state."
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "categories": ["animation-library", "gestures", "layout-transitions"],
+      "platforms": ["web", "react", "vue"],
+      "url": "https://motion.dev/",
+      "currentTermsUrl": "https://github.com/motiondivision/motion/blob/main/LICENSE.md",
+      "access": "package-and-official-examples",
+      "cost": "free",
+      "licenseMode": "MIT",
+      "shipRule": "Prefer small project-owned motion recipes over importing large decorative examples; test keyboard, touch, and reduced motion."
+    },
+    {
+      "id": "iconify",
+      "name": "Iconify",
+      "categories": ["icons", "svg"],
+      "platforms": ["web", "mobile", "desktop"],
+      "url": "https://iconify.design/",
+      "currentTermsUrl": "https://iconify.design/docs/icons/icon-set-basics.html",
+      "access": "website-api-or-package",
+      "cost": "free",
+      "licenseMode": "license-varies-by-icon-set",
+      "shipRule": "Choose one coherent icon family, record that family’s license, and vendor only the icons the app uses."
+    },
+    {
+      "id": "lottiefiles",
+      "name": "LottieFiles",
+      "categories": ["animated-illustrations", "success-states", "onboarding-motion"],
+      "platforms": ["web", "ios", "android", "desktop"],
+      "url": "https://lottiefiles.com/",
+      "currentTermsUrl": "https://help.lottiefiles.com/animation-licensing-basics-",
+      "access": "website-download",
+      "cost": "free-public-library-with-current-limits",
+      "licenseMode": "verify-the-specific-animation-page",
+      "shipRule": "Use only a specifically licensed public animation or project-owned animation; save its source page and license evidence and never redistribute the standalone file."
+    },
+    {
+      "id": "undraw",
+      "name": "unDraw",
+      "categories": ["illustrations", "empty-states", "editorial-svg"],
+      "platforms": ["web", "mobile", "desktop"],
+      "url": "https://undraw.co/illustrations",
+      "currentTermsUrl": "https://undraw.co/license",
+      "access": "manual-website-selection",
+      "cost": "free",
+      "licenseMode": "unDraw-license",
+      "shipRule": "Use individual illustrations in the product; do not scrape, bulk-download, train models on, redistribute, or build an automated integration around the collection."
+    },
+    {
+      "id": "pexels",
+      "name": "Pexels",
+      "categories": ["photography", "video"],
+      "platforms": ["web", "mobile", "desktop"],
+      "url": "https://www.pexels.com/",
+      "currentTermsUrl": "https://www.pexels.com/license/",
+      "access": "manual-website-selection",
+      "cost": "free",
+      "licenseMode": "Pexels-license",
+      "shipRule": "Use only when real imagery supports the task or art direction; record the creator and exact asset page and verify prohibited uses."
+    },
+    {
+      "id": "unsplash",
+      "name": "Unsplash",
+      "categories": ["editorial-photography"],
+      "platforms": ["web", "mobile", "desktop"],
+      "url": "https://unsplash.com/",
+      "currentTermsUrl": "https://unsplash.com/license",
+      "access": "manual-website-selection",
+      "cost": "free",
+      "licenseMode": "Unsplash-license",
+      "shipRule": "Use only when photography has a product-specific purpose; retain the creator and source URL and recheck the current restrictions."
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "categories": ["typography", "variable-fonts"],
+      "platforms": ["web", "mobile", "desktop"],
+      "url": "https://fonts.google.com/",
+      "currentTermsUrl": "https://developers.google.com/fonts/faq",
+      "access": "website-or-package",
+      "cost": "free",
+      "licenseMode": "verify-the-specific-font-license",
+      "shipRule": "Prefer self-hosting the smallest required files, record the family and license, provide robust fallbacks, and verify production loading."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 interface:
   display_name: "Build Polished Apps"
-  short_description: "Build distinctive apps that match their approved design"
-  default_prompt: "Use $build-polished-apps to create a product-specific, human-crafted app interface and enforce the permanent design-to-build fidelity gate."
+  short_description: "Build distinctive apps with reviewed assets and fidelity"
+  default_prompt: "Use $build-polished-apps to create a product-specific, human-crafted app interface, selectively discover reviewed external assets and motion, and enforce the permanent design-to-build fidelity gate."

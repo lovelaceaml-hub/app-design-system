@@ -27,6 +27,16 @@ Do not build production code until I approve one.
 
 See the [Fresh Design Playbook](FRESH-DESIGN-PLAYBOOK.md) when you want the full two-minute version.
 
+## Asking for refined external assets and motion
+
+Claude and Codex now share a reviewed external source catalog. You do not need to find or download assets yourself. Say:
+
+> Use the external asset system. Show me up to three purpose-fit component, icon, illustration, type, or motion candidates inside the actual design—not as isolated demos.
+
+The agent searches sources appropriate to the app, checks the exact license and dependencies, customizes the selected work, tests phone/desktop and reduced motion, and records it in `ASSET-SOURCES.md`. An external component cannot become the app’s identity or override the approved design.
+
+The free-first sources include 21st.dev, React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. The agent may search and retrieve from 21st.dev, but paid generation and publishing are not part of this permission.
+
 ## How to approve a design
 
 Ask to see the complete main journey before production work starts. It must show:
@@ -132,5 +142,6 @@ For a personal app, Anthony plus one unfamiliar person is the minimum. For a pub
 - If three options are only color variations, ask for the silhouette test and start the direction step again.
 - Ask what three details show a person cared about this exact product; color, radius, and shadow do not count by themselves.
 - A visual effect earns its place only when it makes content, grouping, feedback, or change easier to understand.
+- External assets must have a specific product job, recorded source and license, deliberate customization, and a usable static or reduced-motion state.
 
 For church-related apps, keep the established rule: professional and minimal; no cross/church imagery and no emoji in the interface unless Anthony specifically changes that decision.

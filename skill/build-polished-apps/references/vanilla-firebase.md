@@ -9,6 +9,7 @@ Use this recipe for lightweight HTML/CSS/JavaScript and Firebase apps. Keep prod
 - Use native `<button>`, `<input>`, `<select>`, `<dialog>`, and form submission where they fit. Associate every control with a visible label; use `aria-live` for concise async status.
 - Keep DOM updates focused. Restore focus after dialogs and destructive confirmations; preserve user input after recoverable errors.
 - Support narrow screens first; use fluid widths, readable line length, and breakpoints based on content failure rather than device names.
+- Use the external asset system for icons, imagery, fonts, or illustrative motion, but do not import a React component library into a buildless app. Prefer project-owned CSS, Web Animations, SVG, or a specifically licensed Lottie asset.
 
 ## Firebase states
 
@@ -16,4 +17,4 @@ Model loading, empty, ready, error, saving, and saved explicitly. Do not leave a
 
 ## Quality
 
-Add Playwright, axe, and the fidelity package only as development dependencies. Serve the static app locally for tests; do not introduce a production runtime or bundler solely for QA. Use baked fictional fixture data or intercepted Firebase responses so reference captures never read or write production. See `design-fidelity.md` and `usability-accessibility-qa.md`.
+Add Playwright, axe, and the fidelity package only as development dependencies. Serve the static app locally for tests; do not introduce a production runtime or bundler solely for QA. Use baked fictional fixture data or intercepted Firebase responses so reference captures never read or write production. Test external files locally and in production, reduced motion, keyboard/touch equivalence, network failure, and phone performance. See `external-asset-system.md`, `design-fidelity.md`, and `usability-accessibility-qa.md`.

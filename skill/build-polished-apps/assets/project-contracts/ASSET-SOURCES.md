@@ -1,13 +1,25 @@
 # Asset Sources
 
-Record an entry before shipping each external asset.
+Copy the complete section below for every external asset, component, font, animation, icon, illustration, photo, sound, or code-derived visual. Complete it before the item enters an approved design reference. Do not combine multiple external items into one record, and do not add an item whose terms are unclear.
 
-| Asset | Source URL | Creator | License / terms checked | Download date | In-app use | Attribution required / supplied |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | |
+## Asset record — [name]
 
-## Notes
+- **Exact item or code version:**
+- **Source page:**
+- **Creator:**
+- **Current license or terms:**
+- **Checked date:**
+- **Copyright or permission notice preserved:**
+- **Local project path:**
+- **In-app job:**
+- **Modifications made to fit the product:**
+- **Attribution required and supplied:**
+- **Motion fallback:** Static or reduced-motion behavior and how it preserves meaning.
+- **Accessibility review:** Keyboard, touch, semantics, contrast, flashing, and assistive-technology notes.
+- **Dependency / privacy review:** Added packages, network calls, tracking removed, file size, and production-hosting plan.
+- **Phone and desktop behavior:**
+- **Approved fidelity case containing the asset:**
+- **Downloaded source or license snapshot:**
+- **Approval or documented exception:**
 
-- Do not add an asset whose terms are unclear.
-- Keep licenses, attribution text, and original source links available with the project.
-
+Keep licenses, attribution text, original source links, and evidence with the private project.

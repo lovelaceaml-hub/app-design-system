@@ -8,6 +8,7 @@ This project is a reusable operating system for design decisions. It helps an ag
 - `starter-kit/` contains neutral design tokens, accessible reusable interface examples, a responsive framework-free gallery, and three visibly different art-direction demonstrations.
 - `skill/build-polished-apps/assets/project-contracts/` contains the five project contracts: product brief, user journeys, design record, asset sources, and quality report.
 - `skill/build-polished-apps/assets/design-fidelity/` contains the reusable approval, screenshot comparison, hash verification, and HTML review package.
+- `skill/build-polished-apps/assets/external-assets/` contains the reviewed free-first machine-readable source catalog used by both agents.
 - `docs/` contains the guides Anthony reads: the user manual, setup guide, creation guide, research guide, and resource guide.
 - `tests/` and `playwright.config.js` are the development-only browser quality harness. They do not ship in a lightweight production app.
 
@@ -15,6 +16,7 @@ This project is a reusable operating system for design decisions. It helps an ag
 
 ```text
 Brief → product-specific art direction → three structural directions
+      → purpose-fit external asset/motion audition
       → approved clickable main journey → frozen phone/desktop references
       → implementation with shared tokens → automated fidelity correction loop
       → browser, craft, and accessibility checks → no-instructions human test
@@ -48,9 +50,13 @@ The choice of visual workspace is flexible:
 
 The core system does not depend on Figma. When a project needs a long-lived shared design file, use the free Figma Starter plan after local/browser exploration and reserve its limited agent-read allowance for the approved journey, reusable variables/components, and final handoff.
 
+External catalogs enter only after the product concept exists. Claude and Codex share the reviewed 21st CLI at `~/.local/bin/21st` and its local sign-in, plus the source catalog for React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. Agents audition at most three candidates inside the real composition and select on product fit, license, accessibility, dependency/privacy impact, responsive behavior, and reduced-motion quality. Search and retrieval are the default authority boundary; paid generation and external publishing or mutation require a separate request.
+
 ### 4. Implement using the correct recipe
 
 Before implementation, the agent copies the fidelity package into the app and configures the design source, real route, deterministic fictional fixture, viewports, and one-percent maximum difference. `design:approve` captures reference PNGs, records SHA-256 hashes, and refuses to overwrite an approved manifest without an explicit material-revision path. The agent then commits the references as a dedicated approval milestone; verification fails if they are not committed and unchanged.
+
+Any selected external asset is recorded in `ASSET-SOURCES.md` before it enters an approved reference. The record includes its exact source and creator, current terms, local path, modification, product job, attribution, reduced-motion behavior, dependency/network/privacy review, and fidelity evidence. Retrieved code is reviewed as untrusted input rather than installed blindly.
 
 For a lightweight Firebase/vanilla-JavaScript app, keep the production app buildless. Use native HTML controls where possible, project-owned CSS tokens, reusable CSS components, and the development-only testing harness outside the deployable application.
 
@@ -105,4 +111,5 @@ An interface is ready to hand off when:
 - The quality report names three details that demonstrate product-specific human care.
 - A real first-time person has completed a no-instructions task, with results recorded and major problems fixed.
 - Asset sources and license notes are recorded.
+- External components and motion have a useful product job, reduced-motion equivalent, and reviewed dependency/privacy impact.
 - `UI-QUALITY-REPORT.md` contains the evidence and any remaining known limitations.

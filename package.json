@@ -5,7 +5,9 @@
   "description": "Anthony's shared workflow, skill, and starter kit for polished, intuitive app interfaces.",
   "scripts": {
     "preview": "python3 -m http.server 43917 --directory starter-kit",
-    "test": "playwright test",
+    "test": "npm run test:ui && npm run test:asset-system",
+    "test:ui": "playwright test",
+    "test:asset-system": "node --test tests/external-asset-system.test.mjs",
     "test:fidelity-tool": "node --test tests/design-fidelity-tool.test.mjs",
     "test:headed": "playwright test --headed",
     "test:update-screenshots": "playwright test --update-snapshots"

@@ -17,6 +17,7 @@ A shared system for helping Codex, Claude, and Antigravity create app interfaces
 
 - `skill/build-polished-apps/` — the reusable AI workflow.
 - `skill/build-polished-apps/assets/design-fidelity/` — the free approval, comparison, and review package copied into new apps and future redesigns.
+- `skill/build-polished-apps/assets/external-assets/` — the reviewed free-first source catalog shared by Claude and Codex.
 - `starter-kit/` — a framework-free visual and interaction reference with a three-direction art-direction lab.
 - `tests/` — desktop, mobile, accessibility, keyboard, journey, and screenshot checks.
 - `docs/` — Anthony's handbook, setup instructions, research, and resource guide.
@@ -27,11 +28,12 @@ The completed starter-kit verification is recorded in [UI Quality Report](docs/U
 
 1. Define who the app is for and their first successful moment.
 2. Compare three structurally different visual directions that pass the silhouette and generic-AI tests.
-3. Approve one complete journey, including mobile and non-happy states.
-4. Freeze privacy-safe phone and desktop references with `design:approve`.
-5. Build from the approved concept, composition, design rules, and reusable components.
-6. Run `design:verify`, correct mismatches, and inspect the difference gallery.
-7. Verify accessibility and usability with people who receive a goal but no interface instructions.
+3. Audition only purpose-fit external assets or motion from the reviewed source catalog.
+4. Approve one complete journey, including mobile and non-happy states.
+5. Freeze privacy-safe phone and desktop references with `design:approve`.
+6. Build from the approved concept, composition, design rules, and reviewed assets.
+7. Run `design:verify`, correct mismatches, and inspect the difference gallery.
+8. Verify accessibility and usability with people who receive a goal but no interface instructions.
 
 The skill applies different recipes to lightweight Firebase apps and React/Next.js apps while preserving one quality standard.
 

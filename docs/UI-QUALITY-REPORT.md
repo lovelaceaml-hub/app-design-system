@@ -26,6 +26,22 @@ The automated, accessibility, responsive, visual, and approved-design fidelity c
 
 Each project records per-screen mismatch percentages and reviewer decisions in its own `UI-QUALITY-REPORT.md`. The reusable test intentionally breaks the approved design to prove the gate catches visual regressions instead of merely exercising the success path.
 
+## External asset system
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Shared agent access | Pass | The reviewed `@21st-dev/cli` 1.15.0 is installed in Anthony’s user-owned `~/.local` tools folder and available to Claude and Codex. |
+| Live catalog discovery | Pass | The shared `lovelaceaml-hub` free account returned three current component candidates for an accessibility-focused motion query without consuming a code retrieval. |
+| Credential safety | Pass | The saved 21st authentication file is local, excluded from project repositories, and owner-only (`600`). |
+| Free-first authority boundary | Pass | Search and retrieval are allowed; paid generation, publishing, editing, deletion, submission, profile changes, and credit spending require a separate explicit request. |
+| Catalog integrity | Pass | Ten reviewed sources have unique IDs, HTTPS source and current-terms links, platform/category metadata, cost and license modes, and a shipping rule. |
+| Project evidence contract | Pass | `ASSET-SOURCES.md` requires exact source, creator, checked terms, local path, modifications, product job, attribution, motion fallback, dependency/privacy review, responsive evidence, and fidelity coverage. |
+| Motion quality | Pass | Motion needs a useful job, keyboard/touch equivalence, reduced-motion meaning, flashing protection, phone performance, and stable fidelity evidence. |
+| Framework fit | Pass | React sources stay in React projects; buildless PWAs use project-owned CSS/Web Animations/SVG or a specifically licensed Lottie asset instead of importing React. |
+| Independent review | Pass | A fresh reviewer rechecked workflow ordering, React Bits licensing, 21st terms, repeatable per-asset evidence, and normal-test enforcement and found no remaining blockers. |
+
+The system does not automatically install a search result. Retrieved code remains untrusted input and must pass source, dependency, privacy, accessibility, performance, responsive, licensing, and fidelity review first.
+
 ## Browser evidence
 
 | Check | Desktop | Phone |
@@ -71,7 +87,8 @@ node starter-kit/test-static.mjs
 Static starter-kit checks passed.
 
 npm test
-20 passed
+20 Playwright checks passed
+1 external asset contract passed as part of the normal test command
 
 npm run test:fidelity-tool
 1 passed: seven reference cases, four intentional visual regressions,
