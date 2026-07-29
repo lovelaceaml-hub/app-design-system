@@ -43,6 +43,12 @@ Ask to see the complete main journey before production work starts. It must show
 
 Use this approval question: “Could a new person tell what to do next, why it matters, and whether it worked?” If the answer is no, ask for changes before building more screens.
 
+When you decide, say one clear sentence:
+
+> I approve [direction name] for implementation.
+
+That is your only technical checkpoint. The agent records the selection, freezes privacy-safe phone and desktop references, builds the real app, compares it with those references, fixes mismatches, and gives you a side-by-side review. Do not approve a design that shows only one attractive screen.
+
 ## The message to paste into Codex or Claude
 
 ```text
@@ -66,12 +72,28 @@ it challenges, and which familiar controls make it understandable.
 When a direction is approved, replace the final instruction with:
 
 ```text
-Build the approved direction using the project design tokens and reusable
-components. Preserve the concept, signature move, composition, type voice, and
-responsive behavior instead of reverting to framework defaults. Use real content,
-plain labels, accessible controls, visible keyboard focus, and a clear primary
-action. Then run the browser checks, human-craft pass, and UI-QUALITY-REPORT.md.
+Record my approval and freeze the approved phone and desktop references before
+production implementation. Build against those references using deterministic
+fictional content. Preserve the concept, signature move, composition, type voice,
+spacing, color, imagery, and responsive behavior instead of reverting to
+framework defaults. Run design:verify, correct every unexplained mismatch, and
+show me the design:review comparison. Do not replace references to hide a failure.
+Then run the browser, accessibility, human-craft, and UI-QUALITY-REPORT checks.
 ```
+
+## What prevents the real app from looking worse
+
+The agent installs the free design-fidelity package in every new app and future redesign. It locks the chosen design into versioned PNG references and hashes, then compares the real rendered app at the same `390 × 844` phone and `1440 × 900` desktop sizes.
+
+The app is not finished when:
+
+- An approved reference is missing or changed.
+- The real layout differs by more than the one-percent default limit.
+- Phone or desktop evidence is absent.
+- A difference is unexplained.
+- An agent tries to update the reference from the weaker implementation.
+
+Minor semantic, focus, reduced-motion, label, or contrast improvements remain welcome. If an accessibility correction materially changes the visible direction, the agent shows the revised design before replacing the approved reference.
 
 ## How to use the project documents
 
@@ -79,9 +101,9 @@ action. Then run the browser checks, human-craft pass, and UI-QUALITY-REPORT.md.
 | --- | --- |
 | `PRODUCT-BRIEF.md` | Agree on who the app serves and what success looks like before design starts. |
 | `USER-JOURNEYS.md` | List the real tasks a person must be able to finish and how you will know each task is complete. |
-| `DESIGN.md` | Compare three directions, record anti-goals, and preserve the approved concept, composition, tokens, components, imagery, and movement rules. |
+| `DESIGN.md` | Compare three directions, record anti-goals, and preserve the approved concept, composition, tokens, components, imagery, movement rules, reference paths, and approval record. |
 | `ASSET-SOURCES.md` | Keep the source and license record for every outside image, icon set, illustration, font, or animation. |
-| `UI-QUALITY-REPORT.md` | Keep evidence from browser, accessibility, phone/desktop, and human usability checks. |
+| `UI-QUALITY-REPORT.md` | Keep fidelity percentages and reviewer evidence alongside browser, accessibility, phone/desktop, and human usability checks. |
 
 The agent can create these from the included templates. Keep them up to date as the app changes; they are the plain-language memory of why the interface is the way it is.
 

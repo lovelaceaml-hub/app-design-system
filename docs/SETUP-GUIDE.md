@@ -12,6 +12,30 @@ This guide uses Anthony's chosen core setup: Codex or Claude Code, Claude Design
 
 The system’s starter kit and templates are enough to begin. Use Claude Design, Stitch, or Figma only when one will help you make or communicate the visual direction.
 
+## The permanent design-to-build handoff
+
+No paid service is required. For every new app or future redesign, the agent:
+
+1. Copies `assets/design-fidelity/` from the shared skill into the app.
+2. Adds Playwright, `pixelmatch`, and `pngjs` as development-only tools.
+3. Configures deterministic fictional phone and desktop cases.
+4. Waits for Anthony to select a complete direction.
+5. Runs `design:approve` before production implementation.
+6. Runs `design:verify` until the real app passes.
+7. Gives Anthony the local `design:review` comparison.
+
+The approved references stay in the private project repository. Generated actual images, difference maps, and reports stay under `test-results/` and are not backed up unless a project explicitly needs durable review evidence. Local and deployed checks use separate `local/` and `live-<host>/` folders so one cannot overwrite the other.
+
+The three project commands are:
+
+```text
+npm run design:approve
+npm run design:verify
+npm run design:review
+```
+
+Anthony does not need to run them. Codex or Claude owns the setup and verification.
+
 ## Option A: Claude Design — the default visual workspace when available
 
 Claude Design is the preferred visual exploration tool in this system when it is already available in your Claude account. Anthropic lists it as a research preview for certain paid Claude plans, so do not purchase a plan just to follow this guide. See [Anthropic’s Claude Design announcement](https://www.anthropic.com/news/claude-design-anthropic-labs).

@@ -15,5 +15,4 @@ Build a small app-level component layer over primitives: `AppShell`, `PageHeader
 
 ## QA
 
-Keep Playwright, axe, and visual screenshot tests as development tooling. Test the rendered application, including responsive paths and keyboard focus, rather than only component internals. See `usability-accessibility-qa.md`.
-
+Keep Playwright, axe, design-fidelity, and visual regression tests as development tooling. Provide deterministic sample routes or intercepted responses that render the approved content without exposing or mutating production data. Test the rendered application, including responsive paths and keyboard focus, rather than only component internals. See `design-fidelity.md` and `usability-accessibility-qa.md`.

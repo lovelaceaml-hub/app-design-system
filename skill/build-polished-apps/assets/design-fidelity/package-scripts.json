@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "design:approve": "node scripts/design-fidelity.mjs approve",
+    "design:verify": "node scripts/design-fidelity.mjs verify",
+    "design:review": "node scripts/design-fidelity.mjs review"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -43,6 +43,12 @@ Choose the direction that best answers these questions:
 
 The most dramatic screenshot is not automatically the best product.
 
+## What happens after you choose
+
+Say: “I approve [direction name] for implementation.” The agent then freezes the approved `390 × 844` phone and `1440 × 900` desktop screens, builds the real app against the same fictional content, and compares them with a one-percent default difference limit.
+
+The agent must fix mismatches instead of simplifying the design or updating the reference from the weaker app. You receive a local three-column review showing the approved design, real implementation, and difference map. A material redesign returns to you for approval; routine technical and accessibility work remains the agent's responsibility.
+
 ## Optional: using free Figma
 
 Figma is not required for beautiful or professional results. Use the local/browser direction boards for quick iteration. Add Figma Starter only when a project benefits from a maintained visual source of truth, reusable components and variables, or handoff to other people; its Codex reading allowance is limited.

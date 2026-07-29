@@ -16,5 +16,4 @@ Model loading, empty, ready, error, saving, and saved explicitly. Do not leave a
 
 ## Quality
 
-Add Playwright and axe only as development dependencies. Serve the static app locally for tests; do not introduce a production runtime or bundler solely for QA. See `usability-accessibility-qa.md`.
-
+Add Playwright, axe, and the fidelity package only as development dependencies. Serve the static app locally for tests; do not introduce a production runtime or bundler solely for QA. Use baked fictional fixture data or intercepted Firebase responses so reference captures never read or write production. See `design-fidelity.md` and `usability-accessibility-qa.md`.

@@ -6,7 +6,25 @@
 
 ## Result
 
-The automated, accessibility, responsive, and visual checks pass. The new direction lab shows the same realistic task through three visibly different structures rather than palette variations. This report does not claim that automation proves a resulting app is intuitive or distinctive; every adaptation still requires full-size design review and real-person testing.
+The automated, accessibility, responsive, visual, and approved-design fidelity checks pass. The reusable fidelity gate now fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive or distinctive; every adaptation still requires full-size design review and real-person testing.
+
+## Permanent fidelity gate
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Faithful implementation | Pass | Seven approved cases compare at 0% changed pixels, including the primary phone and desktop compositions. |
+| Complete reference package | Pass | Primary journey, decisive action, empty, loading, error, and success roles are required before approval. |
+| Typography regression | Correctly blocked | An intentional type-family, size, and tracking change exceeded the 1% limit. |
+| Spacing regression | Correctly blocked | Intentional padding and gap changes exceeded the 1% limit. |
+| Color regression | Correctly blocked | Intentional foreground, background, surface, and border changes exceeded the 1% limit. |
+| Layout regression | Correctly blocked | An intentional column and content-order change exceeded the 1% limit. |
+| Reference integrity | Pass | Missing, altered, replaced-without-new-approval, uncommitted, and contract-mismatched references fail closed. |
+| Protected composition | Pass | Navigation, headings, primary actions, and signature design elements cannot be masked directly or through a wrapper. |
+| Local and deployed targets | Pass | Alternate target verification keeps separate evidence instead of overwriting local results. |
+| External design export | Pass | A privacy-safe PNG export can serve as the approved source without requiring Figma. |
+| Independent review | Pass | A fresh reviewer found no remaining completion-blocking issues after rechecking the implementation and both policy adapters. |
+
+Each project records per-screen mismatch percentages and reviewer decisions in its own `UI-QUALITY-REPORT.md`. The reusable test intentionally breaks the approved design to prove the gate catches visual regressions instead of merely exercising the success path.
 
 ## Browser evidence
 
@@ -54,6 +72,13 @@ Static starter-kit checks passed.
 
 npm test
 20 passed
+
+npm run test:fidelity-tool
+1 passed: seven reference cases, four intentional visual regressions,
+and fail-closed approval, integrity, masking, route, and threshold checks
+
+npm audit
+0 vulnerabilities
 ```
 
 ## Human test status

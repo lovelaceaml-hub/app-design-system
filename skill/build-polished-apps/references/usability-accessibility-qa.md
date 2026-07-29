@@ -14,13 +14,15 @@ Add Playwright and `@axe-core/playwright` as development dependencies only. Cove
 
 - Critical user journeys on desktop and a narrow phone viewport.
 - Screenshots for stable visual regression checks.
+- Approved-reference fidelity checks that compare the real phone and desktop implementation with the selected direction.
 - Axe scans of key states.
 - Tab/focus order, Escape/Enter behavior, dialog focus restoration, and no-mouse completion.
 - Empty, loading, error, success, long-content, and narrow-screen states.
 
 Do not claim that axe or a passing test suite proves usability or accessibility. Record both automated and manual evidence in `UI-QUALITY-REPORT.md`.
 
+Visual regression and design fidelity are different. Regression snapshots show that the current implementation did not change unexpectedly; fidelity references prove that the implementation still matches what Anthony approved. Keep both when both provide value.
+
 ## No-instructions test
 
 Give a first-time user a realistic goal without telling them how to use the app. Record completion, elapsed time, wrong turns, hesitation, false completion, errors, and confidence. Use Anthony plus one unfamiliar tester for a personal app; use 5–8 representative first-time users for shared/public work. Fix recurring blockers before release.
-

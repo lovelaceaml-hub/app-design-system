@@ -7,6 +7,7 @@ This project is a reusable operating system for design decisions. It helps an ag
 - `skill/build-polished-apps/` is the instruction set used by Codex, Claude, and Antigravity when they create, redesign, or review an interface.
 - `starter-kit/` contains neutral design tokens, accessible reusable interface examples, a responsive framework-free gallery, and three visibly different art-direction demonstrations.
 - `skill/build-polished-apps/assets/project-contracts/` contains the five project contracts: product brief, user journeys, design record, asset sources, and quality report.
+- `skill/build-polished-apps/assets/design-fidelity/` contains the reusable approval, screenshot comparison, hash verification, and HTML review package.
 - `docs/` contains the guides Anthony reads: the user manual, setup guide, creation guide, research guide, and resource guide.
 - `tests/` and `playwright.config.js` are the development-only browser quality harness. They do not ship in a lightweight production app.
 
@@ -14,7 +15,8 @@ This project is a reusable operating system for design decisions. It helps an ag
 
 ```text
 Brief → product-specific art direction → three structural directions
-      → approved clickable main journey → implementation with shared tokens
+      → approved clickable main journey → frozen phone/desktop references
+      → implementation with shared tokens → automated fidelity correction loop
       → browser, craft, and accessibility checks → no-instructions human test
       → quality report → handoff
 ```
@@ -48,15 +50,19 @@ The core system does not depend on Figma. When a project needs a long-lived shar
 
 ### 4. Implement using the correct recipe
 
+Before implementation, the agent copies the fidelity package into the app and configures the design source, real route, deterministic fictional fixture, viewports, and one-percent maximum difference. `design:approve` captures reference PNGs, records SHA-256 hashes, and refuses to overwrite an approved manifest without an explicit material-revision path. The agent then commits the references as a dedicated approval milestone; verification fails if they are not committed and unchanged.
+
 For a lightweight Firebase/vanilla-JavaScript app, keep the production app buildless. Use native HTML controls where possible, project-owned CSS tokens, reusable CSS components, and the development-only testing harness outside the deployable application.
 
 For a React/Next.js app, start with [shadcn/ui](https://ui.shadcn.com/) components, [Lucide](https://lucide.dev/) icons, and project-owned tokens. shadcn/ui supplies behavior and component foundations; its default styling is never the finished art direction.
 
-In either recipe, agents must use real content, explicit labels, visible focus, an obvious primary action, responsive layouts, and component states. They must avoid unexplained decoration, inconsistent icon families, and controls that work only with a mouse.
+In either recipe, agents must use realistic deterministic content, explicit labels, visible focus, an obvious primary action, responsive layouts, and component states. They must avoid unexplained decoration, inconsistent icon families, controls that work only with a mouse, and silent simplification of the approved direction.
 
 ### 5. Prove quality in a browser
 
-The quality harness uses Playwright for critical user journeys, phone and desktop screenshots, visual comparisons, keyboard/focus checks, and automated axe checks. It also covers empty, loading, error, success, long-content, and narrow-screen states. The manual gate now records whether the interface is product-specific, avoids unjustified AI/template patterns, adapts its phone and desktop compositions, and has received a full-size typographic and optical-alignment review.
+The quality harness uses Playwright for critical user journeys, phone and desktop screenshots, visual comparisons, keyboard/focus checks, and automated axe checks. The fidelity tool uses `pixelmatch` and `pngjs` to compare the real app with hashed approved references, fails above one percent by default, and writes actual screenshots, difference maps, JSON results, and a local HTML gallery. It also fails when a reference is missing, altered, the wrong size, or no longer matches the configured direction.
+
+Fidelity and regression checks serve different purposes. Fidelity proves the built app still matches Anthony's selected design; regression snapshots prove an already accepted implementation did not change unexpectedly. Both remain development-only.
 
 Automated axe checks are useful but incomplete. Playwright explicitly recommends automated testing plus manual accessibility assessment and inclusive user testing. The quality report therefore records both automated evidence and human test findings. Use [Playwright’s accessibility documentation](https://playwright.dev/docs/accessibility-testing) as the implementation reference.
 
@@ -66,12 +72,13 @@ Automated axe checks are useful but incomplete. Playwright explicitly recommends
 2. Update the relevant documentation and template in the same change. If a rule changes how an agent behaves, update the skill too.
 3. Check both recipes: lightweight vanilla/Firebase and React/Next.js.
 4. Run the starter-kit gallery and the quality harness.
-5. Forward-test the skill with independent agents on three situations:
+5. Run the fidelity tool's faithful and intentional-regression cases.
+6. Forward-test the skill with independent agents on three situations:
    - A buildless church PWA, following the church rules: professional and minimal, no cross/church imagery, no emoji.
    - A new React app.
    - A usability critique of an existing screen.
-6. Confirm each agent can follow the process without unwritten context. Tighten the skill wherever an agent makes a predictable wrong assumption.
-7. Update this guide’s date and the research/resource guides if outside tools, licenses, or pricing assumptions changed.
+7. Confirm each agent can follow the process without unwritten context. Tighten the skill wherever an agent makes a predictable wrong assumption.
+8. Update this guide’s date and the research/resource guides if outside tools, licenses, or pricing assumptions changed.
 
 ## The shared skill links
 
@@ -89,6 +96,8 @@ An interface is ready to hand off when:
 
 - Its first successful moment is written and works on phone and desktop.
 - One visual direction has been explicitly approved and documented.
+- Privacy-safe phone and desktop references are versioned and their hashes are intact.
+- The real implementation passes `design:verify`, and a fresh reviewer has compared the approved and actual screens.
 - The approved direction passes the silhouette and distinctiveness tests.
 - All important states are designed and implemented.
 - Keyboard, labels, focus, contrast, text growth, and error recovery meet the project’s WCAG 2.2 AA baseline.
