@@ -1,11 +1,37 @@
 # Design Direction
 
+## Product-specific foundation
+
+- **Audience truth:**
+- **First successful moment and setting:**
+- **Real-content examples used to judge the design:**
+- **Reference links or files:**
+- **Useful principle from each reference:**
+- **What must not be copied:**
+
+## Direction comparison
+
+| Direction | Concept + three adjectives | Signature move | Composition + type voice | Color / material / imagery | Phone vs desktop | Anti-goals |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | | | | | | |
+| B | | | | | | |
+| C | | | | | | |
+
+- **Four or more axes that differ:**
+- **Silhouette-test evidence:**
+- **Generic-AI patterns challenged:**
+
 ## Approved direction
 
-- **Three adjectives:**
-- **Visual motif:**
-- **Why this supports the audience and first successful moment:**
-- **Reference links or files:**
+- **Direction and concept sentence:**
+- **Three precise adjectives:**
+- **Signature move:**
+- **Composition rule:**
+- **Type voice:**
+- **Color logic:**
+- **Material / imagery logic:**
+- **Three anti-goals:**
+- **Why this belongs to the audience and first successful moment:**
 
 ## Hierarchy and content
 
@@ -26,11 +52,18 @@
 | Elevation | |
 | Motion | |
 
-## Components and responsive behavior
+## Components, platforms, and responsive behavior
 
 - **Use / avoid:**
-- **Phone behavior:**
-- **Desktop behavior:**
+- **Phone composition:**
+- **Desktop composition:**
+- **Apple / Android / Windows / web adaptations:**
 - **Empty, loading, error, success states:**
 - **Accessibility decisions:**
 
+## Human-craft record
+
+- **Important line-break, rhythm, or optical-alignment decisions:**
+- **Containers or decoration removed because they lacked purpose:**
+- **Three details that show product-specific care:**
+- **Full-size phone and desktop screenshot links:**

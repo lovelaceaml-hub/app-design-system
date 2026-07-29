@@ -29,7 +29,7 @@ test("the page has no automatically detectable accessibility violations", async 
   }
 });
 
-test("every demonstration action gives visible feedback", async ({ page }) => {
+test("every live demonstration action gives visible feedback", async ({ page }) => {
   const actions = page.locator("[data-demo-message]");
   const count = await actions.count();
   expect(count).toBeGreaterThan(0);
@@ -56,6 +56,36 @@ test("empty, loading, error, and success examples are all visible", async ({ pag
   await expect(page.getByRole("heading", { name: "Putting things in order" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "We lost the connection" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Invitation sent" })).toBeVisible();
+});
+
+test("the direction lab shows three structurally distinct concepts with real content", async ({ page }) => {
+  const directions = page.locator("[data-direction-signature]");
+  await expect(directions).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Quiet stewardship" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Civic signal" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Warm precision" })).toBeVisible();
+
+  const signatures = await directions.evaluateAll((items) => items.map((item) => item.dataset.directionSignature));
+  expect(new Set(signatures).size).toBe(3);
+  await expect(page.getByText("Two open roles need attention before Friday evening.")).toBeVisible();
+});
+
+test("small visible text in the direction previews meets AA contrast", async ({ page }) => {
+  const contrastRatio = await page.locator(".warm-canvas li.is-done em").first().evaluate((element) => {
+    const parseRgb = (value) => value.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(Number);
+    const luminance = (rgb) => {
+      const channels = rgb.map((value) => {
+        const normalized = value / 255;
+        return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+      });
+      return (0.2126 * channels[0]) + (0.7152 * channels[1]) + (0.0722 * channels[2]);
+    };
+    const foreground = luminance(parseRgb(getComputedStyle(element).color));
+    const background = luminance(parseRgb(getComputedStyle(element.closest(".warm-canvas")).backgroundColor));
+    return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+  });
+
+  expect(contrastRatio).toBeGreaterThanOrEqual(4.5);
 });
 
 test("long content and 200 percent text size do not cause page-level horizontal scrolling", async ({ page }) => {

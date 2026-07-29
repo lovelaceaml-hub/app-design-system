@@ -5,7 +5,7 @@ This project is a reusable operating system for design decisions. It helps an ag
 ## What is inside this project
 
 - `skill/build-polished-apps/` is the instruction set used by Codex, Claude, and Antigravity when they create, redesign, or review an interface.
-- `starter-kit/` contains neutral design tokens, accessible reusable interface examples, and a responsive framework-free gallery.
+- `starter-kit/` contains neutral design tokens, accessible reusable interface examples, a responsive framework-free gallery, and three visibly different art-direction demonstrations.
 - `skill/build-polished-apps/assets/project-contracts/` contains the five project contracts: product brief, user journeys, design record, asset sources, and quality report.
 - `docs/` contains the guides Anthony reads: the user manual, setup guide, creation guide, research guide, and resource guide.
 - `tests/` and `playwright.config.js` are the development-only browser quality harness. They do not ship in a lightweight production app.
@@ -13,9 +13,10 @@ This project is a reusable operating system for design decisions. It helps an ag
 ## The flow an agent must follow
 
 ```text
-Brief → three visual directions → approved clickable main journey
-      → implementation with shared tokens → browser and accessibility checks
-      → no-instructions human test → quality report → handoff
+Brief → product-specific art direction → three structural directions
+      → approved clickable main journey → implementation with shared tokens
+      → browser, craft, and accessibility checks → no-instructions human test
+      → quality report → handoff
 ```
 
 ### 1. Establish the problem before styling
@@ -24,11 +25,13 @@ The agent creates or updates `PRODUCT-BRIEF.md` and `USER-JOURNEYS.md`. The brie
 
 This prevents a polished-looking but purposeless dashboard. It also keeps a first version small enough to test.
 
-### 2. Choose deliberate art direction
+### 2. Build product-specific art direction
 
-The agent asks for three descriptive words and one visual motif. These decisions guide hierarchy, typography, color, image selection, surfaces, and motion. They replace blanket requests such as “use glassmorphism,” which do not say who the app is for or what should be easy to understand.
+The agent uses the product's audience, real setting, and first successful moment to define a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. These decisions guide hierarchy, typography, color, image selection, surfaces, and motion. They replace vague requests such as “modern” or “use glassmorphism.”
 
-The agent then produces three **meaningfully different** directions for the primary journey. A direction is not different merely because it changes the accent color. It changes visual hierarchy, page composition, tone, or information grouping while still serving the same task.
+The agent then produces three **structurally different** directions for the primary journey. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
+
+The distinctiveness test asks whether a screen could be relabeled for an unrelated AI startup, finance dashboard, or productivity app without changing its layout. If yes, the agent returns to the real product context before styling more screens.
 
 ### 3. Approve a complete journey, not a single hero screen
 
@@ -41,17 +44,19 @@ The choice of visual workspace is flexible:
 - **Figma** is optional when detailed visual collaboration or a lasting source of truth is worthwhile.
 - The included starter kit is the no-subscription fallback.
 
+The core system does not depend on Figma. When a project needs a long-lived shared design file, use the free Figma Starter plan after local/browser exploration and reserve its limited agent-read allowance for the approved journey, reusable variables/components, and final handoff.
+
 ### 4. Implement using the correct recipe
 
 For a lightweight Firebase/vanilla-JavaScript app, keep the production app buildless. Use native HTML controls where possible, project-owned CSS tokens, reusable CSS components, and the development-only testing harness outside the deployable application.
 
-For a React/Next.js app, start with [shadcn/ui](https://ui.shadcn.com/) components, [Lucide](https://lucide.dev/) icons, and project-owned tokens. shadcn/ui supplies a component foundation; it does not decide the product’s art direction or replace accessibility review.
+For a React/Next.js app, start with [shadcn/ui](https://ui.shadcn.com/) components, [Lucide](https://lucide.dev/) icons, and project-owned tokens. shadcn/ui supplies behavior and component foundations; its default styling is never the finished art direction.
 
 In either recipe, agents must use real content, explicit labels, visible focus, an obvious primary action, responsive layouts, and component states. They must avoid unexplained decoration, inconsistent icon families, and controls that work only with a mouse.
 
 ### 5. Prove quality in a browser
 
-The quality harness uses Playwright for critical user journeys, phone and desktop screenshots, visual comparisons, keyboard/focus checks, and automated axe checks. It also covers empty, loading, error, success, long-content, and narrow-screen states.
+The quality harness uses Playwright for critical user journeys, phone and desktop screenshots, visual comparisons, keyboard/focus checks, and automated axe checks. It also covers empty, loading, error, success, long-content, and narrow-screen states. The manual gate now records whether the interface is product-specific, avoids unjustified AI/template patterns, adapts its phone and desktop compositions, and has received a full-size typographic and optical-alignment review.
 
 Automated axe checks are useful but incomplete. Playwright explicitly recommends automated testing plus manual accessibility assessment and inclusive user testing. The quality report therefore records both automated evidence and human test findings. Use [Playwright’s accessibility documentation](https://playwright.dev/docs/accessibility-testing) as the implementation reference.
 
@@ -84,9 +89,11 @@ An interface is ready to hand off when:
 
 - Its first successful moment is written and works on phone and desktop.
 - One visual direction has been explicitly approved and documented.
+- The approved direction passes the silhouette and distinctiveness tests.
 - All important states are designed and implemented.
 - Keyboard, labels, focus, contrast, text growth, and error recovery meet the project’s WCAG 2.2 AA baseline.
 - Browser tests and screenshot checks have run.
+- The quality report names three details that demonstrate product-specific human care.
 - A real first-time person has completed a no-instructions task, with results recorded and major problems fixed.
 - Asset sources and license notes are recorded.
 - `UI-QUALITY-REPORT.md` contains the evidence and any remaining known limitations.

@@ -1,12 +1,12 @@
 # Research Guide: Making Apps Feel Modern and Easy
 
-Last reviewed: July 17, 2026
+Last reviewed: July 29, 2026
 
 This guide turns design research into simple decisions for a real app project. It is not a list of visual trends to copy. The goal is an app that looks intentional, helps a new person finish an important task quickly, and continues to work for people using a keyboard, phone, screen reader, or larger text.
 
 ## The central idea
 
-An app feels modern when its purpose is clear, its visual choices are consistent, and it responds confidently to the person using it. It does **not** need shiny effects, crowded dashboards, unusual controls, or a tutorial to achieve that.
+An app feels current and intentionally designed when its purpose is clear, its visual character grows from the real audience and content, and it responds confidently to the person using it. It does **not** need shiny effects, crowded dashboards, unusual controls, or a tutorial to achieve that.
 
 Start every project with this sentence:
 
@@ -17,11 +17,12 @@ That is the app's *first successful moment*. It tells the design agent what to o
 ## The repeatable design process
 
 1. **Write the product brief.** Name the people using the app, their first successful moment, their three main tasks, what could go wrong, and what the app will not do yet.
-2. **Choose an art direction.** Use three precise adjectives (for example, “calm, warm, editorial”), plus one visual motif (for example, soft paper panels or crisp blue dividers). Do not begin with a vague trend name such as “make it glassmorphism.”
-3. **Explore three different directions.** Ask Claude Design to make three complete, meaningfully different visual directions for the main task. If it is unavailable, use Stitch or build three simple starter-kit variations with the coding agent. Compare clarity and fit, not just which screenshot is prettiest.
+2. **Build an art direction.** Use a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. Do not begin with a vague trend name such as “modern” or “make it glassmorphism.”
+3. **Explore three structural directions.** Use the browser direction lab, Claude Design, Stitch, or Figma to make three complete directions for the main task. Require differences on at least four axes and a silhouette test. Compare clarity and fit, not just which screenshot is prettiest.
 4. **Complete one clickable journey.** Before building the full app, make the main path work from beginning to end. Include its empty, loading, error, and success moments, and check it on a narrow phone screen.
-5. **Build with shared rules.** Codex or Claude implements the approved direction using the project’s tokens and reusable components. Antigravity is a useful independent reviewer because it can approach the finished app without the builder’s assumptions.
-6. **Test the actual experience.** Run automated checks, then give a first-time person one realistic goal without explaining the interface. Fix what blocks, confuses, or delays them.
+5. **Build with shared rules.** Codex or Claude implements the approved concept, composition, tokens, and components without falling back to framework defaults.
+6. **Run the human-craft pass.** Review full-size phone and desktop screenshots for type, line breaks, rhythm, optical alignment, purposeful containers, realistic content, and platform behavior. Name three details that show product-specific care.
+7. **Test the actual experience.** Run automated checks, then give a first-time person one realistic goal without explaining the interface. Fix what blocks, confuses, or delays them.
 
 ## What makes an interface easy without instructions
 
@@ -53,6 +54,12 @@ Use a small visual system rather than decorating every screen separately.
 - **Content:** Real names, realistic amounts, useful empty states, and believable errors make a prototype easier to judge than placeholder filler.
 
 The starter kit supplies neutral tokens for these decisions. Each app may brand them, but should still reuse the same spacing, typography, radius, and status rules.
+
+## Why AI-generated interfaces often look alike
+
+AI tools tend to converge on patterns that are common in their examples and easy to assemble: centered marketing copy, gradient accents, equal card grids, metric tiles, pill labels, large radii, generic illustrations, and placeholder analytics. These patterns can be appropriate, but become a problem when they appear before the product's hierarchy and character are decided.
+
+The system challenges each default rather than banning it. A choice earns its place when the agent can connect it to the audience, task, concept, and target platform. The practical test is whether the screen could be relabeled for an unrelated app without changing its structure. If it could, the direction needs more product truth.
 
 ## Accessibility is part of usability
 
@@ -89,7 +96,7 @@ For a personal/internal app, Anthony and one person unfamiliar with the app are 
 | --- | --- | --- |
 | Claude Design | Explore polished visual directions and share a prototype before code. | Default visual workspace when Anthony already has access. It is a research-preview feature for certain Claude subscriptions, so it is not a reason to buy a plan. |
 | Google Stitch | Explore prompt- or image-based UI directions, especially in a Google/Antigravity workflow. | Optional alternative to Claude Design. |
-| Figma + Figma MCP | Maintain a detailed shared design source, then give selected frames, tokens, components, and layouts to a coding agent. | Optional for teams or projects that need a durable visual source of truth. |
+| Figma Starter + Figma MCP | Optionally preserve the approved journey, variables, components, and layouts for a team or long-lived handoff. | Skip it for normal solo work; explore locally first and add it only when a durable shared source of truth has clear value. |
 | Codex or Claude | Turn the approved design and project rules into working, accessible code. | Use for implementation and review. |
 | Antigravity or another independent agent | Browser-test and critique the result without the builder’s assumptions. | Use as a second set of eyes before handoff. |
 
@@ -104,13 +111,16 @@ People using it: [who they are]
 First successful moment: [one task they can complete]
 Three main tasks: [tasks]
 Art direction: [three adjectives]
-Visual motif: [one concrete visual idea]
+Concept and signature move: [one product-specific idea and one concrete detail]
+Anti-goals: [three things the design must not resemble]
 Important constraints: [for example: professional, no emoji, works on phone]
 
-Create three clearly different visual directions for the main journey. For each,
-show the phone and desktop version, plus empty, loading, error, and success
-states. Explain why a first-time person would understand the next step. Do not
-write production code until I approve one direction.
+Create three structurally different visual directions for the main journey.
+Make them differ on at least four visual axes and pass the silhouette test. For
+each, show phone and desktop plus empty, loading, error, and success states.
+Explain why it belongs to this product, which AI defaults it challenges, and why
+a first-time person would understand the next step. Do not write production code
+until I approve one direction.
 ```
 
 ## Sources used in this guide
@@ -124,3 +134,7 @@ write production code until I approve one direction.
 - [Anthropic: Introducing Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs)
 - [Google Developers Blog: Introducing Stitch](https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/)
 - [Figma: MCP server introduction](https://developers.figma.com/docs/figma-mcp-server/)
+- [Figma: MCP rate limits and access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)
+- [Apple: Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)
+- [Google: Material Design 3](https://m3.material.io/)
+- [Microsoft: Fluent 2](https://fluent2.microsoft.design/)

@@ -19,6 +19,18 @@
 | Automated axe scan | Pass / Fail | | |
 | Visual screenshots reviewed | Pass / Fail | | |
 | Long content and narrow screens | Pass / Fail | | |
+| Direction is recognizable and product-specific | Pass / Fail | | |
+| Generic AI/template patterns challenged | Pass / Fail | | |
+| Phone and desktop are intentionally composed | Pass / Fail | | |
+| Typography, rhythm, and optical alignment reviewed | Pass / Fail | | |
+| Target-platform behavior follows current guidance | Pass / Fail | | |
+
+## Distinctiveness and human craft
+
+- **Could this layout be relabeled for an unrelated app without structural change? Why not?**
+- **Generic patterns found and refined:**
+- **Three details that show product-specific care:**
+- **Remaining visual compromise, if any:**
 
 ## No-instructions usability test
 

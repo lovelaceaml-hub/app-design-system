@@ -1,6 +1,6 @@
 # Resource Guide: Images, Icons, Components, and Motion
 
-Last reviewed: July 17, 2026
+Last reviewed: July 29, 2026
 
 Use fewer, better-chosen assets. A consistent icon family, a few purposeful photos, and real app content usually look more professional than a page full of unrelated visual effects.
 
@@ -26,6 +26,19 @@ Use fewer, better-chosen assets. A consistent icon family, a few purposeful phot
 | Interface building blocks | [shadcn/ui](https://ui.shadcn.com/) | Free, open source | React/Next.js app foundations. | Start with its documented components and [blocks](https://ui.shadcn.com/blocks), then make them match the project’s tokens. Review copied code like any other dependency. |
 | Carefully selected finishing component | [21st.dev](https://21st.dev/) | Limited free access; membership options | One special interaction after the main system is solid. | Not the default. Check the exact component and [terms](https://21st.dev/terms); do not scrape or redistribute marketplace content. |
 | Pattern research | [Mobbin](https://mobbin.com/) | Browsing options vary | Seeing how established apps arrange a familiar task. | Learn the pattern, then create original content, layout, and styling. Do not copy screenshots, branding, or protected assets. |
+
+## Official platform references
+
+Use these to make an app feel at home on its target platform without copying another product:
+
+| Platform | Current source | What to study |
+| --- | --- | --- |
+| Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) | Hierarchy, navigation, windows, menus, inputs, materials, and accessibility across Apple devices. |
+| Android | [Material Design 3](https://m3.material.io/) | Adaptive layouts, expressive components, typography, motion, system bars, and Android behavior. |
+| Windows | [Fluent 2](https://fluent2.microsoft.design/) | Windowed layouts, command patterns, density, keyboard/pointer behavior, tokens, and accessible components. |
+| Figma | [Structure a Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/) | How variables, components, semantic naming, and Auto Layout form a structured handoff. On Starter, use ordinary labeled text notes instead of paid annotations. |
+
+Official kits provide behavior and component references; they do not replace the product's own concept, content, signature move, or art direction.
 
 ## A practical image choice guide
 
@@ -64,4 +77,5 @@ ASSET-SOURCES.md. Do not reuse it elsewhere in the app.
 - Using a trendy animation, gradient, or glass effect as a substitute for hierarchy.
 - Showing a stock photo of a person that could imply they endorse the app or service.
 - Copying a competitor’s distinctive screen, wording, brand, image, or component exactly.
+- Treating a default component library, UI kit, or Figma template as the finished product identity.
 - Treating a “free” asset as license-free. Save the source and license evidence when it is used.

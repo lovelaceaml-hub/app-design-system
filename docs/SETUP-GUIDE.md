@@ -1,13 +1,14 @@
 # Setup Guide: Design Tools with Codex, Claude, and Antigravity
 
-This guide uses the least expensive workable setup first. You do not need to buy a design subscription, install a plugin, or use every tool to build a good-looking app.
+This guide uses Anthony's chosen core setup: Codex or Claude Code, Claude Design when it is already available, and the local design system. No subscription purchase or external design service is required.
 
 ## Start with the built-in system
 
 1. Open the project in Codex, Claude, or Antigravity.
 2. Say: “Use the `build-polished-apps` system for this app.”
 3. Give the agent the people, first successful moment, three main jobs, and desired art direction.
-4. Ask it to make three visual directions and a clickable main journey.
+4. Say: “Use the fresh-art-direction process. Make three structurally different directions that pass the silhouette and generic-AI tests.”
+5. Ask it to show a clickable main journey and the full phone and desktop compositions.
 
 The system’s starter kit and templates are enough to begin. Use Claude Design, Stitch, or Figma only when one will help you make or communicate the visual direction.
 
@@ -39,11 +40,13 @@ Google describes Stitch as an experiment for turning prompts and images into UI 
 
 Do not treat exported code as finished production code. It still needs the accessibility, responsive, and human usability checks in this system.
 
-## Option C: Figma + official Figma MCP — optional shared source of truth
+## Optional: Figma Starter for long-lived handoff
 
-Use Figma when a project needs detailed collaboration, a lasting component library, or handoff between visual design and code. Figma’s MCP server can give a coding agent structured information from selected frames, components, layouts, and variables. It does not automatically create perfect code; the agent still needs the project’s rules and review. See [Figma’s MCP introduction](https://developers.figma.com/docs/figma-mcp-server/).
+Figma is not required for high-quality design or implementation. Add free Figma Starter only when a project needs a maintained component library, a shared visual source of truth, or handoff to other designers and developers. Figma’s MCP server can give a coding agent structured information from selected frames, components, layouts, and variables, but it does not automatically create better design or perfect code. See [Figma’s MCP introduction](https://developers.figma.com/docs/figma-mcp-server/).
 
-### Connect Figma to Codex in the desktop app
+If you choose to use it, Figma currently limits Starter-plan MCP reading to about six calls per month. Explore directions in the local/browser studio first, then reserve Figma calls for the approved frame, reusable variables/components, and implementation comparison. See [Figma’s current limits](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/).
+
+### Connect Figma to Codex in the desktop app only when needed
 
 1. Open the Codex desktop app.
 2. In the upper-left corner, click **Plugins**.
@@ -54,6 +57,18 @@ Use Figma when a project needs detailed collaboration, a lasting component libra
 7. Ask Codex to use the Figma context together with the app’s `DESIGN.md` and not to invent a second design system.
 
 These are Figma’s recommended Codex app steps; see [Figma’s remote-server installation guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/).
+
+### Structure each Figma app file
+
+Create these pages:
+
+1. `00 Brief + references + three directions`
+2. `01 Approved journey`
+3. `02 Components + handoff`
+
+Figma Starter allows [three pages per collaborative file](https://www.figma.com/pricing-faq/), so keep the complete direction boards together on page 00. Use semantic layer names, Auto Layout, variables for tokens, reusable components, and ordinary labeled text notes for behavior. [Saved Figma annotations require a paid plan](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs) and are not part of this setup. If the free plan blocks an agent action, continue with the local design documents and browser screenshots. Do not upgrade without Anthony's approval.
+
+The connection is ready only when Figma's sign-in and **Allow access** flow completes and Codex can see Figma tools. Requesting the plugin installation by itself is not proof that it is connected.
 
 ### Connect Figma to Claude Code (optional)
 
@@ -69,15 +84,17 @@ Then restart Claude Code, type `/mcp`, select **figma**, and follow the sign-in 
 
 - Do not add a paid UI library just to make an app look modern.
 - Do not add an icon, animation, or stock-image service until the interface has a clear use for it.
-- Do not install a Figma connector unless a project has Figma files worth connecting.
+- Do not spend limited Figma calls repeatedly reading exploratory frames that are about to change.
 - Do not put secret keys, passwords, or private user data into a visual-design prompt.
 
 ## Quick troubleshooting
 
 **Claude Design is missing.** It may not be enabled for the current plan or account yet. Use the starter kit or Stitch and continue.
 
-**Figma does not appear in Codex.** Open Plugins again, confirm the installation, and complete the Figma permission window. If it still is not there, restart Codex and check Figma’s official guide for updated availability.
+**Figma does not appear in Codex.** Keep working with the local design documents and browser evidence. If the project truly needs Figma handoff, open Plugins again, confirm the installation, and complete the Figma permission window.
 
 **The generated design looks impressive but confusing.** Return to the first successful moment. Ask for one clear action, familiar labels, a visible success state, and fewer optional choices.
+
+**The design looks like a generic AI dashboard.** Ask the agent to run the distinctiveness test, name three anti-goals, replace fake content, remove unjustified cards/effects, and make the three directions differ on at least four axes.
 
 **A design is pretty on desktop but fails on phone.** Treat the phone version as unfinished. Ask the agent to rebuild the hierarchy for narrow screens instead of simply shrinking the desktop layout.

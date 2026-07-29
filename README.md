@@ -8,14 +8,15 @@
   - [User Manual](docs/USER-MANUAL.md) — how to use it
   - [Setup Guide](docs/SETUP-GUIDE.md) — how to install or run it
   - [Creation Guide](docs/CREATION-GUIDE.md) — how it was built
+  - [Fresh Design Playbook](docs/FRESH-DESIGN-PLAYBOOK.md) — how to avoid basic or AI-looking results
   - [All documents →](docs/)
 
-A shared system for helping Codex, Claude, and Antigravity create app interfaces that look intentional and make the next action obvious to a first-time user.
+A shared system for helping Codex, Claude, and Antigravity create app interfaces that feel product-specific, human-crafted, and easy to understand on the first use.
 
 ## What is included
 
 - `skill/build-polished-apps/` — the reusable AI workflow.
-- `starter-kit/` — a framework-free visual and interaction reference.
+- `starter-kit/` — a framework-free visual and interaction reference with a three-direction art-direction lab.
 - `tests/` — desktop, mobile, accessibility, keyboard, journey, and screenshot checks.
 - `docs/` — Anthony's handbook, setup instructions, research, and resource guide.
 
@@ -24,10 +25,10 @@ The completed starter-kit verification is recorded in [UI Quality Report](docs/U
 ## The workflow
 
 1. Define who the app is for and their first successful moment.
-2. Compare three genuinely different visual directions.
+2. Compare three structurally different visual directions that pass the silhouette and generic-AI tests.
 3. Approve one complete journey, including mobile and non-happy states.
-4. Build from the approved design rules and reusable components.
-5. Verify the real interface in a browser.
+4. Build from the approved concept, composition, design rules, and reusable components.
+5. Verify the real interface in a browser and run the human-craft review.
 6. Test with people who receive a goal but no interface instructions.
 
 The skill applies different recipes to lightweight Firebase apps and React/Next.js apps while preserving one quality standard.

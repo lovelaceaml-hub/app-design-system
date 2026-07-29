@@ -1,6 +1,6 @@
-# User Manual: Building a Polished App with This System
+# User Manual: Building a Distinctive, Polished App
 
-This is the everyday playbook for turning an app idea into something that looks good and makes sense to a first-time person.
+This is the everyday playbook for turning an app idea into something that feels intentionally designed for its real people and still makes sense to a first-time person.
 
 ## Your 30-minute starting routine
 
@@ -12,9 +12,20 @@ This is the everyday playbook for turning an app idea into something that looks 
    - What are their three most important jobs?
    - What could confuse, frustrate, or harm them?
    - What is deliberately out of scope for this first version?
-4. Choose three adjectives and one visual motif. Example: “warm, calm, trustworthy” with “simple paper-like sections.”
-5. Ask the agent to make **three different visual directions** for the main journey, including a phone view and desktop view.
+4. Work with the agent to choose three precise adjectives, one concept sentence, one signature move, and three anti-goals. Avoid vague words such as “modern,” “clean,” or “premium.”
+5. Ask the agent to make **three structurally different visual directions** for the main journey, including a phone view and desktop view. They must differ on at least four visual axes and pass the silhouette test.
 6. Pick the one that makes the main task clearest. Do not choose only by the most dramatic screenshot.
+
+For the shortest version, say:
+
+```text
+Use build-polished-apps and the fresh-art-direction process. Make three
+structurally different directions with real content, phone and desktop
+compositions, and clear anti-goals. Challenge generic AI dashboard patterns.
+Do not build production code until I approve one.
+```
+
+See the [Fresh Design Playbook](FRESH-DESIGN-PLAYBOOK.md) when you want the full two-minute version.
 
 ## How to approve a design
 
@@ -27,6 +38,8 @@ Ask to see the complete main journey before production work starts. It must show
 - What they see when something fails and how they recover.
 - What they see when the action succeeds.
 - The same important path on a phone-sized screen.
+- The product-specific concept and signature detail.
+- What common AI/template patterns the direction intentionally avoids.
 
 Use this approval question: “Could a new person tell what to do next, why it matters, and whether it worked?” If the answer is no, ask for changes before building more screens.
 
@@ -39,22 +52,25 @@ This app is for: [people]
 The first successful moment is: [one clear task]
 The important jobs are: [three tasks]
 Art direction: [three adjectives]
-Visual motif: [one concrete detail]
+Concept and signature move: [one product-specific idea and one concrete detail]
+Anti-goals: [three things it must not resemble]
 Constraints: [for example: simple, professional, mobile-first, no emoji]
 
-First create three visual directions. Do not build production code yet. Each
-direction must show the full main journey on phone and desktop, plus empty,
-loading, error, and success states. Explain which familiar labels and controls
-make it understandable without a tutorial.
+First create three structurally different visual directions. Do not build
+production code yet. Each direction must differ on at least four visual axes
+and show the full main journey on phone and desktop, plus empty, loading, error,
+and success states. Explain why it belongs to this product, which AI defaults
+it challenges, and which familiar controls make it understandable.
 ```
 
 When a direction is approved, replace the final instruction with:
 
 ```text
 Build the approved direction using the project design tokens and reusable
-components. Preserve the chosen art direction. Use real-looking content, plain
-labels, accessible controls, visible keyboard focus, and a clear primary action.
-Then run the browser quality checks and prepare the UI-QUALITY-REPORT.md.
+components. Preserve the concept, signature move, composition, type voice, and
+responsive behavior instead of reverting to framework defaults. Use real content,
+plain labels, accessible controls, visible keyboard focus, and a clear primary
+action. Then run the browser checks, human-craft pass, and UI-QUALITY-REPORT.md.
 ```
 
 ## How to use the project documents
@@ -63,7 +79,7 @@ Then run the browser quality checks and prepare the UI-QUALITY-REPORT.md.
 | --- | --- |
 | `PRODUCT-BRIEF.md` | Agree on who the app serves and what success looks like before design starts. |
 | `USER-JOURNEYS.md` | List the real tasks a person must be able to finish and how you will know each task is complete. |
-| `DESIGN.md` | Record the approved visual direction, tokens, components, imagery, and movement rules so future changes match. |
+| `DESIGN.md` | Compare three directions, record anti-goals, and preserve the approved concept, composition, tokens, components, imagery, and movement rules. |
 | `ASSET-SOURCES.md` | Keep the source and license record for every outside image, icon set, illustration, font, or animation. |
 | `UI-QUALITY-REPORT.md` | Keep evidence from browser, accessibility, phone/desktop, and human usability checks. |
 
@@ -91,6 +107,8 @@ For a personal app, Anthony plus one unfamiliar person is the minimum. For a pub
 - Do not hide a vital action behind an icon, hover effect, gesture, or tutorial.
 - Give feedback after every important action and offer recovery or Undo when appropriate.
 - Test on a phone before calling it done.
+- If three options are only color variations, ask for the silhouette test and start the direction step again.
+- Ask what three details show a person cared about this exact product; color, radius, and shadow do not count by themselves.
 - A visual effect earns its place only when it makes content, grouping, feedback, or change easier to understand.
 
 For church-related apps, keep the established rule: professional and minimal; no cross/church imagery and no emoji in the interface unless Anthony specifically changes that decision.

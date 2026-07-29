@@ -4,23 +4,24 @@
 
 | Situation | Default | Use it for |
 | --- | --- | --- |
-| Most projects | Claude Design | Fast visual exploration and a clickable primary journey |
+| Fast exploration | Browser direction boards or Claude Design | Compare three complete directions without spending limited external-tool calls |
 | Antigravity or Google-centered work | Google Stitch | Google-native visual exploration and handoff |
-| Complex, long-lived product design | Figma | Shared source of truth, comments, and structured MCP handoff |
+| Team or long-lived design handoff | Optional Figma | Durable shared components, variables, comments, and structured handoff |
 
 Do not require a paid account, plugin, or external service without the owner’s approval. A visual workspace informs implementation; it does not replace responsive browser verification.
 
+The workflow does not depend on Figma. For solo work, the browser direction boards, screenshots, `DESIGN.md`, and tested implementation are enough. If a project needs a long-lived shared design file, use free Figma Starter after local exploration and reserve its limited agent access for the approved journey, reusable system, and implementation comparison. If Figma is disconnected or a free-plan limitation blocks an action, continue with browser evidence and project-owned design documents; do not request a purchase without approval.
+
 ## Direction brief
 
-Before generating anything, write: audience, first successful moment, primary task, constraints, three visual adjectives, one visual motif, and content examples that resemble the real app. Create three directions that differ in hierarchy, composition, and tone—not just color.
+Before generating anything, read `fresh-art-direction.md` and write: audience, first successful moment, primary task, constraints, concept sentence, three precise visual adjectives, signature move, composition rule, type voice, color/material logic, anti-goals, and realistic content examples. Create three directions that differ on at least four visual axes and pass the silhouette test—not just color.
 
-For each direction show the primary start-to-finish journey on a phone and desktop-sized screen, including the decisive action and feedback. Decide with the product owner before coding. Document the approved direction, tokens, components, imagery, and motion in `DESIGN.md`.
+For each direction show the primary start-to-finish journey on a phone and desktop-sized screen, including the decisive action and feedback. Explain why the direction belongs to this product and which common AI defaults it intentionally avoids. Decide with the product owner before coding. Document the approved direction, tokens, components, imagery, responsive composition, anti-goals, and motion in `DESIGN.md`.
 
 ## Handoff prompt
 
-Tell the coding agent: “Build the approved direction from `docs/DESIGN.md`. Preserve the primary journey, use real-looking content, provide responsive layouts and all system states, and apply the quality gate in `UI-QUALITY-REPORT.md`.” Include design files/links only when they are accessible to the agent.
+Tell the coding agent: “Build the approved direction from `docs/DESIGN.md`. Preserve its concept, signature move, composition, type voice, real content, responsive layouts, platform behavior, and all system states. Do not fall back to framework defaults. Apply the distinctiveness, human-craft, usability, and accessibility gates in `UI-QUALITY-REPORT.md`.” Include design files/links only when they are accessible to the agent.
 
 ## Art direction
 
-Use the chosen adjectives and motif to guide type scale, density, color, imagery, radius, and motion. Prefer deliberate hierarchy, generous but purposeful spacing, strong text contrast, and restrained effects. Avoid trend labels as requirements—especially a default glassmorphism look, arbitrary gradients, or decorative motion.
-
+Use the approved concept, adjectives, signature move, and composition rule to guide type scale, density, color, imagery, radius, and motion. Prefer deliberate hierarchy, varied but purposeful rhythm, strong text contrast, carefully edited content, and restrained effects. Avoid trend labels as requirements—especially default glassmorphism, arbitrary gradients, repeated floating cards, pill-heavy interfaces, fake metrics, or decorative motion.
