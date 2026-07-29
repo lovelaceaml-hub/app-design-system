@@ -34,6 +34,10 @@ function fixtureHtml(variant) {
       .hero { order: 2; }
       .list { order: 1; grid-template-columns: repeat(3, 1fr) !important; }
     `,
+    imagery: `
+      .signature-art { background: #132dd8 !important; border-radius: 0 !important; transform: rotate(18deg) scale(.65); }
+      .signature-art::before { background: #ff6f4d !important; transform: translate(45%, -35%) scale(1.8); }
+    `,
   };
   return `<!doctype html>
 <html lang="en">
@@ -49,6 +53,8 @@ function fixtureHtml(variant) {
     .content { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(15rem, .6fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; min-height: calc(100vh - 8rem); padding-top: 2rem; }
     h1 { max-width: 8ch; margin: 0; font-size: clamp(3rem, 8vw, 7rem); line-height: .9; letter-spacing: -.06em; }
     .hero p { max-width: 36ch; color: #626a75; font-size: 1.05rem; line-height: 1.6; }
+    .signature-art { position: relative; width: min(16rem, 58vw); aspect-ratio: 2 / 1; margin-top: 1.25rem; overflow: hidden; background: #d7c7a9; border-radius: 50% 8px 50% 8px; }
+    .signature-art::before { position: absolute; inset: 22% 9% 18% 42%; content: ""; background: #ad634c; border-radius: 50%; }
     .list { display: grid; gap: .75rem; }
     .item { padding: 1rem; background: #f2eee7; border: 1px solid #d9d3c9; border-radius: 14px; font-size: .9rem; }
     .item strong { display: block; margin-bottom: .25rem; }
@@ -67,6 +73,7 @@ function fixtureHtml(variant) {
       <div class="hero">
         <h1>Two roles need care.</h1>
         <p>Prepare the people and assignments before Friday evening without turning service into anonymous metrics.</p>
+        <div class="signature-art" data-signature-design aria-label="Abstract route marker"></div>
       </div>
       <div class="list">
         <div class="item"><strong>Opening prayer</strong>Assigned to Br. Samuel</div>
@@ -373,7 +380,7 @@ test(
       });
       assert.equal((await verifyDesign(fileConfig, { configPath })).pass, true);
 
-      for (const variant of ["typography", "spacing", "color", "layout"]) {
+      for (const variant of ["typography", "spacing", "color", "layout", "imagery"]) {
         activeVariant = variant;
         const result = await verifyDesign(config, { configPath });
         assert.equal(result.pass, false, `${variant} regression should fail`);

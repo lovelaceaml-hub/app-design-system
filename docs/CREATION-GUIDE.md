@@ -6,20 +6,23 @@ This project is a reusable operating system for design decisions. It helps an ag
 
 - `skill/build-polished-apps/` is the instruction set used by Codex, Claude, and Antigravity when they create, redesign, or review an interface.
 - `starter-kit/` contains neutral design tokens, accessible reusable interface examples, a responsive framework-free gallery, and three visibly different art-direction demonstrations.
-- `skill/build-polished-apps/assets/project-contracts/` contains the five project contracts: product brief, user journeys, design record, asset sources, and quality report.
+- `skill/build-polished-apps/assets/project-contracts/` contains the six project contracts: product brief, user journeys, design record, asset sources, hosting decision, and quality report.
 - `skill/build-polished-apps/assets/design-fidelity/` contains the reusable approval, screenshot comparison, hash verification, and HTML review package.
 - `skill/build-polished-apps/assets/external-assets/` contains the reviewed free-first machine-readable source catalog used by both agents.
+- `skill/build-polished-apps/assets/hosting-recommendation/` contains the deterministic questionnaire normalization, recommendation matrix, and Markdown handoff.
+- `skill/build-polished-apps/assets/performance-quality/` contains the production-build browser, transfer, cold-start evidence, and 50-user load evaluator.
 - `docs/` contains the guides Anthony reads: the user manual, setup guide, creation guide, research guide, and resource guide.
 - `tests/` and `playwright.config.js` are the development-only browser quality harness. They do not ship in a lightweight production app.
 
 ## The flow an agent must follow
 
 ```text
-Brief → product-specific art direction → three structural directions
-      → purpose-fit external asset/motion audition
-      → approved clickable main journey → frozen phone/desktop references
+Brief + hosting interview → product-specific art direction → three clickable structural directions
+      → five-or-more exact candidates per relevant category → focused finalist audition
+      → approved complete clickable journey → frozen phone/desktop references
       → implementation with shared tokens → automated fidelity correction loop
-      → browser, craft, and accessibility checks → no-instructions human test
+      → production performance/load gate → browser, craft, and accessibility checks
+      → no-instructions human test
       → quality report → handoff
 ```
 
@@ -33,13 +36,13 @@ This prevents a polished-looking but purposeless dashboard. It also keeps a firs
 
 The agent uses the product's audience, real setting, and first successful moment to define a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. These decisions guide hierarchy, typography, color, image selection, surfaces, and motion. They replace vague requests such as “modern” or “use glassmorphism.”
 
-The agent then produces three **structurally different** directions for the primary journey. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
+The agent then produces three **structurally different clickable** directions for the primary journey. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
 
 The distinctiveness test asks whether a screen could be relabeled for an unrelated AI startup, finance dashboard, or productivity app without changing its layout. If yes, the agent returns to the real product context before styling more screens.
 
 ### 3. Approve a complete journey, not a single hero screen
 
-Before production implementation, the selected direction must show desktop and phone layouts plus empty, loading, error, and success states. This forces important questions into the design early: What happens when no data exists? What does the person do if a request fails? How do they know a save worked?
+Before production implementation, the selected direction must be usable as a clickable model on desktop and phone and include empty, loading, error, and success states. This forces important questions into the design early: What happens when no data exists? What does the person do if a request fails? How do they know a save worked?
 
 The choice of visual workspace is flexible:
 
@@ -50,7 +53,7 @@ The choice of visual workspace is flexible:
 
 The core system does not depend on Figma. When a project needs a long-lived shared design file, use the free Figma Starter plan after local/browser exploration and reserve its limited agent-read allowance for the approved journey, reusable variables/components, and final handoff.
 
-External catalogs enter only after the product concept exists. Claude and Codex share the reviewed 21st CLI at `~/.local/bin/21st` and its local sign-in, plus the source catalog for React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. Agents audition at most three candidates inside the real composition and select on product fit, license, accessibility, dependency/privacy impact, responsive behavior, and reduced-motion quality. Search and retrieval are the default authority boundary; paid generation and external publishing or mutation require a separate request.
+External catalogs enter only after the product concept exists. Claude and Codex share the reviewed 21st CLI at `~/.local/bin/21st` and its local sign-in, plus the source catalog for React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. Each relevant category gets at least five exact links before narrowing; agents audition only the best one to three candidates inside the real composition and select on product fit, license, accessibility, dependency/privacy impact, responsive behavior, and reduced-motion quality. Search and retrieval are the default authority boundary; paid generation and external publishing or mutation require a separate request.
 
 ### 4. Implement using the correct recipe
 
@@ -64,9 +67,13 @@ For a React/Next.js app, start with [shadcn/ui](https://ui.shadcn.com/) componen
 
 In either recipe, agents must use realistic deterministic content, explicit labels, visible focus, an obvious primary action, responsive layouts, and component states. They must avoid unexplained decoration, inconsistent icon families, controls that work only with a mouse, and silent simplification of the approved direction.
 
+The hosting decision runs before infrastructure is chosen. The deterministic recommender selects a baseline from app type, access, services, traffic, bursts, region, sensitivity, cold-start tolerance, budget, and existing architecture. Full-stack work defaults to Firebase App Hosting Blaze; static work can stay on Spark; existing Vercel/Supabase systems remain when migration has no clear benefit; sensitive local work stays behind Tailscale.
+
 ### 5. Prove quality in a browser
 
 The quality harness uses Playwright for critical user journeys, phone and desktop screenshots, visual comparisons, keyboard/focus checks, and automated axe checks. The fidelity tool uses `pixelmatch` and `pngjs` to compare the real app with hashed approved references, fails above one percent by default, and writes actual screenshots, difference maps, JSON results, and a local HTML gallery. It also fails when a reference is missing, altered, the wrong size, or no longer matches the configured direction.
+
+The performance package measures production-build LCP, INP, CLS, response time, primary-data readiness, JavaScript and total transfer, cold-start evidence, and a 50-user representative load. Core failures and undocumented size warnings block completion. Development results support, but do not replace, real-user field metrics and provider monitoring.
 
 Fidelity and regression checks serve different purposes. Fidelity proves the built app still matches Anthony's selected design; regression snapshots prove an already accepted implementation did not change unexpectedly. Both remain development-only.
 
@@ -101,6 +108,7 @@ This system gives a strong process, but it does not force every app to look iden
 An interface is ready to hand off when:
 
 - Its first successful moment is written and works on phone and desktop.
+- Three directions provide clickable key moments and the approved direction is a complete clickable model.
 - One visual direction has been explicitly approved and documented.
 - Privacy-safe phone and desktop references are versioned and their hashes are intact.
 - The real implementation passes `design:verify`, and a fresh reviewer has compared the approved and actual screens.
@@ -108,6 +116,8 @@ An interface is ready to hand off when:
 - All important states are designed and implemented.
 - Keyboard, labels, focus, contrast, text growth, and error recovery meet the project’s WCAG 2.2 AA baseline.
 - Browser tests and screenshot checks have run.
+- `HOSTING-DECISION.md` records the provider, plan, settings, cost controls, and upgrade triggers.
+- The production build passes `performance:verify`, including 50-user load and cold-start evidence.
 - The quality report names three details that demonstrate product-specific human care.
 - A real first-time person has completed a no-instructions task, with results recorded and major problems fixed.
 - Asset sources and license notes are recorded.

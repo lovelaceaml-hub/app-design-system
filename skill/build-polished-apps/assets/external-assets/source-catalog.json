@@ -7,6 +7,9 @@
     "paidGeneration": "never-without-Anthony-approval",
     "licenseCheck": "required-per-shipped-asset",
     "sourceRecord": "docs/ASSET-SOURCES.md",
+    "candidateLinksPerRelevantCategory": 5,
+    "auditionFinalistsMaximum": 3,
+    "candidateLinkRule": "exact-item-pages-not-homepages-or-search-results-when-available",
     "motionRule": "must-improve-comprehension-feedback-or-character-without-blocking-the-task"
   },
   "sources": [

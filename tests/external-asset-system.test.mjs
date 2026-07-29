@@ -26,6 +26,8 @@ test("the external asset catalog is complete and fail-closed", async () => {
     catalog.policy.paidGeneration,
     "never-without-Anthony-approval",
   );
+  assert.equal(catalog.policy.candidateLinksPerRelevantCategory, 5);
+  assert.equal(catalog.policy.auditionFinalistsMaximum, 3);
 
   const requiredSources = new Set([
     "21st-dev",
@@ -69,7 +71,8 @@ test("the external asset catalog is complete and fail-closed", async () => {
   );
   assert.match(reactBits.shipRule, /copyright and permission notice/i);
   assert.match(reactBits.shipRule, /sell, sublicense, or redistribute/i);
-  assert.match(packageJson.scripts.test, /test:asset-system/);
+  assert.match(packageJson.scripts.test, /test:system/);
+  assert.match(packageJson.scripts["test:system"], /test:asset-system/);
 
   const [skill, procedure, contract, setupGuide] = await Promise.all([
     read("skill/build-polished-apps/SKILL.md"),
@@ -90,6 +93,8 @@ test("the external asset catalog is complete and fail-closed", async () => {
   assert.match(procedure, /21st search/);
   assert.match(procedure, /reduced-motion/i);
   assert.match(procedure, /untrusted input/i);
+  assert.match(procedure, /at least five exact/i);
+  assert.match(procedure, /best one to three/i);
   assert.match(contract, /Local project path/);
   assert.match(contract, /Motion fallback/);
   assert.match(contract, /Dependency \/ privacy review/);

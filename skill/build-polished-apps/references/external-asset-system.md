@@ -4,13 +4,23 @@ Use this procedure whenever a new app or redesign could benefit from icons, illu
 
 The machine-readable, reviewed source list is `assets/external-assets/source-catalog.json`. Recheck the exact source page and terms before shipping because pricing, quotas, and licenses can change.
 
+## Two suggestion rounds
+
+Organize suggestions by only the categories that perform a real job in this project: layout/templates, components, icons, typography, photography, illustration, or motion.
+
+1. **Reference round:** before direction creation, present at least five direct, viewable item links per relevant category. State the useful principle, cost starting point, and what must not be copied.
+2. **Adoption round:** after one direction is selected, present at least five exact asset, template, font, icon-family, or component candidates per still-relevant category. Each candidate needs its product job, exact source page, current free/paid status, license/terms link, dependency or file weight, accessibility/reduced-motion note, and phone/desktop behavior.
+3. **Audition:** place only the best one to three candidates inside the actual clickable composition. Do not install or retrieve five alternatives merely to satisfy the shortlist requirement.
+
+Homepage links, search-result pages, and unnamed “inspiration” do not count as candidate links when an exact item page exists. Irrelevant categories are omitted rather than padded with weak options.
+
 ## Agent discovery order
 
 1. Write the asset’s job in one sentence: what content, feedback, state change, or product character will it improve?
 2. Search only after the product concept, signature move, and anti-goals exist. Searching first encourages a template-led design.
 3. For React interfaces, use `21st search "<product context + component job>"` to find candidates, then inspect React Bits, Motion Primitives, or Motion when purposeful animation could help. Search and metadata are free; component-code retrieval is metered.
 4. For icons, search Iconify but choose one coherent family and verify that set’s license. For cross-platform illustrative animation, inspect a specifically licensed LottieFiles item. Use unDraw, Pexels, or Unsplash only when illustration or imagery has a real information or art-direction purpose.
-5. Present at most three viable candidates inside the actual screen. Compare them on product fit, originality after customization, license, dependency weight, accessibility, phone behavior, desktop behavior, and reduced-motion behavior.
+5. Build the two required shortlists, then present at most three viable finalists inside the actual clickable screen. Compare them on product fit, originality after customization, license, dependency weight, accessibility, phone behavior, desktop behavior, and reduced-motion behavior.
 6. Record the selected asset in `docs/ASSET-SOURCES.md` before it enters an approved design reference. Vendor the exact approved file or reviewed source into the project rather than depending on an unstable preview URL.
 
 ## 21st connector
@@ -69,5 +79,6 @@ An external asset or component may ship only when all answers are clear:
 | Was dependency, network, privacy, and bundle impact inspected? | Yes |
 | Does it work intentionally on phone and desktop? | Yes |
 | Is it included in the approved fidelity evidence? | Yes |
+| Did the relevant category have at least five exact candidates before narrowing? | Yes |
 
 Missing evidence blocks adoption. Do not use screenshots or assets from Mobbin or another product as shippable material; pattern research is for understanding, not copying.

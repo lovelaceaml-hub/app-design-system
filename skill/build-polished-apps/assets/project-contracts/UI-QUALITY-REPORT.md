@@ -6,6 +6,8 @@
 - **Tester:**
 - **Browser and device / viewport:**
 - **Primary journey evidence (link, screenshots, or test run):**
+- **Clickable prototype route:**
+- **Hosting decision:** `docs/HOSTING-DECISION.md`
 
 ## Quality gate
 
@@ -28,6 +30,11 @@
 | Phone and desktop are intentionally composed | Pass / Fail | | |
 | Typography, rhythm, and optical alignment reviewed | Pass / Fail | | |
 | Target-platform behavior follows current guidance | Pass / Fail | | |
+| Clickable prototype completes on phone and desktop | Pass / Fail | | |
+| Hosting decision is complete and current | Pass / Fail | | |
+| Production-build performance gate | Pass / Fail | | |
+| 50-user representative load gate | Pass / Fail | | |
+| Cold-start and repeat-visit evidence | Pass / Fail | | |
 
 ## Design-to-build fidelity
 
@@ -48,10 +55,25 @@
 - **Reference hashes unchanged:** Yes / No
 - **Material visual revision re-approved by Anthony, if applicable:**
 
+## Performance quality
+
+| Route / journey | LCP p75 | INP p75 | CLS p75 | TTFB | Primary data | JS / transfer | Result |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| | | | | | | | |
+
+- **Production build checked:**
+- **Phone/mobile-network check:**
+- **Repeat-visit check:**
+- **Cold-start strategy and evidence:**
+- **50-user representative load result:**
+- **Provider/live or packaged comparison:**
+- **Approved JavaScript or transfer-size exceptions:**
+
 ## Distinctiveness and human craft
 
 - **Could this layout be relabeled for an unrelated app without structural change? Why not?**
 - **Generic patterns found and refined:**
+- **Repeated card/grid/pill patterns challenged:**
 - **Three details that show product-specific care:**
 - **Remaining visual compromise, if any:**
 
@@ -65,3 +87,4 @@
 
 - **Release decision:** Ready / Fix before release
 - **Known limitations and next action:**
+- **Static-only prototype, missing hosting decision, or performance failure:** None / Blocks completion

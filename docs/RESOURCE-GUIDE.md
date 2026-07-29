@@ -12,6 +12,10 @@ Use fewer, better-chosen assets. A consistent icon family, a few purposeful phot
 4. Record every external item in the project’s `ASSET-SOURCES.md`: exact page, creator, current license, checked date, local path, modifications, product job, attribution, motion fallback, and dependency/privacy review.
 5. Recheck the source’s license before publishing. This guide is practical help, not legal advice.
 
+## How suggestions are organized
+
+For each category that performs a useful job in the current project, the agent provides at least five exact item links. Categories with no product job are omitted. After Anthony selects a direction, the agent supplies at least five adoption candidates per remaining category with license, cost, dependency/weight, accessibility, reduced-motion, and phone/desktop notes, then auditions only the best one to three in the clickable model.
+
 ## Recommended sources
 
 | Need | Recommended source | Cost starting point | Best for | Important licensing / handoff note |

@@ -6,7 +6,7 @@
 
 ## Result
 
-The automated, accessibility, responsive, visual, and approved-design fidelity checks pass. The reusable fidelity gate now fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive or distinctive; every adaptation still requires full-size design review and real-person testing.
+The automated, accessibility, responsive, visual, approved-design fidelity, hosting-recommendation, and performance-evaluation checks pass. The reusable fidelity gate now fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive, distinctive, or fast for every real user; every adaptation still requires full-size design review, production monitoring, and real-person testing.
 
 ## Permanent fidelity gate
 
@@ -18,6 +18,7 @@ The automated, accessibility, responsive, visual, and approved-design fidelity c
 | Spacing regression | Correctly blocked | Intentional padding and gap changes exceeded the 1% limit. |
 | Color regression | Correctly blocked | Intentional foreground, background, surface, and border changes exceeded the 1% limit. |
 | Layout regression | Correctly blocked | An intentional column and content-order change exceeded the 1% limit. |
+| Imagery regression | Correctly blocked | An intentional signature-art shape, color, and composition change exceeded the 1% limit. |
 | Reference integrity | Pass | Missing, altered, replaced-without-new-approval, uncommitted, and contract-mismatched references fail closed. |
 | Protected composition | Pass | Navigation, headings, primary actions, and signature design elements cannot be masked directly or through a wrapper. |
 | Local and deployed targets | Pass | Alternate target verification keeps separate evidence instead of overwriting local results. |
@@ -39,8 +40,30 @@ Each project records per-screen mismatch percentages and reviewer decisions in i
 | Motion quality | Pass | Motion needs a useful job, keyboard/touch equivalence, reduced-motion meaning, flashing protection, phone performance, and stable fidelity evidence. |
 | Framework fit | Pass | React sources stay in React projects; buildless PWAs use project-owned CSS/Web Animations/SVG or a specifically licensed Lottie asset instead of importing React. |
 | Independent review | Pass | A fresh reviewer rechecked workflow ordering, React Bits licensing, 21st terms, repeatable per-asset evidence, and normal-test enforcement and found no remaining blockers. |
+| Two organized shortlists | Pass | Every relevant category requires five exact item links in the reference and adoption rounds before narrowing to one to three finalists. |
+| Static-only approval blocked | Pass | Three directions need clickable key moments; the selected direction needs a complete clickable phone/desktop journey and important states. |
+| Mechanical click proof | Pass | The contract browser activates every direction and at least four selected-journey moments at phone and desktop sizes; each explicit outcome must be absent before activation and visible afterward. |
+| Important-state identity | Pass | Empty, loading, error, and success each require a unique visible selector at phone and desktop sizes, while the other three state markers must be hidden; four identical generic shells cannot pass. |
+| Signature motion proof | Pass | Approved signature motion must change its deterministic state marker and retain a visible outcome with both normal and reduced-motion settings; a deliberately inert version fails. |
 
 The system does not automatically install a search result. Retrieved code remains untrusted input and must pass source, dependency, privacy, accessibility, performance, responsive, licensing, and fidelity review first.
+
+## Hosting and performance system
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Full-stack default | Pass | The 500-visit/day, 50-simultaneous-user scenario recommends Firebase App Hosting Blaze, 512 MiB, concurrency 80, `minInstances: 0`, `maxInstances: 3`, and measure-then-warm. |
+| Static default | Pass | Only a genuinely static app without database, uploads, jobs, email, AI, or real-time services recommends Firebase Hosting Spark. |
+| Existing architecture | Pass | Vercel/Supabase stays in place when migration has no clear benefit. |
+| High-burst scaling | Pass | More than 50 simultaneous users or a scheduled burst raises the tested ceiling to 10 without forcing a warm instance. |
+| Sensitive local boundary | Pass | Sensitive local work remains bound to `127.0.0.1` behind Tailscale until public hosting is approved. |
+| Cost controls | Pass | The decision record requires $5/$10/$20/$25 alerts, a $25 manual review, and an explicit reminder that Firebase alerts are not hard caps. |
+| Core performance failures | Pass | LCP, INP, CLS, response, primary-data, 5xx, load p95, and slowdown regressions fail mechanically. |
+| Size warnings | Pass | JavaScript and transfer warnings block completion unless Anthony approves a specific documented exception. |
+| Missing evidence | Pass | Missing routes, fewer than four samples, missing 50-user load evidence, missing cold-start strategy, and weak exceptions fail closed. |
+| Production and network evidence | Pass | Local runs require a production build and production server; phone routes use simulated fast mobile networking and every route must include passing first-visit and repeat-visit evidence. |
+| Public-cache freshness | Pass | The questionnaire requires a public-content freshness answer and turns it into a specific `s-maxage`/`stale-while-revalidate` policy; private content remains `private, no-store`. |
+| Cold-start proof | Pass | Non-static apps require a dated provider artifact with measured p95 or four genuinely cold samples; prose and cache-busted warm requests cannot pass. |
 
 ## Browser evidence
 
@@ -88,10 +111,12 @@ Static starter-kit checks passed.
 
 npm test
 20 Playwright checks passed
-1 external asset contract passed as part of the normal test command
+1 external asset, 5 clickable-design/motion, 7 hosting, 6 performance,
+and 1 workflow contract passed
+1 fidelity integration passed as part of the normal test command
 
 npm run test:fidelity-tool
-1 passed: seven reference cases, four intentional visual regressions,
+1 passed: seven reference cases, five intentional visual regressions,
 and fail-closed approval, integrity, masking, route, and threshold checks
 
 npm audit

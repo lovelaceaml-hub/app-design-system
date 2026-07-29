@@ -6,9 +6,9 @@ This guide uses Anthony's chosen core setup: Codex or Claude Code, Claude Design
 
 1. Open the project in Codex, Claude, or Antigravity.
 2. Say: “Use the `build-polished-apps` system for this app.”
-3. Give the agent the people, first successful moment, three main jobs, and desired art direction.
-4. Say: “Use the fresh-art-direction process. Make three structurally different directions that pass the silhouette and generic-AI tests.”
-5. Ask it to show a clickable main journey and the full phone and desktop compositions.
+3. Answer the design and hosting questions in groups of one to three; the agent discovers the technical facts.
+4. Say: “Use the fresh-art-direction process. Make three structurally different clickable directions that pass the silhouette and generic-AI tests.”
+5. Use the selected complete clickable journey and its full phone and desktop compositions before approving it.
 
 The system’s starter kit and templates are enough to begin. Use Claude Design, Stitch, or Figma only when one will help you make or communicate the visual direction.
 
@@ -36,6 +36,15 @@ npm run design:review
 
 Anthony does not need to run them. Codex or Claude owns the setup and verification.
 
+## Hosting recommendation and performance gate
+
+1. Copy `HOSTING-DECISION.md` from `skill/build-polished-apps/assets/project-contracts/` into the app’s `docs/`.
+2. Let the agent ask the remaining hosting questions and run the deterministic recommender in `assets/hosting-recommendation/`.
+3. Recheck official pricing, plan terms, quotas, and region support; record the source links and date.
+4. Copy `assets/performance-quality/scripts/performance-quality.mjs` and its config into the project.
+5. Add `performance:verify`, configure deterministic production routes and one safe 50-user load route, build the app, and run the command.
+6. Record the results in `UI-QUALITY-REPORT.md`. Core failures and undocumented size warnings block completion.
+
 ## External assets and motion shared by Claude and Codex
 
 The reviewed 21st.dev connector is installed once at:
@@ -59,10 +68,12 @@ Search is free; free component-code retrieval has a current allowance. The agent
 The shared source catalog is `skill/build-polished-apps/assets/external-assets/source-catalog.json`. Claude and Codex must:
 
 1. Start with the app’s product concept, not an external template.
-2. Audition no more than three relevant assets inside the real phone and desktop screen.
-3. Check the exact license, dependencies, network behavior, accessibility, and performance.
-4. Record the selected item in `ASSET-SOURCES.md`.
-5. Include its normal and reduced-motion behavior in the approved design and fidelity evidence.
+2. Provide at least five exact item links per relevant category in the reference round.
+3. Provide at least five adoption candidates per still-relevant category after direction selection.
+4. Audition only the best one to three inside the real clickable phone and desktop screen.
+5. Check the exact license, dependencies, network behavior, accessibility, and performance.
+6. Record the selected item in `ASSET-SOURCES.md`.
+7. Include its normal and reduced-motion behavior in the approved design and fidelity evidence.
 
 The connector is read-only by default. Agents may search and retrieve, but never publish, edit, delete, submit, change a profile, use paid generation, or spend credits without Anthony’s explicit request.
 

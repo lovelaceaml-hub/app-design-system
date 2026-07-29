@@ -9,6 +9,14 @@
 - **Useful principle from each reference:**
 - **What must not be copied:**
 
+## Organized candidate links
+
+For each category that is relevant, record at least five exact links before narrowing. Omit categories that have no product job.
+
+| Category | Exact item link | Useful job / principle | Free or paid | Current terms / license | Performance and responsive note | Shortlist round |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | Reference / adoption |
+
 ## Direction comparison
 
 | Direction | Concept + three adjectives | Signature move | Composition + type voice | Color / material / imagery | Phone vs desktop | Anti-goals |
@@ -35,6 +43,12 @@
 - **Material / imagery logic:**
 - **Three anti-goals:**
 - **Why this belongs to the audience and first successful moment:**
+- **Clickable prototype route or file:**
+- **Phone interactions verified:**
+- **Desktop interactions verified:**
+- **Decisive action and recovery verified:**
+- **Empty / loading / error / success states verified:**
+- **Static-only approval prohibited:** Confirmed
 
 ## Frozen fidelity references
 
@@ -47,6 +61,7 @@
 - **Additional journey/state references:**
 - **Reference replacement rule:** Material visual revisions require Anthony's approval; implementation mismatches never justify replacing the reference.
 - **Documented non-material accessibility adaptations:**
+- **Prototype and implementation use the same deterministic fixture:**
 
 ## Hierarchy and content
 

@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "performance:verify": "node scripts/performance-quality.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

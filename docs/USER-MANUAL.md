@@ -6,21 +6,21 @@ This is the everyday playbook for turning an app idea into something that feels 
 
 1. Open the app project in Codex or Claude.
 2. Say: “Use the `build-polished-apps` system for this app.”
-3. Answer five simple questions in the project’s `PRODUCT-BRIEF.md`:
+3. Answer the short questions the agent asks, one to three at a time. It fills `PRODUCT-BRIEF.md` and `HOSTING-DECISION.md`, including:
    - Who will use the app?
    - What is the first useful thing they should accomplish?
    - What are their three most important jobs?
    - What could confuse, frustrate, or harm them?
    - What is deliberately out of scope for this first version?
 4. Work with the agent to choose three precise adjectives, one concept sentence, one signature move, and three anti-goals. Avoid vague words such as “modern,” “clean,” or “premium.”
-5. Ask the agent to make **three structurally different visual directions** for the main journey, including a phone view and desktop view. They must differ on at least four visual axes and pass the silhouette test.
+5. Ask the agent to make **three structurally different clickable visual directions** for the main journey, including phone and desktop. They must differ on at least four visual axes and pass the silhouette test.
 6. Pick the one that makes the main task clearest. Do not choose only by the most dramatic screenshot.
 
 For the shortest version, say:
 
 ```text
 Use build-polished-apps and the fresh-art-direction process. Make three
-structurally different directions with real content, phone and desktop
+structurally different clickable directions with real content, phone and desktop
 compositions, and clear anti-goals. Challenge generic AI dashboard patterns.
 Do not build production code until I approve one.
 ```
@@ -31,15 +31,15 @@ See the [Fresh Design Playbook](FRESH-DESIGN-PLAYBOOK.md) when you want the full
 
 Claude and Codex now share a reviewed external source catalog. You do not need to find or download assets yourself. Say:
 
-> Use the external asset system. Show me up to three purpose-fit component, icon, illustration, type, or motion candidates inside the actual design—not as isolated demos.
+> Use the external asset system. Organize at least five exact links for each category that matters to this app, then show only the best one to three finalists inside the clickable design.
 
-The agent searches sources appropriate to the app, checks the exact license and dependencies, customizes the selected work, tests phone/desktop and reduced motion, and records it in `ASSET-SOURCES.md`. An external component cannot become the app’s identity or override the approved design.
+The agent first gives five or more direct item links per relevant category, then narrows. It checks the exact license and dependencies, customizes selected work, tests phone/desktop and reduced motion, and records shipped items in `ASSET-SOURCES.md`. An external component cannot become the app’s identity or override the approved design.
 
 The free-first sources include 21st.dev, React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. The agent may search and retrieve from 21st.dev, but paid generation and publishing are not part of this permission.
 
 ## How to approve a design
 
-Ask to see the complete main journey before production work starts. It must show:
+Ask to use the complete main journey before production work starts. It must be clickable and show:
 
 - Where the person begins.
 - The normal successful path.
@@ -57,7 +57,7 @@ When you decide, say one clear sentence:
 
 > I approve [direction name] for implementation.
 
-That is your only technical checkpoint. The agent records the selection, freezes privacy-safe phone and desktop references, builds the real app, compares it with those references, fixes mismatches, and gives you a side-by-side review. Do not approve a design that shows only one attractive screen.
+That is your only technical checkpoint. The agent records the selection, freezes privacy-safe phone and desktop references, builds the real app, compares it with those references, fixes mismatches, and gives you a side-by-side review. Do not approve an inert board, screenshots, or one attractive screen.
 
 ## The message to paste into Codex or Claude
 
@@ -72,7 +72,7 @@ Concept and signature move: [one product-specific idea and one concrete detail]
 Anti-goals: [three things it must not resemble]
 Constraints: [for example: simple, professional, mobile-first, no emoji]
 
-First create three structurally different visual directions. Do not build
+First create three structurally different clickable visual directions. Do not build
 production code yet. Each direction must differ on at least four visual axes
 and show the full main journey on phone and desktop, plus empty, loading, error,
 and success states. Explain why it belongs to this product, which AI defaults
@@ -88,7 +88,8 @@ fictional content. Preserve the concept, signature move, composition, type voice
 spacing, color, imagery, and responsive behavior instead of reverting to
 framework defaults. Run design:verify, correct every unexplained mismatch, and
 show me the design:review comparison. Do not replace references to hide a failure.
-Then run the browser, accessibility, human-craft, and UI-QUALITY-REPORT checks.
+Run performance:verify on the production build, then run the browser,
+accessibility, human-craft, hosting, and UI-QUALITY-REPORT checks.
 ```
 
 ## What prevents the real app from looking worse
@@ -105,6 +106,14 @@ The app is not finished when:
 
 Minor semantic, focus, reduced-motion, label, or contrast improvements remain welcome. If an accessibility correction materially changes the visible direction, the agent shows the revised design before replacing the approved reference.
 
+## How hosting and speed are chosen
+
+The agent asks about app type, access, services, daily and simultaneous use, event bursts, user location, data sensitivity, uptime, cold starts, custom domains, and budget. It recommends the provider and exact settings in `HOSTING-DECISION.md`.
+
+For a typical new full-stack React/Next.js app, the starting recommendation is Firebase App Hosting Blaze with Firebase Authentication and Firestore, 512 MiB, concurrency 80, zero warm instances, and maximum 3 instances. The agent measures first and recommends one warm instance only when cold starts fail the speed gate.
+
+Run `performance:verify` with the production build. The app must meet the Core Web Vitals, response, primary-data, transfer, cold-start, repeat-visit, and 50-user load checks in the [Hosting Guide](HOSTING-GUIDE.md).
+
 ## How to use the project documents
 
 | Document | What you do with it |
@@ -113,7 +122,8 @@ Minor semantic, focus, reduced-motion, label, or contrast improvements remain we
 | `USER-JOURNEYS.md` | List the real tasks a person must be able to finish and how you will know each task is complete. |
 | `DESIGN.md` | Compare three directions, record anti-goals, and preserve the approved concept, composition, tokens, components, imagery, movement rules, reference paths, and approval record. |
 | `ASSET-SOURCES.md` | Keep the source and license record for every outside image, icon set, illustration, font, or animation. |
-| `UI-QUALITY-REPORT.md` | Keep fidelity percentages and reviewer evidence alongside browser, accessibility, phone/desktop, and human usability checks. |
+| `HOSTING-DECISION.md` | Keep the questionnaire, provider, plan, settings, cost controls, performance targets, and upgrade triggers. |
+| `UI-QUALITY-REPORT.md` | Keep fidelity and performance evidence alongside browser, accessibility, phone/desktop, and human usability checks. |
 
 The agent can create these from the included templates. Keep them up to date as the app changes; they are the plain-language memory of why the interface is the way it is.
 
