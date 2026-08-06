@@ -5,6 +5,7 @@
 - **Website:** none — this is a shared design skill and starter kit that runs locally on this Mac
 - **Status:** Local only
 - **Docs:**
+  - [Shared Stitch Design Handoff](DESIGN.md) — current visual rules for Codex, Claude, and Stitch
   - [User Manual](docs/USER-MANUAL.md) — how to use it
   - [Setup Guide](docs/SETUP-GUIDE.md) — how to install or run it
   - [Creation Guide](docs/CREATION-GUIDE.md) — how it was built

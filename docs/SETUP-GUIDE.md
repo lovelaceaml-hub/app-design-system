@@ -105,6 +105,12 @@ Google describes Stitch as an experiment for turning prompts and images into UI 
 
 Do not treat exported code as finished production code. It still needs the accessibility, responsive, and human usability checks in this system.
 
+### Current Stitch connection on this Mac
+
+Codex's Stitch MCP connection is active and can read Anthony's private Stitch projects. The Stitch API credential is stored in macOS Keychain under the service `codex-stitch-api-key`; it is loaded at runtime by `/Users/anthony/Projects/app-design-system/tools/stitch-mcp-keychain-wrapper.sh` and is not stored in `/Users/anthony/.codex/config.toml`.
+
+The shared visual handoff is `/Users/anthony/Projects/app-design-system/DESIGN.md`. Claude has the Stitch design, build, and utility skills installed; a separate live Claude-side Stitch MCP connection must still be verified if Claude needs to read Stitch projects directly.
+
 ## Optional: Figma Starter for long-lived handoff
 
 Figma is not required for high-quality design or implementation. Add free Figma Starter only when a project needs a maintained component library, a shared visual source of truth, or handoff to other designers and developers. Figma’s MCP server can give a coding agent structured information from selected frames, components, layouts, and variables, but it does not automatically create better design or perfect code. See [Figma’s MCP introduction](https://developers.figma.com/docs/figma-mcp-server/).
@@ -134,6 +140,8 @@ Create these pages:
 Figma Starter allows [three pages per collaborative file](https://www.figma.com/pricing-faq/), so keep the complete direction boards together on page 00. Use semantic layer names, Auto Layout, variables for tokens, reusable components, and ordinary labeled text notes for behavior. [Saved Figma annotations require a paid plan](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs) and are not part of this setup. If the free plan blocks an agent action, continue with the local design documents and browser screenshots. Do not upgrade without Anthony's approval.
 
 The connection is ready only when Figma's sign-in and **Allow access** flow completes and Codex can see Figma tools. Requesting the plugin installation by itself is not proof that it is connected.
+
+**Verified August 6, 2026:** Codex can see the Figma tools and the connector recognizes Anthony Lovelace's Figma account. The account is on a Starter team with a View seat. A separate Claude Code Figma MCP connection has not been verified.
 
 ### Connect Figma to Claude Code (optional)
 
