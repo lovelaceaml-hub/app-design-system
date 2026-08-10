@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-STITCH_API_KEY="$(/usr/bin/security find-generic-password -a "anthony" -s "codex-stitch-api-key" -w)"
+STITCH_API_KEY="$(/usr/bin/security find-generic-password -a "$USER" -s "codex-stitch-api-key" -w)"
 export STITCH_API_KEY
 
 exec /Users/anthony/.nvm/versions/node/v24.18.0/bin/node \
