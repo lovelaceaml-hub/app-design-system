@@ -82,6 +82,7 @@ Read the applicable implementation recipe: [vanilla-firebase.md](references/vani
 - Motion must explain hierarchy or change, confirm feedback, direct attention, or express a restrained product-specific signature. Provide a meaningful static/reduced-motion equivalent.
 - Do not ship a generic AI-dashboard composition, stock marketing copy, default component-library styling, or decoration without a product-specific reason.
 - Phone and desktop must be intentionally composed for their available space, not merely stacked or stretched versions of one layout.
+- Make every new app and redesign journey-driven: define the primary first-success moment and decisive action before expanding the screen set. If an existing app uses tab navigation, preserve its established mobile convention—an intentional left/right swipe changes tabs only when `|dx| ≥ 60 px`, `|dx| > 1.5·|dy|`, and the gesture completes in under 600 ms, with no wrap; tapping or clicking the header returns home. Keep visible tab controls and a visible, keyboard-accessible home path for the same actions, because gestures are optional enhancements, never the sole control.
 - Typography, spacing, color, imagery, composition, and signature elements may not be silently simplified after approval.
 - Keep one product identity while following current Apple, Android, Windows, and web behavior for each target platform.
 - Do not copy another product’s screens. Research patterns for understanding, then create original layouts and content.
