@@ -18,10 +18,10 @@ That is the app's *first successful moment*. It tells the design agent what to o
 
 1. **Write the product brief.** Name the people using the app, their first successful moment, their three main tasks, what could go wrong, and what the app will not do yet.
 2. **Build an art direction.** Use a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. Do not begin with a vague trend name such as “modern” or “make it glassmorphism.”
-3. **Explore three structural directions.** Use the browser direction lab, Claude Design, Stitch, or Figma to make three complete directions for the main task. Require differences on at least four axes and a silhouette test. Compare clarity and fit, not just which screenshot is prettiest.
+3. **Explore two or three structural directions in Stitch.** Use the same primary start moment, require differences on at least four axes and a silhouette test, commit phone/desktop evidence, and compare clarity and fit rather than the prettiest screenshot.
 4. **Audition external material deliberately.** After the concept exists, compare at most three purpose-fit component, icon, image, font, or motion candidates inside the real phone and desktop composition. Reject anything with unclear terms, weak accessibility, unjustified dependencies, or generic template character.
-5. **Complete one clickable journey.** Before building the full app, make the main path work from beginning to end. Include its empty, loading, error, and success moments, and check it on a narrow phone screen.
-6. **Build with shared rules.** Codex or Claude implements the approved concept, composition, tokens, components, and reviewed assets without falling back to framework defaults.
+5. **Complete one selected clickable journey.** After Anthony chooses a direction, expand only that option. Commit its runtime-neutral prototype, including empty, loading, error, and success moments on phone and desktop.
+6. **Freeze and build from shared targets.** Add the prototype, fidelity manifest, reference commit, and stable target ID to the active plan. Every UI section cites them; Codex, Claude, or Antigravity implements without inventing or falling back to framework defaults.
 7. **Run the human-craft pass.** Review full-size phone and desktop screenshots for type, line breaks, rhythm, optical alignment, purposeful containers, realistic content, motion, and platform behavior. Name three details that show product-specific care.
 8. **Test the actual experience.** Run automated checks, then give a first-time person one realistic goal without explaining the interface. Fix what blocks, confuses, or delays them.
 
@@ -95,9 +95,9 @@ For a personal/internal app, Anthony and one person unfamiliar with the app are 
 
 | Tool | Best role | Default decision |
 | --- | --- | --- |
-| Claude Design | Explore polished visual directions and share a prototype before code. | Default visual workspace when Anthony already has access. It is a research-preview feature for certain Claude subscriptions, so it is not a reason to buy a plan. |
-| Google Stitch | Explore prompt- or image-based UI directions, especially in a Google/Antigravity workflow. | Optional alternative to Claude Design. |
-| Figma Starter + Figma MCP | Optionally preserve the approved journey, variables, components, and layouts for a team or long-lived handoff. | Skip it for normal solo work; explore locally first and add it only when a durable shared source of truth has clear value. |
+| Google Stitch | Generate two or three privacy-safe visual directions, manage the design system, use permitted references, and create the selected prototype. | Anthony's default lean visual workspace. Export and commit runtime-neutral files; remote state is never the sole handoff. |
+| Local browser direction board | Preserve the same direction and prototype contract when Stitch is temporarily unavailable. | Fallback only after Anthony chooses it; never a silent tool switch. |
+| Figma Starter + Figma MCP | Optional team or long-lived handoff. | Not part of the default; use only after Anthony explicitly chooses it for the project. |
 | Codex or Claude | Turn the approved design and project rules into working, accessible code. | Use for implementation and review. |
 | Shared external asset system | Search 21st.dev and the reviewed free-first source catalog for selective components, icons, imagery, fonts, and motion. | Use only after art direction exists; customize, license-check, test, and include the selection in fidelity evidence. |
 | Antigravity or another independent agent | Browser-test and critique the result without the builder’s assumptions. | Use as a second set of eyes before handoff. |
@@ -117,12 +117,12 @@ Concept and signature move: [one product-specific idea and one concrete detail]
 Anti-goals: [three things the design must not resemble]
 Important constraints: [for example: professional, no emoji, works on phone]
 
-Create three structurally different visual directions for the main journey.
-Make them differ on at least four visual axes and pass the silhouette test. For
-each, show phone and desktop plus empty, loading, error, and success states.
-Explain why it belongs to this product, which AI defaults it challenges, and why
-a first-time person would understand the next step. Do not write production code
-until I approve one direction.
+Use Google Stitch to create two or three structurally different visual directions
+for the same primary start moment. Make them differ on at least four visual axes,
+pass the silhouette test, and export committed phone/desktop evidence. Stop for
+Anthony to choose. Then expand only the selected direction into a runtime-neutral
+clickable prototype with empty, loading, error, and success states. Freeze the
+approved target ID and committed files into the active plan before production code.
 ```
 
 ## Sources used in this guide

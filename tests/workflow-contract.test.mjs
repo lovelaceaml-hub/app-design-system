@@ -10,7 +10,7 @@ async function read(relativePath) {
   return readFile(path.join(root, relativePath), "utf8");
 }
 
-test("the permanent workflow requires a clickable model, short interview, hosting record, and performance gate", async () => {
+test("the permanent workflow locks interview, Stitch directions, Anthony's choice, one prototype, plan targets, and production gates", async () => {
   const [skill, interview, visual, assets, performance, design, quality, packageJson] = await Promise.all([
     read("skill/build-polished-apps/SKILL.md"),
     read("skill/build-polished-apps/references/design-hosting-interview.md"),
@@ -28,19 +28,29 @@ test("the permanent workflow requires a clickable model, short interview, hostin
   assert.equal(contracts.filter((name) => name.endsWith(".md")).length, 6);
   assert.ok(contracts.includes("HOSTING-DECISION.md"));
   assert.match(skill, /groups of one to three/i);
-  assert.match(skill, /clickable/i);
+  assert.match(skill, /two or three.*directions/i);
+  assert.match(skill, /Google Stitch is the default/i);
+  assert.match(skill, /Anthony chooses one direction before the full prototype/i);
+  assert.match(skill, /runtime-neutral prototype/i);
+  assert.match(skill, /## Frozen design targets/);
+  assert.match(skill, /Every implementation section that changes UI must cite that target ID/i);
+  assert.match(skill, /must not invent a second visual system/i);
   assert.match(skill, /performance:verify/);
   assert.match(skill, /DESIGN-CANDIDATES\.json/);
   assert.match(interview, /one to three short questions/i);
   assert.match(interview, /Firebase App Hosting Blaze/);
-  assert.match(visual, /complete clickable model/i);
+  assert.match(visual, /prototype only the selected direction/i);
+  assert.match(visual, /committed project files/i);
+  assert.match(visual, /Every implementation section that changes UI must cite that same target ID/i);
   assert.match(assets, /at least five direct/i);
   assert.match(assets, /at least five exact/i);
   assert.match(assets, /best one to three/i);
   assert.match(performance, /50 simultaneous users/i);
   assert.match(performance, /simulated fast mobile networking/i);
   assert.match(performance, /repeat visit/i);
-  assert.match(design, /Clickable prototype route/);
+  assert.match(design, /clickable prototype route/i);
+  assert.match(design, /Stable target ID/);
+  assert.match(design, /UI implementation sections that cite this target ID/);
   assert.match(design, /at least five exact links/i);
   assert.match(quality, /Performance quality/);
   assert.match(quality, /Hosting decision/);

@@ -37,7 +37,7 @@ For every reference, record:
 
 Do not use “make it like [product]” as the art direction. A reference is evidence for a decision, not a screen to trace.
 
-## Three directions that are genuinely different
+## Two or three directions that are genuinely different
 
 Each direction must include a concept sentence, three adjectives, signature move, content hierarchy, type voice, color/material logic, phone composition, desktop composition, and anti-goals.
 
@@ -50,7 +50,7 @@ The directions must differ on at least four of these six axes:
 5. Imagery or illustration
 6. Motion and interaction character
 
-They must also pass a **silhouette test**: when viewed small or in grayscale, the page structures should still be recognizably different. Three colorways of the same card grid are one direction, not three.
+They must also pass a **silhouette test**: when viewed small or in grayscale, the page structures should still be recognizably different. Two or three colorways of the same card grid are one direction, not distinct directions.
 
 ## Generic AI defaults to challenge
 
@@ -98,25 +98,11 @@ Keep the product identity consistent while adapting behavior:
 
 Do not imitate platform chrome in a web screenshot. Use the real target platform's components or behavior during implementation.
 
-## Optional Figma Starter workflow
+## Stitch direction workflow
 
-Figma is not required for high-quality art direction or implementation. Use it only when an app needs a maintained shared visual source of truth or handoff to other people. Its MCP read allowance is limited, so use browser-built direction boards for iteration and reserve Figma calls for high-value moments.
+Use Google Stitch as Anthony's default direction workspace. Generate two or three privacy-safe structural directions, export phone and desktop evidence, and let Anthony choose before building the full clickable journey. Expand only the selected direction, then export a runtime-neutral prototype and commit it with the design record. A remote Stitch project is useful working state but never the sole handoff.
 
-Use one Figma file per app with these pages:
-
-1. `00 Brief + references + three directions`
-2. `01 Approved journey`
-3. `02 Components + handoff`
-
-Figma Starter allows [three pages per collaborative file](https://www.figma.com/pricing-faq/). Keep the direction boards together on page 00. Use semantic layer names, Auto Layout, variables for tokens, reusable components, and ordinary labeled text notes for behavior. Do not require [saved annotations, which need a paid plan](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs). If agent write-to-canvas is unavailable on the Starter plan, build the direction boards in the browser, add screenshots or approved frames to Figma manually, and continue. Do not purchase or upgrade a plan without Anthony's approval.
-
-Reserve MCP use for:
-
-- Creating or checking the file structure and variables
-- Reading the approved frame before implementation
-- Comparing the coded result with the approved design
-
-Do not spend limited calls repeatedly reading exploratory frames that are about to change.
+If Stitch is unavailable, preserve the brief and ask Anthony whether to wait or use the local browser fallback. Do not silently switch tools or let production code become the first place a design decision is made.
 
 ## Prompts
 
@@ -124,11 +110,12 @@ Do not spend limited calls repeatedly reading exploratory frames that are about 
 
 ```text
 Use the build-polished-apps skill and its fresh-art-direction reference.
-Use the real product brief and content below. Create three directions that differ
+Use the real product brief and content below. Create two or three Stitch directions that differ
 on at least four axes and pass the silhouette test. Give each a concept sentence,
 signature move, composition rule, type voice, color/material logic, phone and
-desktop composition, and three anti-goals. Challenge generic AI defaults. Show
-the complete primary journey and all important states before production code.
+desktop composition, and three anti-goals. Challenge generic AI defaults. Export
+the direction evidence, then stop for Anthony to choose one before building its
+complete clickable journey and important states. Do not write production code.
 ```
 
 ### Critique the result

@@ -1,42 +1,47 @@
 export default {
-  version: 1,
+  version: 2,
   baseURL: "http://127.0.0.1:3000",
   candidateManifest: "docs/DESIGN-CANDIDATES.json",
-  selectedDirectionId: "selected-direction",
   directions: [
     {
       id: "direction-a",
-      interactions: {
-        phone: { route: "/directions/a", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
-        desktop: { route: "/directions/a", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
+      artifacts: {
+        phone: "docs/design/directions/direction-a-phone.png",
+        desktop: "docs/design/directions/direction-a-desktop.png",
       },
     },
     {
       id: "direction-b",
-      interactions: {
-        phone: { route: "/directions/b", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
-        desktop: { route: "/directions/b", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
-      },
-    },
-    {
-      id: "selected-direction",
-      interactions: {
-        phone: { route: "/directions/selected", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
-        desktop: { route: "/directions/selected", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
+      artifacts: {
+        phone: "docs/design/directions/direction-b-phone.png",
+        desktop: "docs/design/directions/direction-b-desktop.png",
       },
     },
   ],
+  selection: {
+    directionId: "direction-a",
+    selectedBy: "Anthony",
+    selectedOn: "YYYY-MM-DD",
+    note: "Record Anthony's exact choice before building the full prototype.",
+  },
+  prototype: {
+    artifactPath: "docs/design/prototype/index.html",
+    interactions: {
+      phone: { route: "/prototype", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
+      desktop: { route: "/prototype", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='next']" },
+    },
+  },
   primaryJourney: [
-    { route: "/directions/selected?screen=one", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='two']" },
-    { route: "/directions/selected?screen=two", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='three']" },
-    { route: "/directions/selected?screen=three", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='four']" },
-    { route: "/directions/selected?screen=four", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='success']" },
+    { route: "/prototype?screen=one", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='two']" },
+    { route: "/prototype?screen=two", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='three']" },
+    { route: "/prototype?screen=three", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='four']" },
+    { route: "/prototype?screen=four", actionSelector: "[data-prototype-primary-action]", outcomeSelector: "[data-prototype-screen='success']" },
   ],
   states: {
-    empty: { route: "/directions/selected?screen=empty", selector: "[data-prototype-screen='empty']" },
-    loading: { route: "/directions/selected?screen=loading", selector: "[data-prototype-screen='loading']" },
-    error: { route: "/directions/selected?screen=error", selector: "[data-prototype-screen='error']" },
-    success: { route: "/directions/selected?screen=success", selector: "[data-prototype-screen='success']" },
+    empty: { route: "/prototype?screen=empty", selector: "[data-prototype-screen='empty']" },
+    loading: { route: "/prototype?screen=loading", selector: "[data-prototype-screen='loading']" },
+    error: { route: "/prototype?screen=error", selector: "[data-prototype-screen='error']" },
+    success: { route: "/prototype?screen=success", selector: "[data-prototype-screen='success']" },
   },
   signatureMotion: {
     relevant: false,

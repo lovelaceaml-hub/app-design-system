@@ -13,16 +13,16 @@ This is the everyday playbook for turning an app idea into something that feels 
    - What could confuse, frustrate, or harm them?
    - What is deliberately out of scope for this first version?
 4. Work with the agent to choose three precise adjectives, one concept sentence, one signature move, and three anti-goals. Avoid vague words such as “modern,” “clean,” or “premium.”
-5. Ask the agent to make **three structurally different clickable visual directions** for the main journey, including phone and desktop. They must differ on at least four visual axes and pass the silhouette test.
-6. Pick the one that makes the main task clearest. Do not choose only by the most dramatic screenshot.
+5. Ask the agent to use Google Stitch for **two or three structurally different visual directions**, with phone and desktop evidence. They must differ on at least four visual axes and pass the silhouette test.
+6. Pick the one that makes the main task clearest. The agent then builds only that direction into a full clickable prototype.
 
 For the shortest version, say:
 
 ```text
-Use build-polished-apps and the fresh-art-direction process. Make three
-structurally different clickable directions with real content, phone and desktop
-compositions, and clear anti-goals. Challenge generic AI dashboard patterns.
-Do not build production code until I approve one.
+Use build-polished-apps and the fresh-art-direction process. Make two or three
+structurally different Stitch directions with realistic fictional content, phone
+and desktop compositions, and clear anti-goals. Stop so I can choose one before
+you build its complete clickable prototype. Do not write production code yet.
 ```
 
 See the [Fresh Design Playbook](FRESH-DESIGN-PLAYBOOK.md) when you want the full two-minute version.
@@ -53,11 +53,11 @@ Ask to use the complete main journey before production work starts. It must be c
 
 Use this approval question: “Could a new person tell what to do next, why it matters, and whether it worked?” If the answer is no, ask for changes before building more screens.
 
-When you decide, say one clear sentence:
+When you decide which direction to expand, say one clear sentence:
 
-> I approve [direction name] for implementation.
+> Choose [direction name] and build its clickable prototype.
 
-That is your only technical checkpoint. The agent records the selection, freezes privacy-safe phone and desktop references, builds the real app, compares it with those references, fixes mismatches, and gives you a side-by-side review. Do not approve an inert board, screenshots, or one attractive screen.
+The agent records the selection and builds only that direction into the complete clickable journey. After you use it and its important states work, say: “I approve this prototype for implementation.” The agent exports and commits the runtime-neutral prototype, freezes privacy-safe phone and desktop references, writes a stable target ID and paths into the active plan, builds the real app, compares it with those references, fixes mismatches, and gives you a side-by-side review. Do not approve an inert board, screenshots, or one attractive screen.
 
 ## The message to paste into Codex or Claude
 
@@ -72,24 +72,25 @@ Concept and signature move: [one product-specific idea and one concrete detail]
 Anti-goals: [three things it must not resemble]
 Constraints: [for example: simple, professional, mobile-first, no emoji]
 
-First create three structurally different clickable visual directions. Do not build
-production code yet. Each direction must differ on at least four visual axes
-and show the full main journey on phone and desktop, plus empty, loading, error,
-and success states. Explain why it belongs to this product, which AI defaults
-it challenges, and which familiar controls make it understandable.
+First use Google Stitch to create two or three structurally different visual
+directions. Do not build production code yet. Each direction must differ on at
+least four visual axes and include committed phone and desktop evidence. Explain
+why it belongs to this product and which AI defaults it challenges. Stop so I
+can choose one. Then build only the selected direction into a complete clickable
+phone/desktop journey with empty, loading, error, and success states.
 ```
 
 When a direction is approved, replace the final instruction with:
 
 ```text
-Record my approval and freeze the approved phone and desktop references before
-production implementation. Build against those references using deterministic
-fictional content. Preserve the concept, signature move, composition, type voice,
-spacing, color, imagery, and responsive behavior instead of reverting to
-framework defaults. Run design:verify, correct every unexplained mismatch, and
-show me the design:review comparison. Do not replace references to hide a failure.
-Run performance:verify on the production build, then run the browser,
-accessibility, human-craft, hosting, and UI-QUALITY-REPORT checks.
+Record my prototype approval, commit the runtime-neutral prototype, and freeze
+the approved phone and desktop references. Add a stable target ID, committed
+paths, manifest, and reference commit under ## Frozen design targets in the
+active plan; make every UI implementation section cite them. Build against those
+references using deterministic fictional content. Do not invent or simplify the
+design. Run design:verify, performance:verify, browser function, WCAG 2.2 AA,
+human-craft, hosting, and UI-QUALITY-REPORT checks. Never replace references to
+hide a failure.
 ```
 
 ## What prevents the real app from looking worse
@@ -120,7 +121,7 @@ Run `performance:verify` with the production build. The app must meet the Core W
 | --- | --- |
 | `PRODUCT-BRIEF.md` | Agree on who the app serves and what success looks like before design starts. |
 | `USER-JOURNEYS.md` | List the real tasks a person must be able to finish and how you will know each task is complete. |
-| `DESIGN.md` | Compare three directions, record anti-goals, and preserve the approved concept, composition, tokens, components, imagery, movement rules, reference paths, and approval record. |
+| `DESIGN.md` | Compare two or three directions, record Anthony's choice, link the committed prototype, and preserve the approved concept, target ID, fidelity paths, and approval record. |
 | `ASSET-SOURCES.md` | Keep the source and license record for every outside image, icon set, illustration, font, or animation. |
 | `HOSTING-DECISION.md` | Keep the questionnaire, provider, plan, settings, cost controls, performance targets, and upgrade triggers. |
 | `UI-QUALITY-REPORT.md` | Keep fidelity and performance evidence alongside browser, accessibility, phone/desktop, and human usability checks. |
@@ -149,7 +150,7 @@ For a personal app, Anthony plus one unfamiliar person is the minimum. For a pub
 - Do not hide a vital action behind an icon, hover effect, gesture, or tutorial.
 - Give feedback after every important action and offer recovery or Undo when appropriate.
 - Test on a phone before calling it done.
-- If three options are only color variations, ask for the silhouette test and start the direction step again.
+- If the options are only color variations, ask for the silhouette test and start the direction step again.
 - Ask what three details show a person cared about this exact product; color, radius, and shadow do not count by themselves.
 - A visual effect earns its place only when it makes content, grouping, feedback, or change easier to understand.
 - External assets must have a specific product job, recorded source and license, deliberate customization, and a usable static or reduced-motion state.

@@ -7,6 +7,9 @@
 - **Browser and device / viewport:**
 - **Primary journey evidence (link, screenshots, or test run):**
 - **Clickable prototype route:**
+- **Committed prototype path and commit:**
+- **Frozen plan target ID:**
+- **Implementation sections cite the frozen target:** Yes / No
 - **Hosting decision:** `docs/HOSTING-DECISION.md`
 
 ## Quality gate

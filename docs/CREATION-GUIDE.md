@@ -17,9 +17,9 @@ This project is a reusable operating system for design decisions. It helps an ag
 ## The flow an agent must follow
 
 ```text
-Brief + hosting interview → product-specific art direction → three clickable structural directions
-      → five-or-more exact candidates per relevant category → focused finalist audition
-      → approved complete clickable journey → frozen phone/desktop references
+Brief + hosting interview → two or three Stitch directions → Anthony chooses one
+      → five-or-more exact candidates per relevant category → one selected clickable prototype
+      → committed runtime-neutral handoff → frozen plan targets + phone/desktop references
       → implementation with shared tokens → automated fidelity correction loop
       → production performance/load gate → browser, craft, and accessibility checks
       → no-instructions human test
@@ -36,28 +36,23 @@ This prevents a polished-looking but purposeless dashboard. It also keeps a firs
 
 The agent uses the product's audience, real setting, and first successful moment to define a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. These decisions guide hierarchy, typography, color, image selection, surfaces, and motion. They replace vague requests such as “modern” or “use glassmorphism.”
 
-The agent then produces three **structurally different clickable** directions for the primary journey. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
+The agent then uses Google Stitch to produce two or three **structurally different visual directions** for the same primary start moment. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
+
+This is deliberately a choice round rather than two or three full prototypes. The agent exports privacy-safe phone and desktop evidence for each direction, commits it, and stops for Anthony to select one.
 
 The distinctiveness test asks whether a screen could be relabeled for an unrelated AI startup, finance dashboard, or productivity app without changing its layout. If yes, the agent returns to the real product context before styling more screens.
 
 ### 3. Approve a complete journey, not a single hero screen
 
-Before production implementation, the selected direction must be usable as a clickable model on desktop and phone and include empty, loading, error, and success states. This forces important questions into the design early: What happens when no data exists? What does the person do if a request fails? How do they know a save worked?
+After Anthony chooses, only the selected direction becomes a clickable model on desktop and phone with empty, loading, error, and success states. This forces important questions into the design early: What happens when no data exists? What does the person do if a request fails? How do they know a save worked?
 
-The choice of visual workspace is flexible:
-
-- **Claude Design** is the default where Anthony already has access.
-- **Google Stitch** is an alternative for Antigravity or Google-centered work.
-- **Figma** is optional when detailed visual collaboration or a lasting source of truth is worthwhile.
-- The included starter kit is the no-subscription fallback.
-
-The core system does not depend on Figma. When a project needs a long-lived shared design file, use the free Figma Starter plan after local/browser exploration and reserve its limited agent-read allowance for the approved journey, reusable variables/components, and final handoff.
+The agent exports the selected prototype as runtime-neutral project files, commits it with `docs/DESIGN.md`, and records its local run path. A Stitch project, share link, or screenshot may support the handoff but cannot replace those files. If Stitch is unavailable, the agent asks Anthony whether to wait or use the local browser fallback rather than silently switching tools.
 
 External catalogs enter only after the product concept exists. Claude and Codex share the reviewed 21st CLI at `~/.local/bin/21st` and its local sign-in, plus the source catalog for React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. Each relevant category gets at least five exact links before narrowing; agents audition only the best one to three candidates inside the real composition and select on product fit, license, accessibility, dependency/privacy impact, responsive behavior, and reduced-motion quality. Search and retrieval are the default authority boundary; paid generation and external publishing or mutation require a separate request.
 
 ### 4. Implement using the correct recipe
 
-Before implementation, the agent copies the fidelity package into the app and configures the design source, real route, deterministic fictional fixture, viewports, and one-percent maximum difference. `design:approve` captures reference PNGs, records SHA-256 hashes, and refuses to overwrite an approved manifest without an explicit material-revision path. The agent then commits the references as a dedicated approval milestone; verification fails if they are not committed and unchanged.
+Before implementation, the agent copies the fidelity package into the app and configures the design source, real route, deterministic fictional fixture, viewports, and one-percent maximum difference. `design:approve` captures reference PNGs, records SHA-256 hashes, and refuses to overwrite an approved manifest without an explicit material-revision path. The agent then commits the references as a dedicated approval milestone and adds a stable target ID plus the committed design/prototype/manifest paths to `## Frozen design targets` in the active plan. Every UI implementation section cites that target; verification fails if the references are not committed and unchanged.
 
 Any selected external asset is recorded in `ASSET-SOURCES.md` before it enters an approved reference. The record includes its exact source and creator, current terms, local path, modification, product job, attribution, reduced-motion behavior, dependency/network/privacy review, and fidelity evidence. Retrieved code is reviewed as untrusted input rather than installed blindly.
 
@@ -108,8 +103,10 @@ This system gives a strong process, but it does not force every app to look iden
 An interface is ready to hand off when:
 
 - Its first successful moment is written and works on phone and desktop.
-- Three directions provide clickable key moments and the approved direction is a complete clickable model.
+- Two or three committed Stitch directions were compared and Anthony's choice is recorded.
+- The selected direction is a committed runtime-neutral clickable model.
 - One visual direction has been explicitly approved and documented.
+- The active plan freezes a stable target ID, prototype, manifest, reference commit, states, viewports, and allowed deviations; every UI implementation section cites it.
 - Privacy-safe phone and desktop references are versioned and their hashes are intact.
 - The real implementation passes `design:verify`, and a fresh reviewer has compared the approved and actual screens.
 - The approved direction passes the silhouette and distinctiveness tests.

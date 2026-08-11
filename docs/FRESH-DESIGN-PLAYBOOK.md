@@ -9,27 +9,26 @@ Open the app project in Codex or Claude and say:
 ```text
 Use build-polished-apps and the fresh-art-direction process.
 
-Design for the real people and content in this project. Create three directions
-that are structurally different, not three color variations. Challenge generic
-AI dashboard patterns. Show each direction's complete main journey on phone and
-desktop. Do not build production code until I approve one.
+Design for the real people and content in this project. Use Google Stitch to
+create two or three directions that are structurally different, not color
+variations. Show phone and desktop evidence for each, then stop so I can choose.
+Do not build the full prototype or production code until I choose one.
 ```
 
 You do not need to name a visual trend. The agent will help turn the app's purpose into three precise adjectives, one concept, and one signature detail.
 
-## What you will receive
+## What you will receive first
 
 Each direction must show:
 
 - A name and one-sentence concept
 - Three precise adjectives and three anti-goals
 - A different composition, type voice, density, and visual character
-- Realistic content from the app
-- The main journey on both phone and desktop
-- Empty, loading, error, and success moments
+- Realistic fictional content from the app
+- Intentional phone and desktop compositions for the same start moment
 - The reason it belongs to this audience instead of any generic app
 
-If the three options look like the same screen in different colors, reject them and ask for the silhouette test.
+If the options look like the same screen in different colors, reject them and ask for the silhouette test.
 
 ## How to choose
 
@@ -41,25 +40,29 @@ Choose the direction that best answers these questions:
 4. Does the phone version feel composed for a phone rather than squeezed?
 5. Would the design still feel intentional without gradients, shadows, or animation?
 
-The most dramatic screenshot is not automatically the best product.
+The most dramatic screenshot is not automatically the best product. Your choice prevents the agent from spending time building three full prototypes.
 
 ## What happens after you choose
 
-Say: “I approve [direction name] for implementation.” The agent then freezes the approved `390 × 844` phone and `1440 × 900` desktop screens, builds the real app against the same fictional content, and compares them with a one-percent default difference limit.
+Say: “Choose [direction name] and build its clickable prototype.” The agent records that choice, then expands only that direction into a complete primary journey on phone and desktop, including the decisive action, empty, loading, recoverable error, and visible success states.
 
-The agent must fix mismatches instead of simplifying the design or updating the reference from the weaker app. You receive a local three-column review showing the approved design, real implementation, and difference map. A material redesign returns to you for approval; routine technical and accessibility work remains the agent's responsibility.
+The prototype is exported as runtime-neutral project files and committed. Remote Stitch screens and screenshots may be included, but they are never the only handoff. You use the clickable prototype before final approval.
 
-## Optional: using free Figma
+When it works, say: “I approve this prototype for implementation.” The agent then freezes the approved `390 × 844` phone and `1440 × 900` desktop screens, creates a stable design target ID, and writes those committed paths and hashes into the implementation plan. Every UI section must cite that target.
 
-Figma is not required for beautiful or professional results. Use the local/browser direction boards for quick iteration. Add Figma Starter only when a project benefits from a maintained visual source of truth, reusable components and variables, or handoff to other people; its Codex reading allowance is limited.
+The agent must fix implementation mismatches instead of simplifying the design or updating the reference from the weaker app. A material redesign returns to you for approval; routine technical and accessibility work remains the agent's responsibility.
 
-The Figma file should use the three pages available to collaborative files on Starter:
+## What travels between agents
 
-1. Brief + references + three directions
-2. Approved journey
-3. Components + handoff
+Codex, Claude, and Antigravity all receive the same committed files:
 
-Keep behavior notes as ordinary labeled text on the canvas; [saved Figma annotations require a paid plan](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs). Codex can connect through the Figma plugin after you finish Figma's sign-in and **Allow access** screen. No paid plan is required for this optional workflow. If Figma is disconnected or a free-plan limit blocks an action, Codex will use the local design documents and browser evidence instead of asking you to subscribe.
+- `docs/DESIGN.md`
+- the direction evidence under `docs/design/directions/`
+- the selected clickable prototype under `docs/design/prototype/`
+- the deterministic fixture and approved fidelity manifest
+- the active plan's `## Frozen design targets` block
+
+An executor may not invent missing design or replace these files to make its implementation pass. If a material choice is absent, it stops and asks you one question.
 
 ## The final quality check
 
@@ -68,3 +71,5 @@ Before sharing the app, ask:
 > What are the three details that show a person cared about this product?
 
 Color, rounded corners, and shadows do not count by themselves. The answer should include choices such as typography, content rhythm, platform behavior, a useful signature interaction, carefully written feedback, or an intentional phone composition.
+
+The finished app must also pass phone/desktop fidelity, function, WCAG 2.2 AA accessibility, keyboard/focus, production performance/load, and a no-instructions first-time-user test.

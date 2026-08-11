@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { promisify } from "node:util";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 
@@ -21,6 +22,7 @@ const VIEWPORTS = {
   phone: { width: 390, height: 844 },
   desktop: { width: 1440, height: 900 },
 };
+const execFileAsync = promisify(execFile);
 
 function invariant(condition, message) {
   if (!condition) throw new Error(message);
@@ -117,27 +119,60 @@ function normalizeInteraction(value, field) {
 }
 
 export function normalizeDesignContract(input, configPath = "design-contract.config.mjs") {
-  invariant(isObject(input) && input.version === 1, "The design contract config must use version 1.");
+  invariant(isObject(input) && input.version === 2, "The design contract config must use version 2.");
   const absolute = path.resolve(configPath);
   const config = { ...input, __configPath: absolute, __configDir: path.dirname(absolute) };
   config.baseURL = new URL(config.baseURL).toString();
-  invariant(Array.isArray(config.directions) && config.directions.length === 3, "Exactly three directions are required.");
-  invariant(new Set(config.directions.map((item) => item.id)).size === 3, "Direction IDs must be unique.");
+  invariant(
+    Array.isArray(config.directions) && config.directions.length >= 2 && config.directions.length <= 3,
+    "Two or three directions are required.",
+  );
+  invariant(
+    new Set(config.directions.map((item) => item.id)).size === config.directions.length,
+    "Direction IDs must be unique.",
+  );
   config.directions = config.directions.map((direction, index) => {
     text(direction.id, `directions[${index}].id`);
-    const interactions = {};
+    invariant(isObject(direction.artifacts), `${direction.id}.artifacts must include phone and desktop files.`);
+    const artifacts = {};
     for (const viewport of Object.keys(VIEWPORTS)) {
-      interactions[viewport] = normalizeInteraction(
-        direction.interactions?.[viewport],
-        `${direction.id}.${viewport}`,
+      artifacts[viewport] = path.resolve(
+        config.__configDir,
+        text(direction.artifacts[viewport], `${direction.id}.artifacts.${viewport}`),
       );
     }
-    return { id: direction.id, interactions };
+    return { id: direction.id, artifacts };
   });
+  invariant(isObject(config.selection), "Record Anthony's direction selection before prototype work.");
+  config.selection = {
+    directionId: text(config.selection.directionId, "selection.directionId"),
+    selectedBy: text(config.selection.selectedBy, "selection.selectedBy"),
+    selectedOn: text(config.selection.selectedOn, "selection.selectedOn"),
+    note: text(config.selection.note, "selection.note", 12),
+  };
   invariant(
-    config.directions.some((item) => item.id === config.selectedDirectionId),
-    "selectedDirectionId must match one of the three directions.",
+    config.selection.selectedBy === "Anthony",
+    "selection.selectedBy must be Anthony; never infer his approval.",
   );
+  invariant(
+    /^\d{4}-\d{2}-\d{2}$/.test(config.selection.selectedOn),
+    "selection.selectedOn must be the YYYY-MM-DD date of Anthony's choice.",
+  );
+  invariant(
+    config.directions.some((item) => item.id === config.selection.directionId),
+    "selection.directionId must match one of the two or three directions.",
+  );
+  invariant(isObject(config.prototype), "The selected direction needs a committed clickable prototype.");
+  config.prototype = {
+    artifactPath: path.resolve(
+      config.__configDir,
+      text(config.prototype.artifactPath, "prototype.artifactPath"),
+    ),
+    interactions: Object.fromEntries(Object.keys(VIEWPORTS).map((viewport) => [
+      viewport,
+      normalizeInteraction(config.prototype.interactions?.[viewport], `prototype.${viewport}`),
+    ])),
+  };
   invariant(
     Array.isArray(config.primaryJourney) && config.primaryJourney.length >= 4,
     "The selected direction needs at least four clickable primary-journey moments.",
@@ -199,6 +234,32 @@ async function exists(value) {
     return true;
   } catch {
     return false;
+  }
+}
+
+export async function proveCommittedArtifact(value, workingDirectory) {
+  invariant(await exists(value), `Design artifact not found: ${value}`);
+  let repository;
+  try {
+    const result = await execFileAsync(
+      "git",
+      ["-C", workingDirectory, "rev-parse", "--show-toplevel"],
+      { encoding: "utf8" },
+    );
+    repository = result.stdout.trim();
+  } catch {
+    throw new Error(`Design artifacts must live in a Git repository: ${value}`);
+  }
+  try {
+    await execFileAsync(
+      "git",
+      ["-C", repository, "ls-files", "--error-unmatch", "--", value],
+      { encoding: "utf8" },
+    );
+    await execFileAsync("git", ["-C", repository, "diff", "--quiet", "--", value]);
+    await execFileAsync("git", ["-C", repository, "diff", "--cached", "--quiet", "--", value]);
+  } catch {
+    throw new Error(`Design artifact must be committed and unchanged before approval: ${value}`);
   }
 }
 
@@ -318,19 +379,27 @@ export async function proveStateEvidence(browser, baseURL, states) {
 async function run(config) {
   invariant(await exists(config.candidateManifest), `Candidate manifest not found: ${config.candidateManifest}`);
   validateCandidateManifest(JSON.parse(await readFile(config.candidateManifest, "utf8")));
+  for (const direction of config.directions) {
+    for (const [viewport, artifact] of Object.entries(direction.artifacts)) {
+      try {
+        await proveCommittedArtifact(artifact, config.__configDir);
+      } catch (error) {
+        throw new Error(`${direction.id}.${viewport}: ${error.message}`);
+      }
+    }
+  }
+  await proveCommittedArtifact(config.prototype.artifactPath, config.__configDir);
   await withServer(config, async () => {
     const browser = await chromium.launch();
     try {
-      for (const direction of config.directions) {
-        for (const [name, viewport] of Object.entries(VIEWPORTS)) {
-          await proveInteraction(
-            browser,
-            config.baseURL,
-            direction.interactions[name],
-            viewport,
-            `${direction.id}.${name}`,
-          );
-        }
+      for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+        await proveInteraction(
+          browser,
+          config.baseURL,
+          config.prototype.interactions[name],
+          viewport,
+          `prototype.${name}`,
+        );
       }
       for (const [index, interaction] of config.primaryJourney.entries()) {
         for (const [name, viewport] of Object.entries(VIEWPORTS)) {

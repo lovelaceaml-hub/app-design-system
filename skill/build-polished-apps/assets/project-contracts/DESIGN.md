@@ -23,17 +23,20 @@ For each category that is relevant, record at least five exact links before narr
 | --- | --- | --- | --- | --- | --- | --- |
 | A | | | | | | |
 | B | | | | | | |
-| C | | | | | | |
+| C (optional) | | | | | | |
 
 - **Four or more axes that differ:**
 - **Silhouette-test evidence:**
 - **Generic-AI patterns challenged:**
+- **Committed direction evidence:** `docs/design/directions/`
+- **Stitch project and screen IDs (working metadata, not the sole handoff):**
 
 ## Approved direction
 
 - **Approval status:** Pending / Approved
 - **Approved by and date:**
 - **Approval revision and note:**
+- **Direction-selection note recorded before prototype work:**
 - **Direction and concept sentence:**
 - **Three precise adjectives:**
 - **Signature move:**
@@ -43,12 +46,27 @@ For each category that is relevant, record at least five exact links before narr
 - **Material / imagery logic:**
 - **Three anti-goals:**
 - **Why this belongs to the audience and first successful moment:**
-- **Clickable prototype route or file:**
+- **Committed clickable prototype route or file:** `docs/design/prototype/`
+- **Local run instructions:**
+- **Prototype commit:**
 - **Phone interactions verified:**
 - **Desktop interactions verified:**
 - **Decisive action and recovery verified:**
 - **Empty / loading / error / success states verified:**
 - **Static-only approval prohibited:** Confirmed
+
+## Frozen plan targets
+
+- **Stable target ID:**
+- **Active plan path:**
+- **Plan freeze status:** Pending / Frozen
+- **Plan records Anthony's approval date:** Yes / No
+- **Plan cites this `DESIGN.md`:** Yes / No
+- **Plan cites committed direction evidence:** Yes / No
+- **Plan cites committed prototype files or route:** Yes / No
+- **Plan cites approved fidelity manifest and reference commit:** Yes / No
+- **UI implementation sections that cite this target ID:**
+- **Material revision rule:** Return to Anthony, record the new approval revision, replace references only through the approved path, and update every affected plan section.
 
 ## Frozen fidelity references
 

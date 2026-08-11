@@ -1,28 +1,51 @@
 # Visual Workflow
 
-## Choose a workspace
+## Default workspace: Google Stitch
 
-| Situation | Default | Use it for |
-| --- | --- | --- |
-| Fast exploration | Browser direction boards or Claude Design | Compare three complete directions without spending limited external-tool calls |
-| Antigravity or Google-centered work | Google Stitch | Google-native visual exploration and handoff |
-| Team or long-lived design handoff | Optional Figma | Durable shared components, variables, comments, and structured handoff |
+Anthony chose a lean Stitch workflow after a live demo. Use Stitch for visual generation, design-system management, permitted reference uploads, and runtime-neutral export/handoff. The access method may differ by runtime, but the durable result is always committed project files.
 
-Do not require a paid account, plugin, or external service without the owner’s approval. A visual workspace informs implementation; it does not replace responsive browser verification.
+Do not require a paid account, install another design service, or substitute Figma/Canva without Anthony’s choice. A remote Stitch project informs the work; it does not replace committed evidence or responsive browser verification.
 
-The workflow does not depend on Figma. For solo work, the browser direction boards, screenshots, `DESIGN.md`, and tested implementation are enough. If a project needs a long-lived shared design file, use free Figma Starter after local exploration and reserve its limited agent access for the approved journey, reusable system, and implementation comparison. If Figma is disconnected or a free-plan limitation blocks an action, continue with browser evidence and project-owned design documents; do not request a purchase without approval.
+## Stage 1 — compare two or three directions
 
-## Direction brief
+Before generating anything, read `fresh-art-direction.md` and write: audience, first successful moment, primary task, constraints, concept sentence, three precise visual adjectives, signature move, composition rule, type voice, color/material logic, anti-goals, and realistic fictional content.
 
-Before generating anything, read `fresh-art-direction.md` and write: audience, first successful moment, primary task, constraints, concept sentence, three precise visual adjectives, signature move, composition rule, type voice, color/material logic, anti-goals, and realistic content examples. Create three directions that differ on at least four visual axes and pass the silhouette test—not just color.
+Generate **two or three** structurally different directions for the same start moment. Each must include intentional phone and desktop compositions and differ on at least four visual axes. Use the silhouette test and explain why it belongs to this product, what familiar patterns keep it understandable, and which common AI defaults it rejects.
 
-For each direction provide clickable key moments on phone and desktop, not only screenshots. Show the primary start-to-finish journey, decisive action, empty/loading/error/success states, recovery, and feedback. The selected direction must become a complete clickable model that Anthony can use before approval. Explain why the direction belongs to this product and which common AI defaults it intentionally avoids. Decide with the product owner before production coding. Document the prototype route, tested interactions, approved direction, tokens, components, imagery, responsive composition, anti-goals, motion, canonical viewports, and deterministic reference content in `DESIGN.md`.
+This is a choice round, not three implementation projects. Use enough screens to make hierarchy, navigation, decisive action, and responsive character judgeable. Export privacy-safe phone and desktop evidence for every direction to `docs/design/directions/` and commit it. A Stitch screen ID or URL is useful metadata, never the only artifact.
 
-After Anthony explicitly selects a direction, follow `design-fidelity.md` and run `design:approve` before production implementation. The frozen images and hashes become the acceptance target.
+Present the directions together. Record Anthony’s explicit selection, date, and note in `docs/DESIGN.md` before expanding a direction.
 
-## Handoff prompt
+## Stage 2 — prototype only the selected direction
 
-Tell the coding agent: “Build the approved clickable direction from `docs/DESIGN.md` and its versioned fidelity references. Preserve its concept, signature move, composition, type voice, deterministic content, responsive layouts, platform behavior, and all system states. Do not fall back to framework defaults or update the approved references to hide a mismatch. Run `design:verify` and `performance:verify`, correct failures, and apply the distinctiveness, human-craft, usability, accessibility, hosting, and speed gates in `UI-QUALITY-REPORT.md`.” Include design files/links only when they are accessible to the agent.
+Turn the selected direction into one complete clickable model that Anthony can use before production approval. It must cover:
+
+- the primary start-to-finish journey and decisive action;
+- empty, loading, recoverable error, and visible success states;
+- intentionally composed phone and desktop layouts;
+- keyboard focus, recovery or Undo, and a reduced-motion-safe result.
+
+Export the prototype as project-owned HTML/CSS/JavaScript/assets under `docs/design/prototype/`, or commit another runtime-neutral package with exact local run instructions. The prototype must not depend on a single runtime’s chat memory, proprietary canvas access, or an expiring share link.
+
+Document the prototype route, tested interactions, selected direction, tokens, components, imagery, responsive composition, anti-goals, motion, canonical viewports, and deterministic reference content in `docs/DESIGN.md`.
+
+## Stage 3 — freeze the implementation contract
+
+After Anthony explicitly approves the complete prototype, follow `design-fidelity.md` and run `design:approve`. Commit the approved images and manifest as a dedicated design milestone.
+
+Then add `## Frozen design targets` to the active plan. Give the target a stable ID and cite `docs/DESIGN.md`, the committed prototype, the fidelity manifest, reference commit, viewports, fixture, required states, and allowed deviations. Every implementation section that changes UI must cite that same target ID and run `design:verify` against the frozen files.
+
+## Runtime-agnostic handoff
+
+Tell the coding agent:
+
+> Build frozen design target `<target ID>` from the committed `docs/DESIGN.md`, prototype bundle, deterministic fixture, and approved fidelity manifest named in the active plan. Preserve its concept, signature move, composition, type voice, responsive layouts, platform behavior, and states. Do not invent missing design, fall back to framework defaults, or update references to hide a mismatch. If a material decision is missing, stop for one question to Anthony and log the answer. Run `design:verify`, `performance:verify`, and the function/accessibility gates in `UI-QUALITY-REPORT.md`.
+
+Include only paths and links accessible to the receiving agent.
+
+## When Stitch is unavailable
+
+Preserve the product brief and direction specifications. Tell Anthony the connection is unavailable and ask whether to wait or use the local browser direction-board fallback. Do not silently reroute to another external tool, and do not let an executor invent the design during production implementation.
 
 ## Art direction
 

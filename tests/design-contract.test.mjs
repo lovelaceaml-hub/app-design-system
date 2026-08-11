@@ -1,15 +1,23 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
+import { promisify } from "node:util";
 import { chromium } from "@playwright/test";
 
 import {
   normalizeDesignContract,
+  proveCommittedArtifact,
   proveInteraction,
   proveSignatureMotion,
   proveStateEvidence,
   validateCandidateManifest,
 } from "../skill/build-polished-apps/assets/design-contract/scripts/design-contract.mjs";
+
+const execFileAsync = promisify(execFile);
 
 function candidate(index, adoption = false) {
   return {
@@ -65,20 +73,56 @@ test("candidate rounds require five exact links and complete adoption evidence",
   assert.throws(() => validateCandidateManifest(missingLicense), /licenseUrl/);
 });
 
-test("prototype evidence requires three phone and desktop directions, a journey, and states", () => {
-  const directions = ["alpha", "bravo", "charlie"].map((id) => ({
+test("direction and prototype artifacts must already be committed and unchanged", async () => {
+  const repository = await mkdtemp(path.join(tmpdir(), "design-contract-artifact-"));
+  const artifact = path.join(repository, "prototype.html");
+  try {
+    await execFileAsync("git", ["init", repository]);
+    await writeFile(artifact, "approved prototype\n", "utf8");
+    await execFileAsync("git", ["-C", repository, "add", "prototype.html"]);
+    await execFileAsync("git", [
+      "-C", repository,
+      "-c", "user.name=Design Contract Test",
+      "-c", "user.email=design-contract@example.invalid",
+      "commit", "-m", "Add approved prototype",
+    ]);
+    await assert.doesNotReject(() => proveCommittedArtifact(artifact, repository));
+    await writeFile(artifact, "silently changed prototype\n", "utf8");
+    await assert.rejects(
+      () => proveCommittedArtifact(artifact, repository),
+      /committed and unchanged/,
+    );
+  } finally {
+    await rm(repository, { recursive: true, force: true });
+  }
+});
+
+test("prototype evidence requires two or three direction artifacts, Anthony's choice, one clickable journey, and states", () => {
+  const directions = ["alpha", "bravo"].map((id) => ({
     id,
-    interactions: {
-      phone: interaction(`/directions/${id}`),
-      desktop: interaction(`/directions/${id}`),
+    artifacts: {
+      phone: `docs/design/directions/${id}-phone.png`,
+      desktop: `docs/design/directions/${id}-desktop.png`,
     },
   }));
   const config = {
-    version: 1,
+    version: 2,
     baseURL: "http://127.0.0.1:3000",
     candidateManifest: "docs/DESIGN-CANDIDATES.json",
-    selectedDirectionId: "alpha",
     directions,
+    selection: {
+      directionId: "alpha",
+      selectedBy: "Anthony",
+      selectedOn: "2026-08-10",
+      note: "Anthony chose the start-first direction after comparing both options.",
+    },
+    prototype: {
+      artifactPath: "docs/design/prototype/index.html",
+      interactions: {
+        phone: interaction("/prototype"),
+        desktop: interaction("/prototype"),
+      },
+    },
     primaryJourney: [1, 2, 3, 4].map((id) => interaction(`/journey/${id}`)),
     states: {
       empty: { route: "/states/empty", selector: "[data-prototype-screen='empty']" },
@@ -92,9 +136,33 @@ test("prototype evidence requires three phone and desktop directions, a journey,
     },
   };
   assert.doesNotThrow(() => normalizeDesignContract(config, "/tmp/design-contract.config.mjs"));
+  assert.doesNotThrow(() => normalizeDesignContract({
+    ...config,
+    directions: [
+      ...directions,
+      {
+        id: "charlie",
+        artifacts: {
+          phone: "docs/design/directions/charlie-phone.png",
+          desktop: "docs/design/directions/charlie-desktop.png",
+        },
+      },
+    ],
+  }, "/tmp/design-contract.config.mjs"));
   assert.throws(
-    () => normalizeDesignContract({ ...config, directions: directions.slice(0, 2) }),
-    /Exactly three directions/,
+    () => normalizeDesignContract({ ...config, directions: directions.slice(0, 1) }),
+    /Two or three directions/,
+  );
+  assert.throws(
+    () => normalizeDesignContract({ ...config, directions: [...directions, ...directions] }),
+    /Two or three directions/,
+  );
+  assert.throws(
+    () => normalizeDesignContract({
+      ...config,
+      selection: { ...config.selection, selectedBy: "agent" },
+    }),
+    /must be Anthony/,
   );
   assert.throws(
     () => normalizeDesignContract({ ...config, primaryJourney: config.primaryJourney.slice(0, 3) }),

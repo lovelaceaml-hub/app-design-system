@@ -1,12 +1,12 @@
 # UI Quality Report: Fresh Interface Studio
 
-**Checked:** July 29, 2026
+**Checked:** August 10, 2026
 **Interface:** `starter-kit/` component gallery and direction lab
 **Purpose:** Confirm that the reusable foundation demonstrates clearly different visual directions, behaves correctly, and remains accessible before other projects copy from it.
 
 ## Result
 
-The automated, accessibility, responsive, visual, approved-design fidelity, hosting-recommendation, and performance-evaluation checks pass. The reusable fidelity gate now fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive, distinctive, or fast for every real user; every adaptation still requires full-size design review, production monitoring, and real-person testing.
+The automated, accessibility, responsive, visual, approved-design fidelity, hosting-recommendation, and performance-evaluation checks pass. The rebuilt planning contract now requires two or three committed Stitch direction sets, Anthony's recorded choice, one committed runtime-neutral clickable prototype, and frozen plan targets before implementation. The reusable fidelity gate still fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive, distinctive, or fast for every real user; every adaptation still requires full-size design review, production monitoring, and real-person testing.
 
 ## Permanent fidelity gate
 
@@ -41,8 +41,10 @@ Each project records per-screen mismatch percentages and reviewer decisions in i
 | Framework fit | Pass | React sources stay in React projects; buildless PWAs use project-owned CSS/Web Animations/SVG or a specifically licensed Lottie asset instead of importing React. |
 | Independent review | Pass | A fresh reviewer rechecked workflow ordering, React Bits licensing, 21st terms, repeatable per-asset evidence, and normal-test enforcement and found no remaining blockers. |
 | Two organized shortlists | Pass | Every relevant category requires five exact item links in the reference and adoption rounds before narrowing to one to three finalists. |
-| Static-only approval blocked | Pass | Three directions need clickable key moments; the selected direction needs a complete clickable phone/desktop journey and important states. |
-| Mechanical click proof | Pass | The contract browser activates every direction and at least four selected-journey moments at phone and desktop sizes; each explicit outcome must be absent before activation and visible afterward. |
+| Direction choice is bounded | Pass | The contract accepts exactly two or three committed phone/desktop direction artifact sets and requires Anthony's dated selection before prototype approval. |
+| Static-only approval blocked | Pass | The selected direction needs one committed clickable phone/desktop prototype, at least four journey moments, and the important states. |
+| Mechanical click proof | Pass | The contract browser activates the selected prototype and at least four journey moments at phone and desktop sizes; each explicit outcome must be absent before activation and visible afterward. |
+| Frozen plan handoff | Pass | The workflow contract requires a stable target ID, committed prototype and fidelity files, and matching references in every UI implementation section. |
 | Important-state identity | Pass | Empty, loading, error, and success each require a unique visible selector at phone and desktop sizes, while the other three state markers must be hidden; four identical generic shells cannot pass. |
 | Signature motion proof | Pass | Approved signature motion must change its deterministic state marker and retain a visible outcome with both normal and reduced-motion settings; a deliberately inert version fails. |
 
@@ -111,8 +113,8 @@ Static starter-kit checks passed.
 
 npm test
 20 Playwright checks passed
-1 external asset, 5 clickable-design/motion, 7 hosting, 6 performance,
-and 1 workflow contract passed
+1 external asset, 6 direction/prototype/motion, 7 hosting, 6 performance,
+and 1 frozen-workflow contract passed
 1 fidelity integration passed as part of the normal test command
 
 npm run test:fidelity-tool

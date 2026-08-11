@@ -1,4 +1,4 @@
 interface:
   display_name: "Build Polished Apps"
-  short_description: "Build distinctive apps with reviewed assets and fidelity"
-  default_prompt: "Use $build-polished-apps to create a product-specific, human-crafted app interface, selectively discover reviewed external assets and motion, and enforce the permanent design-to-build fidelity gate."
+  short_description: "Choose a direction, freeze a prototype, then build faithfully"
+  default_prompt: "Use $build-polished-apps to interview for the product, create two or three Stitch directions, wait for Anthony's choice, build one committed runtime-neutral clickable prototype, freeze its targets into the plan, and enforce fidelity, accessibility, function, and performance gates during implementation."
