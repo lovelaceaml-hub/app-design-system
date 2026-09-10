@@ -7,6 +7,10 @@ description: Design, build, redesign, or review distinctive, intuitive, accessib
 
 Create an interface people can understand on first use. Start with the user’s first successful moment, let Anthony choose the visual direction, then make the approved prototype a committed acceptance target that every runtime can follow.
 
+## Delivery order
+
+Follow a UI-first delivery order: visible product work and the first usable interface lead delivery. Run independent backend, safety, and test work in parallel background lanes when ownership is disjoint. Finish exhaustive safety and test gates at final integration or release stage. Allow only a narrowly scoped prerequisite before a risky external write or production release when necessary to prevent data loss, security exposure, or irreversible harm. This does not permit unsafe deployment, weaken server authorization, skip final verification, or create concurrent writes to shared files. For every new app and future redesign, interview Anthony in short groups, show relevant references and assets, provide a complete clickable phone and desktop journey, record the hosting decision, freeze approved privacy-safe targets, and call the app complete once the completion review passes the fidelity, accessibility, function, and performance gates on the real production build; it is live before that review runs. Never replace a reference to hide a mismatch; material design revisions require Anthony's approval.
+
 ## Required design sequence
 
 Do this during planning for every new app and future redesign. Do not begin production implementation until all six stages are complete.
