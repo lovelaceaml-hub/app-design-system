@@ -1,16 +1,16 @@
 # Setup Guide: Design Tools with Codex, Claude, and Antigravity
 
-This guide uses Anthony's chosen core setup: Codex, Claude, or Antigravity; Google Stitch for lean visual direction work; and committed local design artifacts for the cross-runtime handoff. No subscription purchase is required.
+This guide uses Anthony's chosen core setup: Codex, Claude, or Antigravity; a local browser direction board for lean visual direction work; and committed local design artifacts for the cross-runtime handoff. No subscription purchase is required.
 
 ## Start with the built-in system
 
 1. Open the project in Codex, Claude, or Antigravity.
 2. Say: “Use the `build-polished-apps` system for this app.”
 3. Answer the design and hosting questions in groups of one to three; the agent discovers the technical facts.
-4. Say: “Use Stitch to make two or three structurally different directions that pass the silhouette and generic-AI tests, then stop so I can choose.”
+4. Say: “Make two or three structurally different directions on a local direction board that pass the silhouette and generic-AI tests, then stop so I can choose.”
 5. After choosing, use the selected direction's complete clickable phone/desktop journey before approving implementation.
 
-The local starter kit is the fallback when Stitch is temporarily unavailable. Do not silently switch to another external tool; ask Anthony whether to wait or use that fallback.
+The direction lab in the local starter kit shows the direction-board pattern. Do not switch to an external design tool unless Anthony chooses one.
 
 ## The permanent design-to-build handoff
 
@@ -19,7 +19,7 @@ No paid service is required. For every new app or future redesign, the agent:
 1. Copies `assets/design-fidelity/` from the shared skill into the app.
 2. Adds Playwright, `pixelmatch`, and `pngjs` as development-only tools.
 3. Configures deterministic fictional phone and desktop cases.
-4. Commits two or three Stitch direction exports, records Anthony's choice, and builds one runtime-neutral clickable prototype.
+4. Commits phone and desktop exports of two or three directions from the local direction board, records Anthony's choice, and builds one runtime-neutral clickable prototype.
 5. Waits for Anthony to approve the complete prototype.
 6. Runs `design:approve`, commits the fidelity package, and freezes a target ID plus paths into the active plan.
 7. Makes every UI implementation section cite that target and runs `design:verify` until the real app passes.
@@ -78,26 +78,18 @@ The shared source catalog is `skill/build-polished-apps/assets/external-assets/s
 
 The connector is read-only by default. Agents may search and retrieve, but never publish, edit, delete, submit, change a profile, use paid generation, or spend credits without Anthony’s explicit request.
 
-## Google Stitch — the default visual workspace
+## Local browser direction board: the default visual workspace
 
-Google describes Stitch as an experiment for turning prompts and images into UI designs and front-end code. Its available features can change. See [Google’s Stitch introduction](https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/).
+The agent builds the directions as project-owned HTML and CSS and opens them side by side in a local browser. No account or external design service is needed.
 
-1. Open [Stitch](https://stitch.withgoogle.com/) and sign in with the Google account you want to use.
-2. Create a new design.
-3. Describe the app, the first successful moment, the three adjectives, the visual motif, and the device sizes you need.
-4. If useful, upload an original sketch or permitted reference image.
-5. Generate two or three directions. Export privacy-safe phone and desktop evidence for each into the project, then stop for Anthony to choose.
-6. Expand only the selected direction into a complete clickable journey and important states.
-7. Export runtime-neutral HTML/CSS/JavaScript/assets under the project's `docs/design/prototype/`, commit them, and record the paths in `DESIGN.md`.
-8. After Anthony approves the prototype, freeze its target ID, fidelity manifest, reference commit, viewports, fixture, and allowed deviations into the active plan before implementation.
+1. Describe the app, the first successful moment, the three adjectives, the visual motif, and the device sizes you need.
+2. If useful, include an original sketch or permitted reference image.
+3. Build two or three directions on the board with realistic fictional content. Export privacy-safe phone and desktop evidence for each into the project's `docs/design/directions/`, then stop for Anthony to choose.
+4. Expand only the selected direction into a complete clickable journey and important states.
+5. Save runtime-neutral HTML/CSS/JavaScript/assets under the project's `docs/design/prototype/`, commit them, and record the paths in `DESIGN.md`.
+6. After Anthony approves the prototype, freeze its target ID, fidelity manifest, reference commit, viewports, fixture, and allowed deviations into the active plan before implementation.
 
-Do not treat exported code as finished production code. It still needs the accessibility, responsive, and human usability checks in this system.
-
-### Current Stitch connection on this Mac
-
-Codex's Stitch MCP connection is active and can read Anthony's private Stitch projects. The Stitch API credential is stored in macOS Keychain under the service `codex-stitch-api-key`; it is loaded at runtime by `/Users/anthony/Projects/app-design-system/tools/stitch-mcp-keychain-wrapper.sh` and is not stored in `/Users/anthony/.codex/config.toml`.
-
-The shared visual handoff is `/Users/anthony/Projects/app-design-system/DESIGN.md`. Claude has the Stitch design, build, and utility skills installed; a separate live Claude-side Stitch MCP connection must still be verified if Claude needs to read Stitch projects directly.
+Do not treat prototype code as finished production code. It still needs the accessibility, responsive, and human usability checks in this system.
 
 ## Optional only by Anthony's choice: Figma Starter
 
@@ -150,9 +142,7 @@ Then restart Claude Code, type `/mcp`, select **figma**, and follow the sign-in 
 
 ## Quick troubleshooting
 
-**Stitch is unavailable.** Preserve the product brief and direction specifications. Ask Anthony whether to wait or use the local starter-kit direction-board fallback; do not silently switch external tools.
-
-**Figma does not appear in Codex.** Continue with Stitch and committed project files. Install or reconnect Figma only if Anthony explicitly chose it for this project.
+**Figma does not appear in Codex.** Continue with the local direction board and committed project files. Install or reconnect Figma only if Anthony explicitly chose it for this project.
 
 **The generated design looks impressive but confusing.** Return to the first successful moment. Ask for one clear action, familiar labels, a visible success state, and fewer optional choices.
 

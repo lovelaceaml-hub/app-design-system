@@ -98,11 +98,11 @@ Keep the product identity consistent while adapting behavior:
 
 Do not imitate platform chrome in a web screenshot. Use the real target platform's components or behavior during implementation.
 
-## Stitch direction workflow
+## Local direction-board workflow
 
-Use Google Stitch as Anthony's default direction workspace. Generate two or three privacy-safe structural directions, export phone and desktop evidence, and let Anthony choose before building the full clickable journey. Expand only the selected direction, then export a runtime-neutral prototype and commit it with the design record. A remote Stitch project is useful working state but never the sole handoff.
+Use the local browser direction board as Anthony's default direction workspace. Build two or three privacy-safe structural directions, export phone and desktop evidence, and let Anthony choose before building the full clickable journey. Expand only the selected direction, then export a runtime-neutral prototype and commit it with the design record.
 
-If Stitch is unavailable, preserve the brief and ask Anthony whether to wait or use the local browser fallback. Do not silently switch tools or let production code become the first place a design decision is made.
+Do not switch to an external design tool without Anthony's choice, and do not let production code become the first place a design decision is made.
 
 ## Prompts
 
@@ -110,12 +110,13 @@ If Stitch is unavailable, preserve the brief and ask Anthony whether to wait or 
 
 ```text
 Use the build-polished-apps skill and its fresh-art-direction reference.
-Use the real product brief and content below. Create two or three Stitch directions that differ
-on at least four axes and pass the silhouette test. Give each a concept sentence,
-signature move, composition rule, type voice, color/material logic, phone and
-desktop composition, and three anti-goals. Challenge generic AI defaults. Export
-the direction evidence, then stop for Anthony to choose one before building its
-complete clickable journey and important states. Do not write production code.
+Use the real product brief and content below. Create two or three directions on a
+local browser direction board that differ on at least four axes and pass the
+silhouette test. Give each a concept sentence, signature move, composition rule,
+type voice, color/material logic, phone and desktop composition, and three
+anti-goals. Challenge generic AI defaults. Export the direction evidence, then
+stop for Anthony to choose one before building its complete clickable journey
+and important states. Do not write production code.
 ```
 
 ### Critique the result

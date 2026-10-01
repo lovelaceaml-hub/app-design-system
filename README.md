@@ -5,7 +5,7 @@
 - **Website:** none — this is a shared design skill and starter kit that runs locally on this Mac
 - **Status:** Local only
 - **Docs:**
-  - [Shared Stitch Design Handoff](DESIGN.md) — current visual rules for Codex, Claude, and Stitch
+  - [Pacing Design Reference](DESIGN.md) — current visual rules for the Pacing project
   - [Handoff](docs/HANDOFF.md) — current system state, verification, and next work
   - [User Manual](docs/USER-MANUAL.md) — how to use it
   - [Setup Guide](docs/SETUP-GUIDE.md) — how to install or run it
@@ -33,7 +33,7 @@ The completed starter-kit verification is recorded in [UI Quality Report](docs/U
 ## The workflow
 
 1. Answer the short design and hosting interview; the agent discovers technical facts and recommends settings.
-2. Compare two or three structurally different Stitch directions that pass the silhouette and generic-AI tests.
+2. Compare two or three structurally different directions on a local browser direction board; each must pass the silhouette and generic-AI tests.
 3. Choose one direction before the agent spends time on a full prototype.
 4. Use one committed, runtime-neutral clickable phone/desktop prototype, including non-happy states.
 5. Freeze the approved files, fidelity references, and target ID into the implementation plan.

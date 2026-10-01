@@ -7,7 +7,7 @@ The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/s
 Section 7 of `/Users/anthony/.claude/plans/i-m-having-codex-take-memoized-ritchie.md` rebuilt the workflow around this fixed planning sequence:
 
 1. Short product and hosting interview.
-2. Two or three privacy-safe visual directions in Google Stitch.
+2. Two or three privacy-safe visual directions on a local browser direction board (the default since Anthony retired Google Stitch on September 30, 2026).
 3. Anthony explicitly selects one direction.
 4. Only the selected direction becomes a complete clickable phone/desktop prototype.
 5. Runtime-neutral prototype files, fidelity references, and a stable target ID are committed and frozen into the active implementation plan.

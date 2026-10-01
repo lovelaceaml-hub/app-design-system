@@ -10,7 +10,7 @@ async function read(relativePath) {
   return readFile(path.join(root, relativePath), "utf8");
 }
 
-test("the permanent workflow locks interview, Stitch directions, Anthony's choice, one prototype, plan targets, and production gates", async () => {
+test("the permanent workflow locks interview, local direction-board directions, Anthony's choice, one prototype, plan targets, and production gates", async () => {
   const [skill, interview, visual, assets, performance, design, quality, packageJson] = await Promise.all([
     read("skill/build-polished-apps/SKILL.md"),
     read("skill/build-polished-apps/references/design-hosting-interview.md"),
@@ -29,7 +29,10 @@ test("the permanent workflow locks interview, Stitch directions, Anthony's choic
   assert.ok(contracts.includes("HOSTING-DECISION.md"));
   assert.match(skill, /groups of one to three/i);
   assert.match(skill, /two or three.*directions/i);
-  assert.match(skill, /Google Stitch is the default/i);
+  assert.match(skill, /local browser direction board is the default/i);
+  for (const [name, text] of Object.entries({ skill, visual, design })) {
+    assert.doesNotMatch(text, /stitch/i, `${name} must not route direction work through Stitch`);
+  }
   assert.match(skill, /Anthony chooses one direction before the full prototype/i);
   assert.match(skill, /runtime-neutral prototype/i);
   assert.match(skill, /## Frozen design targets/);

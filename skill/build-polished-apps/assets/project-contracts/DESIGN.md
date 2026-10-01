@@ -29,7 +29,6 @@ For each category that is relevant, record at least five exact links before narr
 - **Silhouette-test evidence:**
 - **Generic-AI patterns challenged:**
 - **Committed direction evidence:** `docs/design/directions/`
-- **Stitch project and screen IDs (working metadata, not the sole handoff):**
 
 ## Approved direction
 

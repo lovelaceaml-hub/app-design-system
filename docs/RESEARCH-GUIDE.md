@@ -18,7 +18,7 @@ That is the app's *first successful moment*. It tells the design agent what to o
 
 1. **Write the product brief.** Name the people using the app, their first successful moment, their three main tasks, what could go wrong, and what the app will not do yet.
 2. **Build an art direction.** Use a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. Do not begin with a vague trend name such as “modern” or “make it glassmorphism.”
-3. **Explore two or three structural directions in Stitch.** Use the same primary start moment, require differences on at least four axes and a silhouette test, commit phone/desktop evidence, and compare clarity and fit rather than the prettiest screenshot.
+3. **Explore two or three structural directions on a local browser direction board.** Use the same primary start moment, require differences on at least four axes and a silhouette test, commit phone/desktop evidence, and compare clarity and fit rather than the prettiest screenshot.
 4. **Audition external material deliberately.** After the concept exists, compare at most three purpose-fit component, icon, image, font, or motion candidates inside the real phone and desktop composition. Reject anything with unclear terms, weak accessibility, unjustified dependencies, or generic template character.
 5. **Complete one selected clickable journey.** After Anthony chooses a direction, expand only that option. Commit its runtime-neutral prototype, including empty, loading, error, and success moments on phone and desktop.
 6. **Freeze and build from shared targets.** Add the prototype, fidelity manifest, reference commit, and stable target ID to the active plan. Every UI section cites them; Codex, Claude, or Antigravity implements without inventing or falling back to framework defaults.
@@ -95,14 +95,13 @@ For a personal/internal app, Anthony and one person unfamiliar with the app are 
 
 | Tool | Best role | Default decision |
 | --- | --- | --- |
-| Google Stitch | Generate two or three privacy-safe visual directions, manage the design system, use permitted references, and create the selected prototype. | Anthony's default lean visual workspace. Export and commit runtime-neutral files; remote state is never the sole handoff. |
-| Local browser direction board | Preserve the same direction and prototype contract when Stitch is temporarily unavailable. | Fallback only after Anthony chooses it; never a silent tool switch. |
+| Local browser direction board | Build two or three privacy-safe visual directions as project-owned HTML and CSS, compare them side by side, and export phone and desktop evidence. | Anthony's default lean visual workspace. Commit the evidence and the runtime-neutral prototype; no external design service is required. |
 | Figma Starter + Figma MCP | Optional team or long-lived handoff. | Not part of the default; use only after Anthony explicitly chooses it for the project. |
 | Codex or Claude | Turn the approved design and project rules into working, accessible code. | Use for implementation and review. |
 | Shared external asset system | Search 21st.dev and the reviewed free-first source catalog for selective components, icons, imagery, fonts, and motion. | Use only after art direction exists; customize, license-check, test, and include the selection in fidelity evidence. |
 | Antigravity or another independent agent | Browser-test and critique the result without the builder’s assumptions. | Use as a second set of eyes before handoff. |
 
-Anthropic describes [Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs) as a research-preview visual-work tool. Google describes [Stitch](https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/) as an experiment for generating UI designs and front-end code from prompts or images. Figma’s [MCP documentation](https://developers.figma.com/docs/figma-mcp-server/) explains that it passes structured design context to agents; it is not a magic one-click conversion to perfect final code.
+Anthropic describes [Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs) as a research-preview visual-work tool. Figma’s [MCP documentation](https://developers.figma.com/docs/figma-mcp-server/) explains that it passes structured design context to agents; it is not a magic one-click conversion to perfect final code.
 
 ## Prompt Anthony can paste into an agent
 
@@ -117,10 +116,10 @@ Concept and signature move: [one product-specific idea and one concrete detail]
 Anti-goals: [three things the design must not resemble]
 Important constraints: [for example: professional, no emoji, works on phone]
 
-Use Google Stitch to create two or three structurally different visual directions
-for the same primary start moment. Make them differ on at least four visual axes,
-pass the silhouette test, and export committed phone/desktop evidence. Stop for
-Anthony to choose. Then expand only the selected direction into a runtime-neutral
+Use a local browser direction board to create two or three structurally different
+visual directions for the same primary start moment. Make them differ on at least
+four visual axes, pass the silhouette test, and export committed phone/desktop
+evidence. Stop for Anthony to choose. Then expand only the selected direction into a runtime-neutral
 clickable prototype with empty, loading, error, and success states. Freeze the
 approved target ID and committed files into the active plan before production code.
 ```
@@ -134,7 +133,6 @@ approved target ID and committed files into the active plan before production co
 - [Apple: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding)
 - [GOV.UK: Make the service simple to use](https://www.gov.uk/service-manual/service-standard/point-4-make-the-service-simple-to-use)
 - [Anthropic: Introducing Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs)
-- [Google Developers Blog: Introducing Stitch](https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/)
 - [Figma: MCP server introduction](https://developers.figma.com/docs/figma-mcp-server/)
 - [Figma: MCP rate limits and access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)
 - [Apple: Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)

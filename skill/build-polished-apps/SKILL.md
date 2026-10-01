@@ -21,15 +21,15 @@ Copy the six files in `assets/project-contracts/` into the project’s `docs/` f
 
 Use realistic fictional content. Never send credentials, personal data, member names, patient information, private contacts, or production records to a visual tool.
 
-### 2. Create two or three visual directions in Stitch
+### 2. Create two or three visual directions on a local direction board
 
-Read [fresh-art-direction.md](references/fresh-art-direction.md) and [visual-workflow.md](references/visual-workflow.md). Google Stitch is the default direction workspace chosen by Anthony. Keep it lean: reuse or manage the project design system, upload only privacy-safe permitted references when they materially help, and generate **two or three** genuinely different directions for the same primary start moment.
+Read [fresh-art-direction.md](references/fresh-art-direction.md) and [visual-workflow.md](references/visual-workflow.md). The local browser direction board is the default direction workspace chosen by Anthony: project-owned HTML and CSS that shows the directions side by side in a local browser. Keep it lean: use realistic fictional content, include only privacy-safe permitted references when they materially help, and create **two or three** genuinely different directions for the same primary start moment.
 
 Each direction needs a concept, signature move, composition rule, type voice, color/material logic, phone composition, desktop composition, and anti-goals. Directions must differ on at least four visual axes and pass the silhouette and generic-AI tests. This round is for choosing the point of view; do not spend time building every direction into a full prototype.
 
-Export each direction as project-owned, privacy-safe phone and desktop evidence. Store the exports under `docs/design/directions/` or another documented project path and commit them. A Stitch URL may accompany the files, but it is never the only handoff.
+Export each direction from the board as project-owned, privacy-safe phone and desktop evidence. Store the exports under `docs/design/directions/` or another documented project path and commit them.
 
-If Stitch is temporarily unavailable, do not silently switch tools or invent a design in production code. Preserve the brief and ask Anthony whether to wait or use the local browser direction-board fallback.
+Do not switch to an external design service without Anthony's choice, and do not invent a design in production code.
 
 ### 3. Get Anthony’s explicit choice
 
@@ -39,7 +39,7 @@ Show the two or three directions together with their names, tradeoffs, phone/des
 
 Expand only the selected direction into a clickable primary journey. It must work on phone and desktop and cover the decisive action, empty, loading, recoverable error, and visible success states. Include keyboard focus, reduced-motion-safe behavior, and recovery or Undo where appropriate.
 
-Export a runtime-neutral prototype to `docs/design/prototype/` or record a project-owned prototype route that can be run from the committed repository. Commit its HTML, CSS, JavaScript, assets, fixtures, and instructions. Remote Stitch state and screenshots alone are not an implementation handoff.
+Export a runtime-neutral prototype to `docs/design/prototype/` or record a project-owned prototype route that can be run from the committed repository. Commit its HTML, CSS, JavaScript, assets, fixtures, and instructions. Direction-board screenshots alone are not an implementation handoff.
 
 When external components, imagery, icons, fonts, templates, or motion could materially improve the selected direction, read [external-asset-system.md](references/external-asset-system.md). Present at least five direct item links for each relevant category during the reference round and at least five exact adoption candidates for each still-relevant category after selection. Audition only the best one to three inside the selected prototype. Record all seven category decisions in `docs/DESIGN-CANDIDATES.json`, including whether signature motion is approved.
 
@@ -96,4 +96,4 @@ Read the applicable implementation recipe: [vanilla-firebase.md](references/vani
 
 Complete `UI-QUALITY-REPORT.md` with the committed clickable prototype, frozen target ID, approved-reference hashes and commit, desktop and phone fidelity results, critical journey results, keyboard/focus results, automated accessibility findings, state coverage, hosting decision, production-build performance and load evidence, distinctiveness and human-craft findings, and the no-instructions usability test.
 
-Missing committed direction/prototype files, missing Anthony selection, absent frozen plan targets, changed hashes, a fidelity mismatch above the approved limit, absent phone/desktop evidence, missing states, failed accessibility/function/performance checks, undocumented size warnings, or an unexplained deviation blocks completion. For personal apps, use Anthony and one unfamiliar tester; for shared/public apps, use 5, 8 representative first-time users.
+Missing committed direction/prototype files, missing Anthony selection, absent frozen plan targets, changed hashes, a fidelity mismatch above the approved limit, absent phone/desktop evidence, missing states, failed accessibility/function/performance checks, undocumented size warnings, or an unexplained deviation blocks completion. For personal apps, use Anthony and one unfamiliar tester; for shared/public apps, use 5 to 8 representative first-time users.

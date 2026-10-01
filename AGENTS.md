@@ -23,7 +23,7 @@ Also inspect the complete diff, confirm all shared skill locations resolve to th
 ## Traps and boundaries
 
 - Edit the canonical skill here; linked skill directories must remain symlinks, never copies.
-- Google Stitch is the chosen lean visual workspace. Remote state is working context, never the sole handoff; design artifacts must be privacy-safe committed files.
+- The local browser direction board is the chosen lean visual workspace; do not add an external design service without Anthony's choice. Design artifacts must be privacy-safe committed files.
 - Credentials stay in Keychain/runtime wrappers. Never print or commit them.
 - The repository has no deployment trigger. Push only the existing private `main` remote after explicit-file staging and full diff inspection.
 - Preserve unrelated work. Material design-process changes must be reflected in the skill, affected contracts/tests, README, and handoff together.

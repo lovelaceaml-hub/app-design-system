@@ -1,11 +1,11 @@
-# Shared Stitch Design Handoff: The Pacing Project
+# Pacing Project Design Reference
 
-**Source:** Google Stitch project `projects/13213092485790753413`
+**Provenance:** Originally synthesized from a Google Stitch project; this file is now the source of truth.
 **Source screen:** High-contrast runner landing-page concept
 **Device target:** Mobile-first; use responsive 12-column desktop and 4-column mobile layouts
 **Last synthesized:** 2026-08-06
 
-This is the shared visual reference for Codex, Claude, and Stitch when extending the current Pacing design. It is intentionally project-specific; unrelated apps should create their own `DESIGN.md` rather than inheriting this aesthetic.
+This is the shared visual reference for Codex, Claude, and Antigravity when extending the current Pacing design. It is intentionally project-specific; unrelated apps should create their own `DESIGN.md` rather than inheriting this aesthetic.
 
 ## 1. Visual theme and atmosphere
 
@@ -82,4 +82,4 @@ When Codex or Claude changes a screen:
 2. Preserve the palette, typography roles, square geometry, and hard-edge depth model unless Anthony explicitly approves a new direction.
 3. Describe any intentional deviation in the task summary.
 4. For a new screen, first create a clickable journey and verify both mobile and desktop layouts.
-5. Update this file only when the underlying Stitch design system has intentionally changed.
+5. Update this file only when Anthony approves an intentional change to the Pacing design system.

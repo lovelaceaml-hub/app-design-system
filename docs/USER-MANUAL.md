@@ -13,16 +13,17 @@ This is the everyday playbook for turning an app idea into something that feels 
    - What could confuse, frustrate, or harm them?
    - What is deliberately out of scope for this first version?
 4. Work with the agent to choose three precise adjectives, one concept sentence, one signature move, and three anti-goals. Avoid vague words such as “modern,” “clean,” or “premium.”
-5. Ask the agent to use Google Stitch for **two or three structurally different visual directions**, with phone and desktop evidence. They must differ on at least four visual axes and pass the silhouette test.
+5. Ask the agent to build **two or three structurally different visual directions** on a local browser direction board, with phone and desktop evidence. They must differ on at least four visual axes and pass the silhouette test.
 6. Pick the one that makes the main task clearest. The agent then builds only that direction into a full clickable prototype.
 
 For the shortest version, say:
 
 ```text
 Use build-polished-apps and the fresh-art-direction process. Make two or three
-structurally different Stitch directions with realistic fictional content, phone
-and desktop compositions, and clear anti-goals. Stop so I can choose one before
-you build its complete clickable prototype. Do not write production code yet.
+structurally different directions on a local direction board with realistic
+fictional content, phone and desktop compositions, and clear anti-goals. Stop so
+I can choose one before you build its complete clickable prototype. Do not write
+production code yet.
 ```
 
 See the [Fresh Design Playbook](FRESH-DESIGN-PLAYBOOK.md) when you want the full two-minute version.
@@ -72,8 +73,8 @@ Concept and signature move: [one product-specific idea and one concrete detail]
 Anti-goals: [three things it must not resemble]
 Constraints: [for example: simple, professional, mobile-first, no emoji]
 
-First use Google Stitch to create two or three structurally different visual
-directions. Do not build production code yet. Each direction must differ on at
+First use a local browser direction board to create two or three structurally
+different visual directions. Do not build production code yet. Each direction must differ on at
 least four visual axes and include committed phone and desktop evidence. Explain
 why it belongs to this product and which AI defaults it challenges. Stop so I
 can choose one. Then build only the selected direction into a complete clickable

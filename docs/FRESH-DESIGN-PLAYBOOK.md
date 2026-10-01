@@ -9,9 +9,9 @@ Open the app project in Codex or Claude and say:
 ```text
 Use build-polished-apps and the fresh-art-direction process.
 
-Design for the real people and content in this project. Use Google Stitch to
-create two or three directions that are structurally different, not color
-variations. Show phone and desktop evidence for each, then stop so I can choose.
+Design for the real people and content in this project. Use a local browser
+direction board to create two or three directions that are structurally
+different, not color variations. Show phone and desktop evidence for each, then stop so I can choose.
 Do not build the full prototype or production code until I choose one.
 ```
 
@@ -46,7 +46,7 @@ The most dramatic screenshot is not automatically the best product. Your choice 
 
 Say: “Choose [direction name] and build its clickable prototype.” The agent records that choice, then expands only that direction into a complete primary journey on phone and desktop, including the decisive action, empty, loading, recoverable error, and visible success states.
 
-The prototype is exported as runtime-neutral project files and committed. Remote Stitch screens and screenshots may be included, but they are never the only handoff. You use the clickable prototype before final approval.
+The prototype is exported as runtime-neutral project files and committed. Screenshots may be included, but they are never the only handoff. You use the clickable prototype before final approval.
 
 When it works, say: “I approve this prototype for implementation.” The agent then freezes the approved `390 × 844` phone and `1440 × 900` desktop screens, creates a stable design target ID, and writes those committed paths and hashes into the implementation plan. Every UI section must cite that target.
 

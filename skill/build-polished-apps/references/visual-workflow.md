@@ -1,10 +1,10 @@
 # Visual Workflow
 
-## Default workspace: Google Stitch
+## Default workspace: local browser direction board
 
-Anthony chose a lean Stitch workflow after a live demo. Use Stitch for visual generation, design-system management, permitted reference uploads, and runtime-neutral export/handoff. The access method may differ by runtime, but the durable result is always committed project files.
+Anthony chose a lean, local direction workflow. Build the directions as project-owned HTML and CSS on one local browser direction board, compare them side by side, and export phone and desktop evidence from the browser. The runtime may differ, but the durable result is always committed project files.
 
-Do not require a paid account, install another design service, or substitute Figma/Canva without Anthony’s choice. A remote Stitch project informs the work; it does not replace committed evidence or responsive browser verification.
+Do not require a paid account, install another design service, or substitute Figma/Canva without Anthony’s choice. The direction board is for choosing a point of view; it does not replace the clickable prototype or responsive browser verification.
 
 ## Stage 1 — compare two or three directions
 
@@ -12,7 +12,7 @@ Before generating anything, read `fresh-art-direction.md` and write: audience, f
 
 Generate **two or three** structurally different directions for the same start moment. Each must include intentional phone and desktop compositions and differ on at least four visual axes. Use the silhouette test and explain why it belongs to this product, what familiar patterns keep it understandable, and which common AI defaults it rejects.
 
-This is a choice round, not three implementation projects. Use enough screens to make hierarchy, navigation, decisive action, and responsive character judgeable. Export privacy-safe phone and desktop evidence for every direction to `docs/design/directions/` and commit it. A Stitch screen ID or URL is useful metadata, never the only artifact.
+This is a choice round, not three implementation projects. Use enough screens to make hierarchy, navigation, decisive action, and responsive character judgeable. Export privacy-safe phone and desktop evidence for every direction to `docs/design/directions/` and commit it.
 
 Present the directions together. Record Anthony’s explicit selection, date, and note in `docs/DESIGN.md` before expanding a direction.
 
@@ -42,10 +42,6 @@ Tell the coding agent:
 > Build frozen design target `<target ID>` from the committed `docs/DESIGN.md`, prototype bundle, deterministic fixture, and approved fidelity manifest named in the active plan. Preserve its concept, signature move, composition, type voice, responsive layouts, platform behavior, and states. Do not invent missing design, fall back to framework defaults, or update references to hide a mismatch. If a material decision is missing, stop for one question to Anthony and log the answer. Run `design:verify`, `performance:verify`, and the function/accessibility gates in `UI-QUALITY-REPORT.md`.
 
 Include only paths and links accessible to the receiving agent.
-
-## When Stitch is unavailable
-
-Preserve the product brief and direction specifications. Tell Anthony the connection is unavailable and ask whether to wait or use the local browser direction-board fallback. Do not silently reroute to another external tool, and do not let an executor invent the design during production implementation.
 
 ## Art direction
 

@@ -6,7 +6,7 @@
 
 ## Result
 
-The automated, accessibility, responsive, visual, approved-design fidelity, hosting-recommendation, and performance-evaluation checks pass. The rebuilt planning contract now requires two or three committed Stitch direction sets, Anthony's recorded choice, one committed runtime-neutral clickable prototype, and frozen plan targets before implementation. The reusable fidelity gate still fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive, distinctive, or fast for every real user; every adaptation still requires full-size design review, production monitoring, and real-person testing.
+The automated, accessibility, responsive, visual, approved-design fidelity, hosting-recommendation, and performance-evaluation checks pass. The rebuilt planning contract now requires two or three committed direction sets, Anthony's recorded choice, one committed runtime-neutral clickable prototype, and frozen plan targets before implementation. The reusable fidelity gate still fails closed unless a project has Anthony-approved, committed references for the primary journey and important states at the required phone and desktop sizes. This report does not claim that automation proves a resulting app is intuitive, distinctive, or fast for every real user; every adaptation still requires full-size design review, production monitoring, and real-person testing.
 
 ## Permanent fidelity gate
 
