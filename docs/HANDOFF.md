@@ -4,7 +4,7 @@
 
 The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` and is linked into Claude, Codex, the Projects workspace, and Antigravity. The repository is a local tool backed up to the existing private `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
 
-Section 7 of `/Users/anthony/.claude/plans/i-m-having-codex-take-memoized-ritchie.md` rebuilt the workflow around this fixed planning sequence:
+On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prototypes"), Section 7 of a Codex-run workflow plan rebuilt the workflow around this fixed planning sequence. That plan file is no longer on this Mac; the commit and this repository's tests hold what it decided.
 
 1. Short product and hosting interview.
 2. Two or three privacy-safe visual directions on a local browser direction board (the default since Anthony retired Google Stitch on September 30, 2026).
