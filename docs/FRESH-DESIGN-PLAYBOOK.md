@@ -40,7 +40,7 @@ Choose the direction that best answers these questions:
 4. Does the phone version feel composed for a phone rather than squeezed?
 5. Would the design still feel intentional without gradients, shadows, or animation?
 
-The most dramatic screenshot is not automatically the best product. Your choice prevents the agent from spending time building three full prototypes.
+The most dramatic screenshot is not automatically the best product. Your choice prevents the agent from spending time building a full prototype for every direction.
 
 ## What happens after you choose
 

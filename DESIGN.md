@@ -76,7 +76,7 @@ Photography should be black and white with crushed blacks, blown-out highlights,
 
 ## 6. Agent handoff rules
 
-When Codex or Claude changes a screen:
+When Codex, Claude, or Antigravity changes a screen:
 
 1. Read this file before proposing visual changes.
 2. Preserve the palette, typography roles, square geometry, and hard-edge depth model unless Anthony explicitly approves a new direction.
