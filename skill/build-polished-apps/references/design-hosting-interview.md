@@ -37,7 +37,7 @@ Record the answers in `HOSTING-DECISION.md`. Use the deterministic recommender u
 ## Recommendation rules
 
 - Full-stack React/Next.js defaults to Firebase App Hosting Blaze with Firebase Authentication and Firestore.
-- Static/PWA work without server products defaults to Firebase Hosting Spark.
+- Public static/PWA work without sign-in or server products defaults to Firebase Hosting Spark. A static app that needs sign-in or organization-only/role-based access does not, because Spark serves every file publicly.
 - Preserve an existing Vercel/Supabase architecture when migration has no clear benefit.
 - Sensitive local work stays on loopback/Tailscale unless public hosting is explicitly approved.
 - Typical Firebase runtime settings begin at 512 MiB, concurrency 80, `minInstances: 0`, and `maxInstances: 3`.

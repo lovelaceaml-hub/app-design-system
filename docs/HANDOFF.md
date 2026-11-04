@@ -13,6 +13,11 @@ On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prot
 5. Runtime-neutral prototype files, fidelity references, and a stable target ID are committed and frozen into the active implementation plan.
 6. Every UI implementation section cites those targets; executors do not invent or silently simplify design.
 
+## Recent changes (2026-11-03 review)
+
+- The hosting recommender no longer gives Firebase Hosting Spark to a static app that needs sign-in or restricted access; `references/design-hosting-interview.md` and `docs/HOSTING-GUIDE.md` say the same.
+- The four contract scripts now run when launched through the linked skill folders.
+
 ## Quality contract
 
 Production completion still requires the approved phone/desktop fidelity target, primary journey and state coverage, WCAG 2.2 AA checks, keyboard/focus evidence, browser function tests, production performance/load evidence, a human-craft review, and a no-instructions first-time-user test.
