@@ -141,3 +141,39 @@ test("missing interview answers fail closed and the Markdown handoff contains th
   assert.match(markdown, /Automatic shutdown:\*\* No/);
   assert.match(markdown, /Expected monthly cost band/);
 });
+
+test("a static app that needs sign-in or restricted access does not get public Spark hosting", () => {
+  for (const extra of [
+    { access: "public", needsAuthentication: true },
+    { access: "organization-only", needsAuthentication: false },
+  ]) {
+    const result = recommendHosting(
+      answers({ appType: "static", needsDatabase: false, ...extra }),
+    );
+    assert.notEqual(result.recommendation.plan, "Spark", JSON.stringify(extra));
+  }
+});
+
+test("the recommender CLI still runs when launched through a symlinked folder", async () => {
+  const { mkdtemp, symlink, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { execFileSync } = await import("node:child_process");
+  const nodePath = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const assetsDir = nodePath.resolve(
+    nodePath.dirname(fileURLToPath(import.meta.url)),
+    "../skill/build-polished-apps/assets/hosting-recommendation",
+  );
+  const dir = await mkdtemp(nodePath.join(tmpdir(), "hosting-link-"));
+  try {
+    const link = nodePath.join(dir, "linked");
+    await symlink(assetsDir, link);
+    const output = execFileSync(process.execPath, [
+      nodePath.join(link, "hosting-recommender.mjs"),
+      nodePath.join(link, "questionnaire.example.json"),
+    ]).toString();
+    assert.match(output, /\S/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

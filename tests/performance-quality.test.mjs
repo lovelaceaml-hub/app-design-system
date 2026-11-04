@@ -223,3 +223,20 @@ test("primary-data timing waits for the loaded-data marker to become visible", a
     /locator\(route\.primaryDataSelector\)\.first\(\)\.waitFor\(\{ state: "visible" \}\)/,
   );
 });
+
+test("a route with no viewport defaults to the phone size and the phone network profile", () => {
+  const normalized = config({
+    routes: [
+      {
+        id: "default-viewport",
+        kind: "dynamic",
+        path: "/fixture",
+        readySelector: "main",
+        primaryActionSelector: "button",
+      },
+    ],
+  });
+  const [route] = normalized.routes;
+  assert.deepEqual(route.viewport, { width: 390, height: 844 });
+  assert.equal(route.networkProfile, "mobile-fast-4g");
+});

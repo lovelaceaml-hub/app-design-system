@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -114,7 +116,7 @@ export function normalizePerformanceConfig(input, configPath = "performance-qual
       testRepeatVisit: route.testRepeatVisit !== false,
       networkProfile:
         route.networkProfile ??
-        (route.viewport?.width <= 480 ? "mobile-fast-4g" : "desktop"),
+        ((route.viewport?.width ?? 390) <= 480 ? "mobile-fast-4g" : "desktop"),
     };
     invariant(
       Object.hasOwn(NETWORK_PROFILES, normalized.networkProfile),
@@ -750,7 +752,17 @@ async function main() {
   else await withWebServer(config, targetBaseURL, run);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+// Compare real paths so the script still runs when launched through a symlinked skill folder.
+function invokedDirectly() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+if (invokedDirectly()) {
   main().catch((error) => {
     process.stderr.write(`${error.message}\n`);
     process.exitCode = 1;

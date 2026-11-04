@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { readFile, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -153,6 +155,7 @@ export function recommendHosting(rawAnswers) {
   const answers = normalizeHostingAnswers(rawAnswers);
   const staticHostingEligible =
     answers.appType === "static" &&
+    !answers.needsAuthentication &&
     !answers.needsDatabase &&
     !answers.needsUploads &&
     !answers.needsBackgroundJobs &&
@@ -413,7 +416,17 @@ async function main() {
   }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+// Compare real paths so the script still runs when launched through a symlinked skill folder.
+function invokedDirectly() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+if (invokedDirectly()) {
   main().catch((error) => {
     process.stderr.write(`${error.message}\n`);
     process.exitCode = 1;
