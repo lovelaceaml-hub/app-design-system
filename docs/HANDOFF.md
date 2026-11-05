@@ -13,19 +13,28 @@ On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prot
 5. Runtime-neutral prototype files, fidelity references, and a stable target ID are committed and frozen into the active implementation plan.
 6. Every UI implementation section cites those targets; executors do not invent or silently simplify design.
 
+## Recent changes (2026-11-03 review)
+
+- The hosting recommender no longer gives Firebase Hosting Spark to a static app that needs sign-in or restricted access; `references/design-hosting-interview.md` and `docs/HOSTING-GUIDE.md` say the same.
+- The four contract scripts now run when launched through the linked skill folders.
+
 ## Quality contract
 
 Production completion still requires the approved phone/desktop fidelity target, primary journey and state coverage, WCAG 2.2 AA checks, keyboard/focus evidence, browser function tests, production performance/load evidence, a human-craft review, and a no-instructions first-time-user test.
 
 ## Verification
 
-From `/Users/anthony/Projects/app-design-system` run:
+Full-suite testing needs Anthony's explicit approval (rule dated 2026-10-17 in `AGENTS.md`). `npm test` is the full suite, and running `npm run test:ui` plus `npm run test:system` together recreates it, so do not run that pair by default.
+
+Focused checks, from `/Users/anthony/Projects/app-design-system`:
 
 ```text
-npm run test:system
-npm run test:ui
+node --test tests/<area>.test.mjs   # only the area you changed
+npx playwright test -g "<case>"     # only the UI case you changed
 git diff --check
 ```
+
+The Playwright screenshot baselines are stored only for macOS (`*-chromium-darwin.png`), so the screenshot case cannot pass on Linux or in a cloud session without new, reviewed baselines.
 
 The design-contract tests specifically enforce two-or-three direction artifacts, Anthony's recorded choice, one selected clickable prototype, and the important states. The workflow-contract test enforces the committed handoff and frozen-plan rules.
 
@@ -33,5 +42,5 @@ The design-contract tests specifically enforce two-or-three direction artifacts,
 
 - Keep `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` canonical and preserve every linked copy as a symlink.
 - Keep credentials in Keychain/runtime wrappers and real personal or production data out of visual tools and committed fixtures.
-- Section 8 owns the separate skills/plugins/connectors roster decision. It may refine or archive redundant wrappers only after Anthony approves its verdicts.
-- Independent cross-system review of this overhaul remains deferred to Section 13.
+- The skills/plugins/connectors roster decision is still open. Redundant wrappers may be refined or archived only after Anthony approves.
+- Reviews: the 2026-11-03 end-to-end review is in [reviews/2026-11-03-review.md](reviews/2026-11-03-review.md).
