@@ -93,7 +93,7 @@ Do not treat prototype code as finished production code. It still needs the acce
 
 ## Optional only by Anthony's choice: Figma Starter
 
-Figma is not part of the default workflow. Add it only if Anthony explicitly chooses it for a project that needs a maintained component library or handoff to other designers. Section 8 of the active overhaul decides the broader connector/plugin roster; do not install or depend on Figma ahead of that decision.
+Figma is not part of the default workflow. Add it only if Anthony explicitly chooses it for a project that needs a maintained component library or handoff to other designers. The broader connector/plugin roster is still an open decision for Anthony; do not install or depend on Figma ahead of that decision.
 
 If you choose to use it, Figma currently limits Starter-plan MCP reading to about six calls per month. Explore directions in the local/browser studio first, then reserve Figma calls for the approved frame, reusable variables/components, and implementation comparison. See [Figma’s current limits](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/).
 
@@ -113,7 +113,7 @@ These are Figma’s recommended Codex app steps; see [Figma’s remote-server in
 
 Create these pages:
 
-1. `00 Brief + references + three directions`
+1. `00 Brief + references + two or three directions`
 2. `01 Approved journey`
 3. `02 Components + handoff`
 
@@ -146,7 +146,7 @@ Then restart Claude Code, type `/mcp`, select **figma**, and follow the sign-in 
 
 **The generated design looks impressive but confusing.** Return to the first successful moment. Ask for one clear action, familiar labels, a visible success state, and fewer optional choices.
 
-**The design looks like a generic AI dashboard.** Ask the agent to run the distinctiveness test, name three anti-goals, replace fake content, remove unjustified cards/effects, and make the three directions differ on at least four axes.
+**The design looks like a generic AI dashboard.** Ask the agent to run the distinctiveness test, name three anti-goals, replace fake content, remove unjustified cards/effects, and make the two or three directions differ on at least four axes.
 
 **A design is pretty on desktop but fails on phone.** Treat the phone version as unfinished. Ask the agent to rebuild the hierarchy for narrow screens instead of simply shrinking the desktop layout.
 

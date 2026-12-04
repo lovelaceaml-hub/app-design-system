@@ -22,7 +22,7 @@ A shared system for helping Codex, Claude, and Antigravity create app interfaces
 - `skill/build-polished-apps/assets/design-fidelity/` — the free approval, comparison, and review package copied into new apps and future redesigns.
 - `skill/build-polished-apps/assets/design-contract/` — the fail-closed candidate-list and clickable-prototype validator that runs before approval.
 - `skill/build-polished-apps/assets/external-assets/` — the reviewed free-first source catalog shared by Claude and Codex.
-- `skill/build-polished-apps/assets/hosting-recommendation/` — the deterministic questionnaire-to-hosting recommendation engine.
+- `skill/build-polished-apps/assets/hosting-recommendation/` — the deterministic questionnaire-to-hosting recommendation engine (public static apps only get Firebase Hosting Spark).
 - `skill/build-polished-apps/assets/performance-quality/` — the production-build response, Core Web Vitals, transfer, and load gate.
 - `starter-kit/` — a framework-free visual and interaction reference with a direction-comparison lab.
 - `tests/` — desktop, mobile, accessibility, keyboard, journey, and screenshot checks.

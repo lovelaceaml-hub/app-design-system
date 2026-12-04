@@ -59,3 +59,8 @@ test("the permanent workflow locks interview, local direction-board directions, 
   assert.match(quality, /Hosting decision/);
   assert.match(packageJson, /test:design-contract/);
 });
+
+test("the hosting interview keeps signed-in static apps off public Spark hosting", async () => {
+  const interview = await read("skill/build-polished-apps/references/design-hosting-interview.md");
+  assert.match(interview, /static app that needs sign-in or organization-only\/role-based access does not/i);
+});
