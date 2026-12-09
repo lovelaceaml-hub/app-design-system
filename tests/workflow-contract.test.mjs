@@ -33,11 +33,11 @@ test("the permanent workflow locks interview, local direction-board directions, 
   for (const [name, text] of Object.entries({ skill, visual, design })) {
     assert.doesNotMatch(text, /stitch/i, `${name} must not route direction work through Stitch`);
   }
-  assert.match(skill, /Anthony chooses one direction before the full prototype/i);
+  assert.match(skill, /Record the chosen direction in `docs\/DESIGN\.md` and build the full prototype for that direction/i);
   assert.match(skill, /runtime-neutral prototype/i);
   assert.match(skill, /## Frozen design targets/);
-  assert.match(skill, /Every implementation section that changes UI must cite that target ID/i);
-  assert.match(skill, /must not invent a second visual system/i);
+  assert.match(skill, /Every implementation section that changes UI cites that target ID/i);
+  assert.match(skill, /preserving the chosen visual system and signature treatment/i);
   assert.match(skill, /performance:verify/);
   assert.match(skill, /DESIGN-CANDIDATES\.json/);
   assert.match(interview, /one to three short questions/i);
