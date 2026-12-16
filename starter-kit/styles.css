@@ -63,12 +63,14 @@ code { color: var(--color-muted); font: 0.75rem/1.3 ui-monospace, SFMono-Regular
 .menu-lines::before { position: absolute; top: -0.28rem; }
 .menu-lines::after { position: absolute; top: 0.28rem; }
 
-.hero { padding-block: clamp(5rem, 13vw, 10rem) clamp(4rem, 8vw, 7rem); }
+.hero { container: hero / inline-size; padding-block: clamp(5rem, 13vw, 10rem) clamp(4rem, 8vw, 7rem); }
 .hero__content { display: flex; align-items: end; justify-content: space-between; gap: 2.5rem; }
 .hero__content > *, .section-heading > *, .direction > * { min-width: 0; }
 .lede { max-width: 52ch; margin-top: 1.5rem; color: var(--color-muted); font-size: clamp(1rem, 1.6vw, 1.2rem); }
-.hero__actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 0.65rem; }
+.hero__actions { display: flex; flex: 0 0 auto; max-width: 100%; flex-wrap: wrap; gap: 0.65rem; }
 .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: clamp(3rem, 8vw, 6rem) 0 0; }
+@container hero (max-width: 48rem) { .hero__content { display: grid; grid-template-columns: minmax(0, 1fr); } }
+@container hero (max-width: 32rem) { .principles { grid-template-columns: minmax(0, 1fr); } }
 .principles div { display: flex; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--color-line); }
 .principles dt { color: var(--color-accent); font-size: 0.75rem; font-weight: 750; }
 .principles dd { margin: 0; font-size: 0.9rem; font-weight: 600; }

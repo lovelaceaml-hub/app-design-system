@@ -96,7 +96,7 @@ test("long content and 200 percent text size do not cause page-level horizontal 
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
-  for (const width of [320, 390, 640, 820, 900, 1024, 1280, 1440]) {
+  for (const width of [320, 390, 608, 609, 640, 820, 832, 833, 900, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `horizontal overflow at ${width}px with 200% text`).toBeLessThanOrEqual(1);
