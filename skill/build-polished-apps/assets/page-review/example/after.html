@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>Studio booking</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17231f;--paper:#fff;--wash:#eff3ef;--soft:#c2ebd9;--line:#b5c6bd}
+:root[data-theme=dark]{--ink:#eef9f3;--paper:#192522;--wash:#0e1715;--line:#566962}
+body{margin:0;padding:clamp(12px,4vw,36px);font:1rem/1.4 system-ui;background:var(--wash);color:var(--ink);overflow-wrap:anywhere}
+main{max-width:36rem;margin:auto}
+article{display:grid;gap:var(--review-gap,16px);padding:20px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
+p,h1{margin:0}h1{font-size:1.5rem;letter-spacing:-.035em;line-height:1.2}
+[data-scenario=long] h1::after{content:" and sound editing workshop on the upper floor"}
+small{font-size:.875rem}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{min-height:44px;padding:8px;border-radius:24px;background:none;color:inherit;font:600 .9375rem/1.25 system-ui;overflow-wrap:anywhere;border:1px solid var(--line)}
+button:first-child{background:var(--ink);color:var(--paper)}
+summary{display:flex;align-items:center;min-height:44px;text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid #6774e9;outline-offset:2px}
+.head{margin:4px 2px 14px;font-weight:650}
+.time{display:inline-block;justify-self:start;background:var(--soft);color:#14392b;padding:6px 12px;border-radius:20px;font-weight:600}
+output{min-height:2.8em}
+@media(max-width:22rem){nav{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="head">Studio bookings</p>
+<article data-review-panel>
+  <small>Wednesday, May 12</small><h1>Studio 3</h1>
+  <span class="time">10 AM to noon</span>
+  <details><summary>Room details</summary>6 seats · Level 2 · Step-free access</details>
+  <nav aria-label="Reservation" data-review-group><button data-review-action="reserve">Reserve</button><button data-review-action="cancel">Cancel</button></nav>
+  <output></output>
+</article></main>
+<script>
+document.addEventListener('click',e=>{
+  const choice=e.target.dataset.reviewAction;
+  if(choice)document.querySelector('output').textContent=choice==='reserve'?'Room reserved':'Reservation canceled';
+});
+</script></body></html>

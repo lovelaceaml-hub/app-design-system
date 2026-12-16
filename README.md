@@ -30,6 +30,10 @@ A shared system for helping Codex, Claude, and Antigravity create app interfaces
 
 The completed starter-kit verification is recorded in [UI Quality Report](docs/UI-QUALITY-REPORT.md). The current tool and asset recommendations are in the [Research Guide](docs/RESEARCH-GUIDE.md) and [Resource Guide](docs/RESOURCE-GUIDE.md).
 
+## Review layouts on a phone
+
+[Start a page review](skill/build-polished-apps/assets/page-review/README.md) using matched, self-contained fictional samples. The portable comparison includes per-page decisions, visual adjustment previews, a checklist and an optional private Firebase connection. Run the layout audit across narrow phones, tablets, desktop, dark mode and enlarged text. Continue to use the approved visual references for fidelity.
+
 ## The workflow
 
 1. Answer the short design and hosting interview; the agent discovers technical facts and recommends settings.

@@ -1,0 +1,9 @@
+{
+  "project": "studio-bookings",
+  "title": "Studio bookings",
+  "sampleOnly": true,
+  "pages": [
+    {"id":"booking","group":"Bookings","title":"Reserve a room","role":"visitor","scenario":"normal","note":"Room details stay above two equal decisions. Try Reserve to compare the confirmation.","before":"before.html","after":"after.html"},
+    {"id":"long-title","group":"Bookings","title":"Long room name","role":"visitor","scenario":"long","note":"A longer title wraps without changing the size or placement of the actions.","before":"before.html","after":"after.html"}
+  ]
+}

@@ -33,7 +33,7 @@ Use the local browser direction board by default (or an external design service 
 
 ### 3. Pick a visual direction
 
-Show the two or three directions together with their names, tradeoffs, phone/desktop compositions, and anti-goals. Record the chosen direction in `docs/DESIGN.md` and build the full prototype for that direction.
+Show the two or three directions together with their names, tradeoffs, phone/desktop compositions, and anti-goals. Anthony chooses one direction before the full prototype. When a revision already has an approved direction, keep it and compare only the requested changes. Record the chosen direction in `docs/DESIGN.md` and build the full prototype for that direction.
 
 ### 4. Build one complete clickable prototype
 
@@ -46,6 +46,12 @@ When external components, imagery, icons, fonts, templates, or motion could mate
 Record every selected external item in `docs/ASSET-SOURCES.md`, recheck its exact current license or terms, and confirm that it passes the adoption check before `design:approve`. Search and retrieval are read-only by default. Confirm with Anthony before paid generation, purchases, publishing, or profile changes if not already covered by his request.
 
 Copy `assets/design-contract/`, configure the two or three direction artifacts plus the selected prototype, and run the contract validator to check interactive controls, direction count, selection notes, phone/desktop proof, state coverage, asset evidence, and committed handoff files.
+
+#### Compare and collect decisions page by page
+
+Read [Page review](assets/page-review/README.md) before the approval round. Use an existing project reviewer when available. Otherwise copy the reusable viewer and its layout audit into the project. Keep the selected product identity and use fictional, matched fixtures. Start with the most crowded phone cases. Review all meaningful pages, roles, states and responsive transitions including tablet and desktop. Explicitly group decisions, separate navigation and destructive actions and keep long content readable at 200% text. Repair failed geometry and inspect the rendered results.
+
+Give Anthony a comparison he can use on his phone. Provide private, versioned feedback sync and direct retrieval where authorized. An unsynced or unreviewed item is pending. Use the private review record, preserve prior decisions and re-review affected surfaces. A page decision never constitutes permission for a production release. Record coverage, exceptions and outstanding decisions in the project contracts.
 
 ### 5. Freeze the prototype into the plan
 
@@ -60,11 +66,11 @@ Add a `## Frozen design targets` block to the active implementation plan contain
 - canonical phone and desktop viewports, deterministic fixture, states, and allowed deviations;
 - a note to check with Anthony on material visual changes.
 
-Every implementation section that changes UI cites that target ID and those committed files in its acceptance criteria and verification commands. Inspect and commit the entire approval package as its own milestone before production implementation. Keep approved references accurate rather than swapping them to mask a mismatch.
+Every implementation section that changes UI must cite that target ID and those committed files in its acceptance criteria and verification commands. Inspect and commit the entire approval package as its own milestone before production implementation. Keep approved references accurate rather than swapping them to mask a mismatch.
 
 ### 6. Implement without inventing design
 
-Design artifacts are runtime-agnostic committed files. Codex, Claude, Antigravity, or another executor builds from the same `docs/DESIGN.md`, prototype, fixture, and fidelity manifest. Resolve technical details and non-material accessibility improvements directly while preserving the chosen visual system and signature treatment; ask Anthony a concise question and log it in the Build log if a material ambiguity comes up.
+Design artifacts are runtime-agnostic committed files. The implementation must not invent a second visual system. Codex, Claude, Antigravity, or another executor builds from the same `docs/DESIGN.md`, prototype, fixture, and fidelity manifest. Resolve technical details and non-material accessibility improvements directly while preserving the chosen visual system and signature treatment; ask Anthony a concise question and log it in the Build log if a material ambiguity comes up.
 
 Read the applicable implementation recipe: [vanilla-firebase.md](references/vanilla-firebase.md) for buildless HTML/CSS/JavaScript or Firebase apps; [react-next-shadcn.md](references/react-next-shadcn.md) for React/Next.js apps. Preserve every selected asset’s evidence, attribution, motion fallback, accessibility notes, dependency/privacy review, and phone/desktop behavior.
 

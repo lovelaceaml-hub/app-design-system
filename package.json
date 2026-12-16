@@ -12,7 +12,8 @@
     "test:performance": "node --test tests/performance-quality.test.mjs",
     "test:workflow": "node --test tests/workflow-contract.test.mjs",
     "test:design-contract": "node --test tests/design-contract.test.mjs",
-    "test:system": "npm run test:asset-system && npm run test:design-contract && npm run test:hosting && npm run test:performance && npm run test:workflow && npm run test:fidelity-tool",
+    "test:system": "npm run test:asset-system && npm run test:design-contract && npm run test:hosting && npm run test:performance && npm run test:workflow && npm run test:fidelity-tool && npm run test:review",
+    "test:review": "node --test tests/page-review.test.mjs",
     "test:fidelity-tool": "node --test tests/design-fidelity-tool.test.mjs",
     "test:headed": "playwright test --headed",
     "test:update-screenshots": "playwright test --update-snapshots"

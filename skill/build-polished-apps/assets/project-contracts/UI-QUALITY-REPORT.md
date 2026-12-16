@@ -39,6 +39,17 @@
 | 50-user representative load gate | Pass / Fail | | |
 | Cold-start and repeat-visit evidence | Pass / Fail | | |
 
+## Responsive review results
+
+| Item and fixture | Width, text and theme | Taps, visible rows and scroll to primary action before / after | Wrap, clip, overlap or blocked control | Evidence, resolution and rerun |
+| --- | --- | --- | --- | --- |
+
+- Crowded phone and long labels, actual breakpoints on both sides, tablet and desktop
+- Equal peer shapes, intentional grids and stacks, safe areas, keyboard and sticky controls
+- Chromium, Firefox and WebKit results, genuine device checks and remaining gaps
+- Current revision, pending pages, reopened changes, access control, offline recovery and sync readback when configured
+- Outstanding usability issues and separate release decision
+
 ## Design-to-build fidelity
 
 | Case | Viewport | Mismatch | Limit | Result | Approved deviation / reviewer finding |

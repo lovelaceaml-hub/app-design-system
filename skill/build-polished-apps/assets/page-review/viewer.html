@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; frame-src 'self' about:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Design review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1e2026;--muted:#606471;--line:#dcdde3;--surface:white;--track:#edecf2;--field:#f5f5f8;--accent:#64499e;--soft:#ece6fb}
+body{margin:0;background:var(--field);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body.dark{color-scheme:dark;--ink:#f4f4f6;--muted:#babac6;--line:#414148;--surface:#232328;--field:#151518;--track:#34343b;--accent:#d3bdff;--soft:#45365c}
+button,select{font:inherit;font-size:13px;font-weight:550;cursor:pointer;color:inherit;min-height:38px;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:5px 10px;max-width:100%}
+button:hover, select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header, .tools, .stack, .rail, .modes, .lane, .tag, .brand{display:flex;align-items:center}
+header{gap:14px;padding:12px 24px;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:18px;font-weight:680;letter-spacing:-.45px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--ink);color:var(--surface);padding:7px}
+.tag{gap:7px;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.tag:before{content:"";width:7px;height:7px;border-radius:10px;background:#3b996f}
+.modes{padding:3px;border-radius:13px;background:var(--track);gap:3px}
+.modes button{border:0;min-height:34px;background:none;color:var(--muted);padding:6px 15px}
+.modes [aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #1112}
+.tools{gap:8px;flex-wrap:wrap}
+.rail{align-items:stretch;min-height:calc(100dvh - 66px)}
+aside{background:var(--surface);border-right:1px solid var(--line);width:248px;padding:18px 15px;flex:none;height:calc(100dvh - 66px);overflow:auto;scrollbar-width:thin}
+h1,h2,p{margin:0}
+h1{font-size:22px;letter-spacing:-.6px;line-height:1.2}
+h2,.eyebrow{font-size:11px;letter-spacing:1.15px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+aside h2{margin:18px 9px 6px}
+aside h2:first-child{margin-top:0}
+aside button{display:block;width:100%;text-align:left;border:0;padding:7px 10px;min-height:34px}
+aside button:hover{background:var(--field)}
+aside button[aria-current=true]{background:var(--soft);color:var(--accent);font-weight:650}
+aside button[aria-current=true]:after{content:"●";float:right;font-size:10px;margin-top:2px}
+main{min-width:0;flex:1;padding:18px clamp(12px,2vw,40px) 20px}
+.intro{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 auto 12px;max-width:1600px}
+.intro p{max-width:67ch;font-size:13px;margin-top:5px;color:var(--muted)}
+.lane{gap:clamp(16px,2vw,40px);justify-content:center;align-items:start}
+.stack{flex-direction:column;gap:8px;min-width:0}
+.caption{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.caption b{font-weight:650;font-size:13px;color:var(--ink)}
+#new .caption b{color:var(--accent)}
+.stage{overflow:hidden;border-radius:22px;background:var(--surface);box-shadow:0 10px 32px #1918270d,0 1px 6px #19182712,0 0 0 1px var(--line);position:relative}
+iframe{transform-origin:top left;border:0;display:block;background:var(--surface)}
+#screen{display:none}
+#status{font-size:12px;margin-top:12px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+#targets[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+/*FEEDBACK_STYLES*/
+#project{max-width:16ch;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:1140px){.brand{min-width:0}.settings-open .intro{margin:0 0 10px}}
+@media(min-width:1141px) and (max-width:1440px){.brand .tag{display:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span id="project"></span><span class="tag">Sample data only</span></div>
+  <button id="progress" aria-haspopup="dialog"><span id="meter" aria-hidden="true"></span><span>Review <b id="done"></b></span></button>
+  <button id="extras" aria-expanded="false" type="button">Options</button>
+  <div class="modes" id="mode" role="group" aria-label="Comparison"><button data-mode="before">Before</button><button data-mode="both">Compare</button><button data-mode="after">After</button></div>
+  <div class="tools">
+    <select id="screen" aria-label="Screen"></select>
+    <select id="size" aria-label="Device width"></select>
+    <select id="theme" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+    <select id="type" aria-label="Text size"><option value="16">Text 100%</option><option value="20">125%</option><option value="24">150%</option><option value="32">200%</option></select>
+    <button id="targets" aria-pressed="false" title="Show the spacing grid and control bounds">Targets</button>
+  </div>
+</header>
+<div class="rail">
+<aside aria-label="Review screens"></aside>
+<div class="workspace">
+<main>
+  <div class="intro">
+    <div><h1 id="heading"></h1><p id="note"></p></div>
+    <div class="tools">
+      <button id="reset" title="Reopen this example with fresh sample data">Reset</button>
+    </div>
+  </div>
+  <div class="lane">
+    <section class="stack" id="old"><div class="caption"><b>Before</b><span></span></div><div class="stage"><iframe sandbox="allow-scripts" title="Baseline with sample data"></iframe></div></section>
+    <section class="stack" id="new"><div class="caption"><b>After</b><span></span></div><div class="stage"><iframe sandbox="allow-scripts" title="Proposed design with sample data"></iframe><div id="aim" hidden></div></div></section>
+  </div>
+  <p id="mobile-note"></p>
+  <p id="status" role="status"></p>
+</main>
+<!--FEEDBACK-->
+</div>
+</div>
+<script>
+const data = /*BUNDLES*/;
+const $ = selector => document.querySelector(selector);
+const versions = [...document.querySelectorAll('iframe')];
+$('#project').textContent=data.title;
+document.title=data.title+' · Design review';
+const groups=Object.create(null), pages=new Map();
+for (const page of data.pages) {
+  (groups[page.group] ||= Object.create(null))[page.id]=[page.title,page.note];
+  pages.set(page.id,page);
+}
+const screens=Object.assign(Object.create(null),...Object.values(groups));
+const widths = [320,360,375,390,393,412,430,480,568,640,641,767,768,820,899,900,1024,1180,1280,1440,1920];
+for (const w of widths) $('#size').add(new Option((w < 768 ? 'Phone' : w < 1180 ? 'Tablet' : 'Desktop') + ' · ' + w, w));
+$('#size').value = '390';
+for (const [name, list] of Object.entries(groups)) {
+  const g = document.createElement('optgroup');
+  g.label = name; $('#screen').append(g);
+  const title = document.createElement('h2');
+  title.textContent = name; $('aside').append(title);
+  for (const [key, [label]] of Object.entries(list)) {
+    g.append(new Option(label, key));
+    const b = document.createElement('button');
+    b.textContent = label; b.dataset.screen = key; b.onclick = () => visit(key); $('aside').append(b);
+  }
+}
+let mode = 'both', generation = 0, overlay = false;
+function size() {
+  const w = Number($('#size').value);
+  let h = w === 390 ? 844 : w < 480 ? Math.round(w * 2.04) : w < 768 ? 460 : w < 1180 ? 1000 : 900;
+  const split = mode === 'both' && !editing;
+  const actual = editing ? 'after' : mode;
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === actual);
+  const room = $('.lane').clientWidth;
+  const space = split ? (room - parseFloat(getComputedStyle($('.lane')).gap)) / 2 : room;
+  const short = innerHeight <= 570 && innerWidth >= 610 && innerWidth <= 1140;
+  const heightLimit = editing
+    ? Math.max(304, innerHeight - (innerWidth >= 700 ? 60 : 326))
+    : innerWidth > 1140 ? Math.max(440, innerHeight - 324) : Infinity;
+  const ratio = Math.min(1, space/w, short && !editing ? .86 : heightLimit/h);
+
+  versions.forEach((frame,i) => {
+    const panel = frame.closest('.stack');
+    panel.hidden = !split && actual !== (i ? 'after' : 'before');
+    // Some isolated mobile frames receive device pixels instead of CSS pixels.
+    // Correct only measured mismatches. The stage remains the visual hit area.
+    const factor=Number(frame.dataset.factor || 1);
+    frame.width=Math.floor(w*factor);
+    frame.height=Math.floor(h*factor);
+    frame.style.transform = 'scale(' + ratio + ')';
+    frame.parentElement.style.width = w*ratio + 'px'; frame.parentElement.style.height = h*ratio + 'px';
+    panel.querySelector('.caption span').textContent = w + ' × ' + h + (ratio < .99 ? ' · ' + Math.round(100*ratio) + '%' : '');
+  });
+}
+// Sandboxed samples have opaque origins. Send only presentation settings.
+function post(i,message) {
+  versions[i].contentWindow?.postMessage({...message,generation},'*');
+}
+function display() {
+  const theme=$('#theme').value;
+  document.body.classList.toggle('dark',theme==='dark');
+  const row=(editing ? draft() : decisions.get(current())) || {};
+  versions.forEach((frame,i)=>post(i,{kind:'display',theme,overlay,type:Number($('#type').value),
+    adjustments:i ? {spacing:row.spacing,font:row.font,corners:row.corners} : {}}));
+}
+// A high-density embedded browser may send the tap to the outer frame
+// rather than its content. Forward only unhandled, trusted taps on that frame.
+versions.forEach((frame,i)=>frame.addEventListener('click',e=>{
+  if(!frame.dataset.factor || e.target!==frame || !e.isTrusted) return;
+  const r=frame.parentElement.getBoundingClientRect();
+  post(i,{kind:'tap',x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});
+}));
+let loaded=new Set();
+window.addEventListener('message',event=>{
+  const i=versions.findIndex(frame=>frame.contentWindow===event.source);
+  const m=event.data;
+  if (i<0 || m?.generation!==generation) return;
+  if (m.kind==='ready') {
+    const frame=versions[i];
+    const w=Number($('#size').value);
+    if(!frame.dataset.factor && m.width>0 && m.pixelRatio>1 &&
+       Math.abs(m.width-w)>2 && Math.abs(m.width*m.pixelRatio-w)<=m.pixelRatio) {
+      frame.dataset.factor=String(m.pixelRatio);
+      size();
+      return;
+    }
+    if(loaded.has(i)) return;
+    loaded.add(i);
+    display();
+    if(loaded.size===2) {
+      document.body.dataset.ready=current();
+      $('#status').textContent='Sample data · '+revision+' · Reset restores the example only.';
+      updateReview(true);
+      rememberPage();
+    }
+  } else if (m.kind==='point' && i===1 && editing && !$('#aim').hidden && typeof m.label==='string') {
+    markPoint(m.label.slice(0,145));
+    aim(false);
+    $('#comment').scrollIntoView({block:'nearest'});
+  } else if (m.kind==='mirror' && typeof m.key==='string') {
+    post(1-i,{kind:'mirror',key:m.key});
+  }
+});
+function navigate(key) {
+  const token=++generation;
+  loaded=new Set();
+  const page=pages.get(key);
+  $('#screen').value=key;
+  document.body.dataset.ready='';
+  updateReview(false);
+  document.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-current',b.dataset.screen===key));
+  $('#heading').textContent=page.title;
+  $('#mobile-note').textContent=$('#note').textContent=page.note;
+  $('#status').textContent='Opening sample…';
+  size();
+  for (const [i,f] of versions.entries()) {
+    const contents=data.files[i?page.after:page.before];
+    const config=JSON.stringify({generation,role:page.role,scenario:page.scenario});
+    f.srcdoc=contents.replace('null/*SAMPLE_CONFIG*/',()=>config);
+  }
+  setTimeout(()=>{
+    if (generation!==token || loaded.size===2) return;
+    document.body.dataset.ready='error';
+    $('#status').textContent='Sample could not load. Check the fixture, then reset.';
+    updateReview(false);
+  },12000);
+}
+for (const b of document.querySelectorAll('[data-mode]')) b.onclick = () => { mode = b.dataset.mode; size(); updateReview(); };
+$('#extras').onclick = () => {
+  const open = document.body.classList.toggle('settings-open');
+  $('#extras').setAttribute('aria-expanded',String(open));
+  size();
+};
+$('#size').onchange = () => {size(); rememberPage();};
+$('#targets').onclick = () => { overlay = !overlay; $('#targets').setAttribute('aria-pressed',overlay); display(); };
+$('#theme').onchange = $('#type').onchange = () => {display(); rememberPage();};
+$('#reset').onclick = () => {undo=null; navigate($('#screen').value);};
+$('#screen').onchange = () => visit($('#screen').value);
+window.addEventListener('resize',size);
+// Mobile WebKit may resize the viewport and the containing flex row in different frames.
+let lastLaneWidth;
+new ResizeObserver(([entry]) => {
+  if (lastLaneWidth === entry.contentRect.width) return;
+  lastLaneWidth = entry.contentRect.width;
+  size();
+}).observe($('.lane'));
+/*SYNC_MODULE*/
+/*FEEDBACK_SCRIPT*/
+</script>
+</body>
+</html>

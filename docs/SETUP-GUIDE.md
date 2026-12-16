@@ -12,6 +12,10 @@ This guide uses Anthony's chosen core setup: Codex, Claude, or Antigravity; a lo
 
 The direction lab in the local starter kit shows the direction-board pattern. Do not switch to an external design tool unless Anthony chooses one.
 
+## Compare individual pages
+
+Use [the page review starter](../skill/build-polished-apps/assets/page-review/README.md) before freezing the chosen prototype. Give each important role and state its own review ID. Check the layout audit, collect decisions and revise the affected pages. The developer runs the tools. Anthony can review and request changes from the phone viewer.
+
 ## The permanent design-to-build handoff
 
 No paid service is required. For every new app or future redesign, the agent:

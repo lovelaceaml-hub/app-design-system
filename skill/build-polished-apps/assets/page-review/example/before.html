@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>Studio booking</title>
+<style>
+*{box-sizing:border-box}
+body{margin:18px;background:#fff;color:#17231f;font:1rem/1.45 system-ui}
+[data-theme=dark] body{background:#192221;color:white}
+article{padding:24px;border:1px solid #9fa9a5;border-radius:18px}
+h1{font-size:1.4rem}
+[data-scenario=long] h1::after{content:" and sound editing workshop on the upper floor"}
+div{display:flex;flex-wrap:wrap;gap:8px}
+button{border:1px solid #68736b;border-radius:12px;background:none;font:inherit;padding:10px;color:inherit}
+</style></head><body>
+<article><p>Studio bookings</p><h1>Studio 3</h1>
+<p>Wednesday, May 12<br>10 AM to noon<br>6 seats</p>
+<div data-review-group><button data-review-action="reserve">Reserve this studio</button><button data-review-action="cancel">Cancel</button><button data-review-action="details">Details</button></div>
+<p role="status"></p></article>
+<script>
+document.addEventListener('click',e=>{
+ const choice=e.target.dataset.reviewAction;
+ if(choice) document.querySelector('[role=status]').textContent=({reserve:'Room reserved',cancel:'Reservation canceled',details:'Level 2 · Step-free access'})[choice];
+});
+</script></body></html>

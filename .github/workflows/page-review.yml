@@ -1,0 +1,52 @@
+name: Reusable design review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'skill/build-polished-apps/**'
+      - 'tests/**'
+      - 'package*.json'
+      - '.github/workflows/page-review.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Run the design contracts and fidelity checks
+        if: matrix.engine == 'chromium'
+        run: |
+          git config --global user.name "Design fixture"
+          git config --global user.email "fixture@example.invalid"
+          npm run test:system
+      - name: Check desktop, mobile, keyboard and accessibility behavior
+        if: matrix.engine == 'chromium'
+        # The two existing pixel baselines were captured on macOS and are tested there.
+        run: npm run test:ui -- --grep-invert "approved component gallery remains visually stable"
+      - name: Audit the example at normal and 200 percent text
+        run: |
+          KIT=skill/build-polished-apps/assets/page-review
+          node "$KIT/build.mjs" "$KIT/example/review.json" "$RUNNER_TEMP/review.html"
+          node "$KIT/audit.mjs" "$RUNNER_TEMP/review.html" ${{ matrix.engine }} 351,352,353,639,642 > "$RUNNER_TEMP/geometry.json"
+          node -e "const checks = require(process.argv[1]).checks; if (!checks.some(c => c.before.findings.some(f => f.includes('Orphaned')))) throw Error('Expected to catch the baseline wrap'); console.log(checks.length, 'cases passed')" "$RUNNER_TEMP/geometry.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: geometry-${{ matrix.engine }}
+          path: ${{ runner.temp }}/geometry.json
+          retention-days: 7

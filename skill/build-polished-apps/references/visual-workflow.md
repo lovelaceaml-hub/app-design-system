@@ -1,5 +1,7 @@
 # Visual Workflow
 
+Use the [page review workflow](../assets/page-review/README.md) on the selected prototype before freezing the target. Confirm each changed state with fictional data. Treat release authorization as a separate decision.
+
 ## Default workspace: local browser direction board
 
 Anthony chose a lean, local direction workflow. Build the directions as project-owned HTML and CSS on one local browser direction board, compare them side by side, and export phone and desktop evidence from the browser. The runtime may differ, but the durable result is always committed project files.

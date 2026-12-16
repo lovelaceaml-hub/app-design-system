@@ -114,3 +114,16 @@ For each category that is relevant, record at least five exact links before narr
 - **Containers or decoration removed because they lacked purpose:**
 - **Three details that show product-specific care:**
 - **Full-size phone and desktop screenshot links:**
+
+## Review decisions and design lock
+
+- Baseline, candidate, stable review IDs and fingerprint
+- What must stay, what may change, explicit dislikes and source decisions
+- Review channel, privacy boundary, expiry and private reader location
+- Approved references, decision dates and items reopened after revisions
+- Affected pages when a shared component changes
+
+| Item ID | Role and state | Version | Decision and date | Approved reference or change to verify | Rechecked |
+| --- | --- | --- | --- | --- | --- |
+
+Keep private comments in the review store. Record a sanitized outcome here. Track release authorization separately.

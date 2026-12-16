@@ -1,8 +1,12 @@
 # App Design System Handoff
 
+## December 16, 2026 | Portable page review
+
+The [review kit](../skill/build-polished-apps/assets/page-review/README.md) adds per-page approval, revision notes, targeted feedback and geometry checks to the existing design process. The booking example is intentionally independent of any existing product. It runs offline by default. Configuring Firebase, publishing a review and releasing a product are separate actions. The host project owns its backend and feedback. The private repository workflow tests the fictional example and production design contracts. Mac-specific visual baselines stay on macOS.
+
 ## Current state
 
-The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` and is linked into Claude, Codex, the Projects workspace, and Antigravity. The repository is a local tool backed up to the existing private `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
+The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` and is the source for shared design guidance. Verify skill discovery on the target runtime. The repository is a local tool backed up to the existing private `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
 
 On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prototypes"), Section 7 of a Codex-run workflow plan rebuilt the workflow around this fixed planning sequence. That plan file is no longer on this Mac; the commit and this repository's tests hold what it decided.
 
