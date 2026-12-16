@@ -6,6 +6,7 @@ on:
     paths:
       - 'skill/build-polished-apps/**'
       - 'tests/**'
+      - 'starter-kit/**'
       - 'package*.json'
       - '.github/workflows/page-review.yml'
 permissions:

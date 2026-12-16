@@ -51,7 +51,7 @@ export async function audit(file,engine='chromium',extra=[]) {
     engine==='chromium' && process.env.REVIEW_CHROME ? {executablePath:process.env.REVIEW_CHROME}:{});
   const errors=[], checks=[];
   try {
-    const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
     page.on('pageerror',e=>errors.push(e.message.slice(0,125)));
     await page.route(/^https?:/,r=>{errors.push('Unexpected external request');return r.abort()});
     await page.goto(pathToFileURL(path.resolve(file)).href);
