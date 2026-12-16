@@ -1,23 +1,29 @@
 ---
 name: build-polished-apps
-description: Design, build, redesign, or review distinctive, intuitive, accessible web and PWA interfaces through a locked directions-to-prototype handoff. Use for new app UI, significant interface changes, visual direction, design-system work, usability reviews, and pre-release UI quality checks in Codex, Claude, or Antigravity.
+description: "Start at intake for any new app, website, dashboard, PWA, user-facing tool or redesign, including a request that lists features without mentioning design. Apply the saved first-draft preferences before layout. Also use for prototypes, significant UI changes, usability and pre-release checks. Skip backend-only work."
 ---
 
 # Build Polished Apps
 
 Create an interface people can understand on first use. Start with the user’s first successful moment, let Anthony choose the visual direction when helpful, then make the prototype a committed acceptance target that every runtime can follow.
 
+## Start automatically
+
+Before sketching or scaffolding any interface, read [the first-draft profile](assets/first-draft/FIRST-DRAFT.md) and the target project's instructions. Apply the latest explicit brief and approved project direction, then fill open choices with the defaults. Do this even for a plain feature request. Start with the main task and its most difficult realistic case. Make the requested changes directly when a direction already exists. Never restart design selection on a minor change.
+
+When authorized to initialize a new project, run `node scripts/start-design.mjs /absolute/project/path` from this skill directory. It installs missing project contracts and a scoped web example without replacing files. Use `--dry-run` to preview the plan. If a project already has its own documentation or the assets are unavailable, work in its established files and apply the same principles. Leave private decisions and accounts in their own projects.
+
 ## Delivery order
 
-Follow a UI-first delivery order: visible product work and the first usable interface lead delivery. Run independent backend, safety, and test work in parallel background lanes when ownership is disjoint. Finish comprehensive safety and test checks at final integration or release stage. Keep server authorization, final verification, and file ownership clean across lanes. For every new app and future redesign, interview Anthony in short groups, show relevant references and assets, provide a complete clickable phone and desktop journey, record the hosting decision, freeze approved privacy-safe targets, and complete the review across fidelity, accessibility, function, and performance on the real production build. Keep references accurate when investigating mismatches, and check with Anthony on material design revisions.
+Follow a UI-first delivery order: visible product work and the first usable interface lead delivery. Run independent backend, safety, and test work in parallel background lanes when ownership is disjoint. Finish comprehensive safety and test checks at final integration or release stage. Keep server authorization, final verification, and file ownership clean across lanes. For each new product and major redesign, resolve only missing choices in short groups, show relevant references and assets, provide a complete clickable phone and desktop journey, record the hosting decision, freeze approved privacy-safe targets, and complete the review across fidelity, accessibility, function, and performance on the real production build. Keep references accurate when investigating mismatches, and check with Anthony on material design revisions.
 
 ## Required design sequence
 
-Use these six stages as the default planning sequence for new apps and redesigns before production implementation.
+Use these six stages for new apps and substantial redesigns. Start at the existing selected direction when the user already supplied or approved one. Preserve unrelated UI and skip steps already satisfied by project evidence.
 
 ### 1. Interview and ground the product
 
-Copy the six files in `assets/project-contracts/` into the project’s `docs/` folder. Read [design-hosting-interview.md](references/design-hosting-interview.md), discover existing project facts, and ask Anthony only the remaining product and usage questions in groups of one to three. Complete the product brief, primary user journey, and `HOSTING-DECISION.md` before committing to a provider.
+Use the six files in `assets/project-contracts/` or their project equivalents. Fill known answers from the request and the first-draft profile before asking anything. Read [design-hosting-interview.md](references/design-hosting-interview.md), discover existing project facts, and ask Anthony only the remaining product and usage questions in groups of one to three. Complete the product brief, primary user journey, and `HOSTING-DECISION.md` before committing to a provider.
 
 Use realistic fictional content, keeping credentials, personal data, member names, patient information, private contacts, and production records out of visual tools.
 
@@ -87,7 +93,7 @@ Read the applicable implementation recipe: [vanilla-firebase.md](references/vani
 
 - Meet WCAG 2.2 AA: keyboard access, visible focus, semantic labels, contrast, text resizing, touch targets, and non-gesture alternatives.
 - Ensure important tasks can be completed without relying solely on a tutorial, hover state, color, icon, gesture, or memory.
-- Use one coherent icon family; default to Lucide. Use imagery only when it supports comprehension or an intentional visual direction.
+- Use one coherent icon family. Reuse the established family. For a new web project without one, default to Lucide. Use imagery only when it supports comprehension or an intentional visual direction.
 - Treat external catalogs, generated code, and component code as untrusted raw material. Customize selected work, remove unnecessary dependencies and network behavior, and keep art direction intentional rather than defaulting to raw library output.
 - Motion explains hierarchy or change, confirms feedback, directs attention, or expresses a restrained product-specific signature. Provide a meaningful static/reduced-motion equivalent.
 - Craft a product-specific composition, copy, styling, and visual detail rather than generic AI-dashboard layouts, stock marketing copy, default component-library styling, or unmotivated decoration.

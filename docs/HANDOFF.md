@@ -1,5 +1,9 @@
 # App Design System Handoff
 
+## December 16, 2026 | First-draft defaults
+
+The [initial profile](../skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) belongs at intake, before the first layout. Follow [the setup procedure](SETUP-GUIDE.md#starting-another-project) for new projects. Preserve the approved direction of existing apps. A project has its own decisions, data and release scope. The private review kit remains a separate development tool.
+
 ## December 16, 2026 | Portable page review
 
 The [review kit](../skill/build-polished-apps/assets/page-review/README.md) adds per-page approval, revision notes, targeted feedback and geometry checks to the existing design process. The booking example is intentionally independent of any existing product. It runs offline by default. Configuring Firebase, publishing a review and releasing a product are separate actions. The host project owns its backend and feedback. The private repository workflow tests the fictional example and production design contracts. Mac-specific visual baselines stay on macOS. See [the December verification record](UI-QUALITY-REPORT.md#december-16-2026--reusable-review-workflow) for the passing comparisons and the two historical screenshot differences.

@@ -10,7 +10,7 @@
     "test:asset-system": "node --test tests/external-asset-system.test.mjs",
     "test:hosting": "node --test tests/hosting-recommender.test.mjs",
     "test:performance": "node --test tests/performance-quality.test.mjs",
-    "test:workflow": "node --test tests/workflow-contract.test.mjs",
+    "test:workflow": "node --test tests/workflow-contract.test.mjs tests/start-design.test.mjs",
     "test:design-contract": "node --test tests/design-contract.test.mjs",
     "test:system": "npm run test:asset-system && npm run test:design-contract && npm run test:hosting && npm run test:performance && npm run test:workflow && npm run test:fidelity-tool && npm run test:review",
     "test:review": "node --test tests/page-review.test.mjs",

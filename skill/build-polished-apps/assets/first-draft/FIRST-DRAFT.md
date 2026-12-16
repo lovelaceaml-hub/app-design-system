@@ -1,0 +1,29 @@
+# Start with the user's task
+
+Read this before the first wireframe, generated prototype or UI implementation. It applies even if the request only describes functionality. Use the latest explicit direction, the target project's constraints and approved decisions first. Apply these defaults to the remaining choices. A default is a proposal, never a prior approval.
+
+## Establish the first screen
+
+1. Identify the exact product and audience. Name the task someone came to finish, the action they will take and the visible sign of success. Start there. An overview is useful only when assessing an overview is the task.
+2. Read any existing design lock, current implementation, private review for this project and supplied examples. Capture the baseline when revising. For a new product, label the first proposal honestly. Do not invent a previous release.
+3. Pre-fill the product brief from the request and existing evidence. Ask only about missing choices that materially change the outcome. Offer a recommendation and a concrete example. Never require the user to repeat the preferences below.
+4. Choose a realistic crowded case before laying out the easy one. Use long titles and names, meaningful dates, different permissions, multiple actions and an on-screen keyboard where applicable. Use fictional content in previews.
+
+## Default design preferences
+
+- **Purpose.** Put the next useful item and the obvious action in view. Prioritize real information over oversized headers, promotional copy, repeated titles, nested cards and explanatory paragraphs. Put rare details and infrequent operations behind clear disclosures.
+- **Composition.** Start at 320 and 390 CSS pixels for phone-capable apps. Fit as much useful information as the task allows without tiny text, shortened names or competing touch areas. Compose tablet and desktop deliberately. Constrain forms and use wider tables or adjacent sections when they help comparison.
+- **Visual direction.** For an unbranded product, lead with a calm monochrome foundation, a restrained pastel accent, light and dark themes, subtle meaningful motion and selective glass where it improves hierarchy. Choose typography and imagery for this audience. Prefer opaque surfaces where contrast matters. Honor existing branding and platform conventions. Give genuinely different directions a fair comparison.
+- **Consistency.** Establish shared type, spacing, geometry, interaction states and icon conventions before building the second screen. Keep the same action in a predictable position. Start with a 4px spacing rhythm, 44px touch targets, 48px prominent submissions and 16 to 20px utility icons. Let controls grow with text.
+- **Actions.** Keep the primary decision explicit. Pair related buttons at equal height and shape. Move variable names into the content. Use balanced grids or deliberate full-group stacking instead of stray final buttons. Put navigation in the heading or row. Compact familiar tools into named icons with keyboard focus and tooltips. Keep consequential labels visible. Separate destructive actions and preserve confirmation or undo.
+- **Comfort.** Make status and selection understandable without color. Support enlarged text, keyboard focus, reduced motion and transparency, and non-gesture alternatives. Keep important content clear of sticky controls, floating controls, keyboards and safe areas.
+
+## First review and handoff
+
+Use the current direction for existing projects. For a new visual identity, compare two or three distinct directions using the same task before expanding the selected one. Put the recommended direction first. Start with realistic, clickable states. Show the first screen, its decisive action and its result at phone and desktop sizes. Include loading, empty, error, success and recovery early enough to affect layout.
+
+Before applying the pattern widely, check for overflow, obstructed controls, stray rows, mismatched actions, clipping and layout jumps at default and 200% text. Check actual breakpoints and keyboard behavior. Inspect screenshots. Fix recurring issues in shared components. Use the page reviewer and layout audit where appropriate. Record the version, exceptions, evidence and open decisions.
+
+Compare and adjust by page with private feedback sync where configured. Read saved feedback directly when requested. Use a separate project identity, review origin, records and authorization. Never inherit another project's approvals, accounts, artwork, secrets, Firebase configuration or production connections. Carry a preference to other projects only when the user made it general. Confirm material changes to approved work. Keep design approval separate from release authorization.
+
+The optional `first-draft.css` file illustrates starting tokens and action layouts for an unbranded web prototype. It applies only inside a `data-design-start` container. Adapt the values to the project's own component system before implementation.

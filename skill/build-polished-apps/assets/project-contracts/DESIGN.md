@@ -1,5 +1,9 @@
 # Design Direction
 
+## Initial composition
+
+Start from the [first-draft profile](design/FIRST-DRAFT.md). Identify the most important content visible immediately, the primary action, where secondary actions go, and how the same workflow changes on a larger screen. Record the actual spacing, type scale, contrast, control sizes, line breaks and text-enlargement behavior for this product. Keep proposed defaults distinct from the approved direction.
+
 ## Product-specific foundation
 
 - **Audience truth:**

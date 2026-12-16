@@ -1,5 +1,16 @@
 # Product Brief
 
+## Before the first layout
+
+Use [the initial design profile](design/FIRST-DRAFT.md) for unspecified choices. Prioritize current instructions and approved project details. Fill this in from evidence before asking the user to repeat anything.
+
+- **Main task, primary action and visible success**
+- **Crowded phone example and long content**
+- **Desktop or tablet composition**
+- **Preferences inherited and product-specific exceptions**
+- **Existing direction, explicit approval or open design choice**
+- **Private review location, version and access method**
+
 ## Product
 
 - **Name:**

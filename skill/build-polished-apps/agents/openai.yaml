@@ -1,4 +1,4 @@
 interface:
   display_name: "Build Polished Apps"
-  short_description: "Choose a direction, freeze a prototype, then build faithfully"
-  default_prompt: "Use $build-polished-apps to interview for the product, create two or three directions on a local browser direction board, wait for Anthony's choice, build one committed runtime-neutral clickable prototype, freeze its targets into the plan, and enforce fidelity, accessibility, function, and performance gates during implementation."
+  short_description: "Apply first-draft preferences, prototype and verify the layout"
+  default_prompt: "Use $build-polished-apps from the first app request. Apply the first-draft preferences, preserve any established identity and resolve only missing choices. Show the primary task and crowded phone case early, then verify the selected prototype and implementation."

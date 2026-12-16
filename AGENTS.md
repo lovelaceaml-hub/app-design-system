@@ -7,6 +7,9 @@ Shared defaults: `~/.claude/INSTRUCTIONS.md`
 - skill/build-polished-apps/SKILL.md
 - docs/HANDOFF.md
 
+## Starting an interface
+Use the [first-draft preferences](skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) before layout. Run the project starter only in an intended target project or a disposable test folder. Preserve established branding, files and approvals.
+
 ## Check your work
 - `npm run test:system`
 - `npm run test:ui` (Playwright desktop, mobile, accessibility and screenshot checks)

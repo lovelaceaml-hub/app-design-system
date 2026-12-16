@@ -1,10 +1,10 @@
 # Design and Hosting Interview
 
-Use this interview for every new app and future redesign. Ask only what the project files cannot answer. Work one topic at a time, ask one to three short questions per message, and recommend the technical choice after Anthony answers the product and usage questions.
+Read the [first-draft profile](../assets/first-draft/FIRST-DRAFT.md) before the interview. Pre-fill the known layout and interaction preferences. Use this interview for new apps and substantial redesigns. Ask only what the project files cannot answer. Work one topic at a time, ask one to three short questions per message, and recommend the technical choice after Anthony answers the product and usage questions.
 
 ## Required design answers
 
-Before directions exist, establish:
+Resolve the following from the brief, project evidence and shared preferences. Ask only where the answer materially changes the design.
 
 1. Who uses the app, where they use it, and what they already understand.
 2. The first successful moment and the complete primary journey.

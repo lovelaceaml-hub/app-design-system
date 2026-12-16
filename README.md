@@ -30,6 +30,12 @@ A shared system for helping Codex, Claude, and Antigravity create app interfaces
 
 The completed starter-kit verification is recorded in [UI Quality Report](docs/UI-QUALITY-REPORT.md). The current tool and asset recommendations are in the [Research Guide](docs/RESEARCH-GUIDE.md) and [Resource Guide](docs/RESOURCE-GUIDE.md).
 
+## Start with the first app request
+
+[First-draft preferences](skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) apply before a wireframe, including a request that only lists features. The agent starts with the user’s task, the hardest content and the appropriate product identity. No special prompt is required when the shared instructions are loaded.
+
+For a new repository, the agent can run `node skill/build-polished-apps/scripts/start-design.mjs /absolute/project/path`. The starter adds only missing files, including the initial profile, opt-in prototype CSS, six project contracts and an instruction pointer if needed. Existing project choices and records take priority. See [setup and portability](docs/SETUP-GUIDE.md#starting-another-project).
+
 ## Review layouts on a phone
 
 [Start a page review](skill/build-polished-apps/assets/page-review/README.md) using matched, self-contained fictional samples. The portable comparison includes per-page decisions, visual adjustment previews, a checklist and an optional private Firebase connection. Run the layout audit across narrow phones, tablets, desktop, dark mode and enlarged text. Continue to use the approved visual references for fidelity.

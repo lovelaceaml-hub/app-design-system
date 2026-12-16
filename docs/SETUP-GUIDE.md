@@ -2,12 +2,27 @@
 
 This guide uses Anthony's chosen core setup: Codex, Claude, or Antigravity; a local browser direction board for lean visual direction work; and committed local design artifacts for the cross-runtime handoff. No subscription purchase is required.
 
+## Starting another project
+
+Simply describe the app, who will use it and what they need to accomplish. When the shared instructions are loaded, the assistant applies the [first-draft preferences](../skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) before writing a screen. For an existing product, specify only the changes or exceptions. A specific project brief overrides a general preference.
+
+For an authorized new project, the agent runs this from the design system repository, replacing the target with the project's directory.
+
+```sh
+node skill/build-polished-apps/scripts/start-design.mjs /absolute/project/path --dry-run
+node skill/build-polished-apps/scripts/start-design.mjs /absolute/project/path
+```
+
+Use an existing project directory. Repeating the command preserves files. Check the printed list. The profile and optional CSS go in `docs/design/`. The six contracts go in `docs/`. A missing `AGENTS.md` receives a short project-local pointer. If one already exists, keep its rules and link the profile from the appropriate design section when in scope. Keep those files in the owning project's Git handoff so a fresh worker can read them without the original Mac. Adopt new profile revisions deliberately when project files already exist.
+
+When the shell is unavailable, use the first-draft guide directly. Native apps should translate the principles to platform components. The optional web stylesheet only applies inside `data-design-start`. Opt into `data-form` or `data-content`, `data-row-heading`, `data-action="primary"`, `data-tool`, `data-pair` and `data-choices` on the relevant elements. Add accessible names and focusable controls. Use `data-glass` sparingly and check contrast. Do not inject this sheet into a running product or import another product’s account or backend. This command does not deploy, provision anything, install dependencies or mark a design approved.
+
 ## Start with the built-in system
 
 1. Open the project in Codex, Claude, or Antigravity.
-2. Say: “Use the `build-polished-apps` system for this app.”
+2. Describe the product and its main task. The agent should apply the design system automatically when the shared instructions are available.
 3. Answer the design and hosting questions in groups of one to three; the agent discovers the technical facts.
-4. Say: “Make two or three structurally different directions on a local direction board that pass the silhouette and generic-AI tests, then stop so I can choose.”
+4. For a new identity, compare two or three structurally different directions on the local board. Reuse a direction you have already selected.
 5. After choosing, use the selected direction's complete clickable phone/desktop journey before approving implementation.
 
 The direction lab in the local starter kit shows the direction-board pattern. Do not switch to an external design tool unless Anthony chooses one.
