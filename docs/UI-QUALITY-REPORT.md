@@ -1,5 +1,18 @@
 # UI Quality Report: Fresh Interface Studio
 
+## December 16, 2026 | Reusable review workflow
+
+The [review starter](../skill/build-polished-apps/assets/page-review/README.md) uses two fictional booking examples. The [browser workflow](https://github.com/lovelaceaml-hub/app-design-system/actions/runs/49927572083) records desktop, mobile, interaction and geometry checks. The example intentionally includes an orphaned action in Before. Check the After results separately. An automated pass never approves a design.
+
+- [Verified run for `e38c650`](https://github.com/lovelaceaml-hub/app-design-system/actions/runs/49927572083) passed 29 system tests and 20 browser checks. Chromium, Firefox and WebKit each measured 104 paired comparisons covering 2 pages, 26 widths and 2 text/theme combinations. Each engine flagged 46 Before cases and no After cases, with zero runtime errors. Run the checks again on every product.
+- A new project with the same page IDs had an empty checklist. Returning to the original project restored its decisions. The same sample and equivalent config built identical offline files in two locations. A new design or project changed the fingerprint.
+- Actual browser checks exercised side-by-side display, full-width views, high-density touch coordinates, matched actions, adjustments, targeting, notes, undo, reopen and reload. A separate image-only comparison loaded two exported pages, hid live style controls and recorded a revision request. The optional Firebase version compiled with independent fixture settings. No new service was provisioned for the generic kit.
+- Enlarged text uncovered overflow in the older starter's header, navigation sample, spacing scale, status content, description grid and summary columns. The fixes use available text width. The browser regression includes both sides of the 608px and 832px transitions. An additional local wide-font check covered 25 widths from 320px through 1920px.
+- The two strict historical macOS screenshot checks remain open. The pinned browser found 10 differing desktop pixels and 7 mobile pixels compared with the July references, both before and after this change. A separate same-browser capture comparing commit `5d4543c` with the updated starter at default text had identical decoded pixels on desktop and mobile. The approved images and thresholds are unchanged.
+- Hardware touch, genuine software keyboards, screen readers and actual service sign-in must still be tested for each target app. Record those results in that application's report.
+
+## August 10, 2026 | Starter kit checks
+
 **Checked:** August 10, 2026
 **Interface:** `starter-kit/` component gallery and direction lab
 **Purpose:** Confirm that the reusable foundation demonstrates clearly different visual directions, behaves correctly, and remains accessible before other projects copy from it.
