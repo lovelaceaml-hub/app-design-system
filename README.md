@@ -20,7 +20,7 @@ A shared system for helping Codex, Claude, and Antigravity create app interfaces
 
 - `skill/build-polished-apps/` — the reusable AI workflow.
 - `skill/build-polished-apps/assets/design-fidelity/` — the free approval, comparison, and review package copied into new apps and future redesigns.
-- `skill/build-polished-apps/assets/design-contract/` — the fail-closed candidate-list and clickable-prototype validator that runs before approval.
+- `skill/build-polished-apps/assets/design-contract/` — the direction-evidence and clickable-prototype validator that runs before approval.
 - `skill/build-polished-apps/assets/external-assets/` — the reviewed free-first source catalog shared by Claude and Codex.
 - `skill/build-polished-apps/assets/hosting-recommendation/` — the deterministic questionnaire-to-hosting recommendation engine (public static apps only get Firebase Hosting Spark).
 - `skill/build-polished-apps/assets/performance-quality/` — the production-build response, Core Web Vitals, transfer, and load gate.
@@ -32,7 +32,7 @@ The completed starter-kit verification is recorded in [UI Quality Report](docs/U
 
 ## Start with the first app request
 
-[First-draft preferences](skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) apply before a wireframe, including a request that only lists features. The agent starts with the user’s task, the hardest content and the appropriate product identity. No special prompt is required when the shared instructions are loaded.
+`design-pass` is the entry point. It records the user's task, hardest realistic case, and existing design evidence once. For a new interface or substantial redesign, it brings in `build-polished-apps` and the [first-draft preferences](skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) before layout, including when a request only lists features. A small UI change uses the current approved direction and focused checks on the affected screens, states and breakpoints. A material change within that direction adds review of the affected journey.
 
 For a new repository, the agent can run `node skill/build-polished-apps/scripts/start-design.mjs /absolute/project/path`. The starter adds only missing files, including the initial profile, opt-in prototype CSS, six project contracts and an instruction pointer if needed. Existing project choices and records take priority. See [setup and portability](docs/SETUP-GUIDE.md#starting-another-project).
 
@@ -42,17 +42,17 @@ For a new repository, the agent can run `node skill/build-polished-apps/scripts/
 
 ## The workflow
 
-1. Answer the short design and hosting interview; the agent discovers technical facts and recommends settings.
-2. Compare two or three structurally different directions on a local browser direction board; each must pass the silhouette and generic-AI tests.
-3. Choose one direction before the agent spends time on a full prototype.
+1. Use the shared intake to complete the brief and hosting decision. The agent resolves gaps and recommends settings.
+2. Show three phone and desktop directions for a new identity. Within an established identity, compare two or three layouts when they offer meaningfully different ways to use the app.
+3. Choose a new direction before prototyping, or cite the existing approval record, commit, and covered scope.
 4. Use one committed, runtime-neutral clickable phone/desktop prototype, including non-happy states.
-5. Freeze the approved files, fidelity references, and target ID into the implementation plan.
+5. Get Anthony's yes on the complete clickable prototype, then freeze the approved files, fidelity references, and target ID into the implementation plan.
 6. Build from those committed targets without inventing or simplifying the design.
 7. Run `design:verify` and `performance:verify`, correct failures, and inspect the evidence.
-8. Verify function, WCAG 2.2 AA accessibility, and usability with people who receive a goal but no interface instructions.
+8. Verify function, WCAG 2.2 AA accessibility and first-use usability. Use emulation when a phone is unavailable and record what was tested. Tester availability never blocks release.
 
 The skill applies different recipes to lightweight Firebase apps and React/Next.js apps while preserving one quality standard.
 
 ## For AI agents
 
-Invoke `$build-polished-apps` when creating, redesigning, or reviewing an app interface. Follow the project contracts copied from `skill/build-polished-apps/assets/project-contracts/` and do not declare the interface finished without intact approved references, passing phone/desktop fidelity evidence, and a completed quality report.
+Start app design and review from `$design-pass`. Use `$build-polished-apps` for the full new-interface or substantial-redesign workflow and for the relevant checks on material revisions. When the full workflow applies, complete the project contracts, phone and desktop fidelity evidence, and quality report.

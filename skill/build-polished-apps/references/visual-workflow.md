@@ -2,17 +2,19 @@
 
 Use the [page review workflow](../assets/page-review/README.md) on the selected prototype before freezing the target. Confirm each changed state with fictional data. Treat release authorization as a separate decision.
 
+Start with the shared intake from `design-pass`. Stage 1 applies to a new identity and when an established identity has meaningfully different layout options. Otherwise, for a substantial redesign covered by an existing approved direction, cite the committed approval, revision and scope, then proceed to the prototype. For a small change, use the focused `design-pass` review.
+
 ## Default workspace: local browser direction board
 
 Anthony chose a lean, local direction workflow. Build the directions as project-owned HTML and CSS on one local browser direction board, compare them side by side, and export phone and desktop evidence from the browser. The runtime may differ, but the durable result is always committed project files.
 
 Do not require a paid account, install another design service, or substitute Figma/Canva without Anthony’s choice. The direction board is for choosing a point of view; it does not replace the clickable prototype or responsive browser verification.
 
-## Stage 1 — compare two or three directions
+## Stage 1 — compare design options
 
 Before generating anything, read `fresh-art-direction.md` and write: audience, first successful moment, primary task, constraints, concept sentence, three precise visual adjectives, signature move, composition rule, type voice, color/material logic, anti-goals, and realistic fictional content.
 
-Generate **two or three** structurally different directions for the same start moment. Each must include intentional phone and desktop compositions and differ on at least four visual axes. Use the silhouette test and explain why it belongs to this product, what familiar patterns keep it understandable, and which common AI defaults it rejects.
+Generate **three** directions for a new identity, or **two or three** layouts within an established identity when they change how the app can be used. Use the same start moment. Show intentional phone and desktop compositions for each option. Compare visual choices on at least four axes for a new identity and use the silhouette test.
 
 This is a choice round, not three implementation projects. Use enough screens to make hierarchy, navigation, decisive action, and responsive character judgeable. Export privacy-safe phone and desktop evidence for every direction to `docs/design/directions/` and commit it.
 

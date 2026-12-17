@@ -17,12 +17,12 @@ This project is a reusable operating system for design decisions. It helps an ag
 ## The flow an agent must follow
 
 ```text
-Brief + hosting interview → two or three directions on a local board → Anthony chooses one
+Brief + hosting interview → direction options on a local board → Anthony chooses one
       → five-or-more exact candidates per relevant category → one selected clickable prototype
       → committed runtime-neutral handoff → frozen plan targets + phone/desktop references
       → implementation with shared tokens → automated fidelity correction loop
       → production performance/load gate → browser, craft, and accessibility checks
-      → no-instructions human test
+      → first-use walkthrough
       → quality report → handoff
 ```
 
@@ -36,7 +36,7 @@ This prevents a polished-looking but purposeless dashboard. It also keeps a firs
 
 The agent uses the product's audience, real setting, and first successful moment to define a concept sentence, three precise adjectives, one signature move, a composition rule, type and color logic, and three anti-goals. These decisions guide hierarchy, typography, color, image selection, surfaces, and motion. They replace vague requests such as “modern” or “use glassmorphism.”
 
-The agent then uses a local browser direction board to produce two or three **structurally different visual directions** for the same primary start moment. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
+The agent then uses a local browser direction board to produce **three structurally different directions** for a new identity. Start all options at the same primary moment. For an established identity, explore two or three layouts only when they offer meaningfully different ways to use the app. Each must differ on at least four of six axes: composition, typography, density, color/material, imagery, and motion. The directions must remain recognizably different at thumbnail size or in grayscale. A direction is not different merely because it changes the accent color.
 
 This is deliberately a choice round rather than two or three full prototypes. The agent exports privacy-safe phone and desktop evidence for each direction, commits it, and stops for Anthony to select one.
 
@@ -103,12 +103,12 @@ This system gives a strong process, but it does not force every app to look iden
 An interface is ready to hand off when:
 
 - Its first successful moment is written and works on phone and desktop.
-- Two or three committed directions were compared and Anthony's choice is recorded.
+- Committed direction options were compared, or the existing approval was cited. Anthony's choice is recorded.
 - The selected direction is a committed runtime-neutral clickable model.
 - One visual direction has been explicitly approved and documented.
 - The active plan freezes a stable target ID, prototype, manifest, reference commit, states, viewports, and allowed deviations; every UI implementation section cites it.
 - Privacy-safe phone and desktop references are versioned and their hashes are intact.
-- The real implementation passes `design:verify`, and a fresh reviewer has compared the approved and actual screens.
+- The real implementation passes `design:verify` or records a confirmed baseline difference. The review compares the approved and actual screens.
 - The approved direction passes the silhouette and distinctiveness tests.
 - All important states are designed and implemented.
 - Keyboard, labels, focus, contrast, text growth, and error recovery meet the project’s WCAG 2.2 AA baseline.
@@ -116,7 +116,7 @@ An interface is ready to hand off when:
 - `HOSTING-DECISION.md` records the provider, plan, settings, cost controls, and upgrade triggers.
 - The production build passes `performance:verify`, including 50-user load and cold-start evidence.
 - The quality report names three details that demonstrate product-specific human care.
-- A real first-time person has completed a no-instructions task, with results recorded and major problems fixed.
+- The first-use walkthrough is complete, with results recorded and usability blockers fixed. Tester availability never blocks release.
 - Asset sources and license notes are recorded.
 - External components and motion have a useful product job, reduced-motion equivalent, and reviewed dependency/privacy impact.
 - `UI-QUALITY-REPORT.md` contains the evidence and any remaining known limitations.

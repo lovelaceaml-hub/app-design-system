@@ -120,31 +120,57 @@ function normalizeInteraction(value, field) {
   };
 }
 
-export function normalizeDesignContract(input, configPath = "design-contract.config.mjs") {
-  invariant(isObject(input) && input.version === 2, "The design contract config must use version 2.");
-  const absolute = path.resolve(configPath);
-  const config = { ...input, __configPath: absolute, __configDir: path.dirname(absolute) };
-  config.baseURL = new URL(config.baseURL).toString();
+function normalizeDirections(directions, configDirectory, newIdentity) {
   invariant(
-    Array.isArray(config.directions) && config.directions.length >= 2 && config.directions.length <= 3,
-    "Two or three directions are required.",
+    Array.isArray(directions) && directions.length >= (newIdentity ? 3 : 2) && directions.length <= 3,
+    newIdentity ? "A new visual identity requires exactly three directions." : "Two or three directions are required.",
   );
   invariant(
-    new Set(config.directions.map((item) => item.id)).size === config.directions.length,
+    new Set(directions.map((item) => item.id)).size === directions.length,
     "Direction IDs must be unique.",
   );
-  config.directions = config.directions.map((direction, index) => {
+  return directions.map((direction, index) => {
     text(direction.id, `directions[${index}].id`);
     invariant(isObject(direction.artifacts), `${direction.id}.artifacts must include phone and desktop files.`);
     const artifacts = {};
     for (const viewport of Object.keys(VIEWPORTS)) {
       artifacts[viewport] = path.resolve(
-        config.__configDir,
+        configDirectory,
         text(direction.artifacts[viewport], `${direction.id}.artifacts.${viewport}`),
       );
     }
     return { id: direction.id, artifacts };
   });
+}
+
+function normalizeApprovedDirection(value, configDirectory) {
+  invariant(isObject(value), "approvedDirection needs a committed approval record and scope.");
+  const recordCommit = text(value.recordCommit, "approvedDirection.recordCommit");
+  invariant(
+    /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(recordCommit),
+    "approvedDirection.recordCommit must be a full Git commit hash.",
+  );
+  return {
+    recordPath: path.resolve(configDirectory, text(value.recordPath, "approvedDirection.recordPath")),
+    recordCommit,
+    revision: text(value.revision, "approvedDirection.revision"),
+    scope: text(value.scope, "approvedDirection.scope", 12),
+  };
+}
+
+export function normalizeDesignContract(input, configPath = "design-contract.config.mjs") {
+  invariant(isObject(input) && input.version === 2, "The design contract config must use version 2.");
+  const absolute = path.resolve(configPath);
+  const config = { ...input, __configPath: absolute, __configDir: path.dirname(absolute) };
+  config.baseURL = new URL(config.baseURL).toString();
+  invariant(config.newIdentity === undefined || typeof config.newIdentity === "boolean", "newIdentity must be a boolean.");
+  if (config.approvedDirection !== undefined) {
+    invariant(config.directions === undefined, "Use approvedDirection or directions, one per contract.");
+    invariant(!config.newIdentity, "A new visual identity requires a direction comparison.");
+    config.approvedDirection = normalizeApprovedDirection(config.approvedDirection, config.__configDir);
+  } else {
+    config.directions = normalizeDirections(config.directions, config.__configDir, config.newIdentity);
+  }
   invariant(isObject(config.selection), "Record Anthony's direction selection before prototype work.");
   config.selection = {
     directionId: text(config.selection.directionId, "selection.directionId"),
@@ -161,7 +187,7 @@ export function normalizeDesignContract(input, configPath = "design-contract.con
     "selection.selectedOn must be the YYYY-MM-DD date of Anthony's choice.",
   );
   invariant(
-    config.directions.some((item) => item.id === config.selection.directionId),
+    config.approvedDirection || config.directions.some((item) => item.id === config.selection.directionId),
     "selection.directionId must match one of the two or three directions.",
   );
   invariant(isObject(config.prototype), "The selected direction needs a committed clickable prototype.");
@@ -215,8 +241,12 @@ export function normalizeDesignContract(input, configPath = "design-contract.con
       reason: text(config.signatureMotion.reason, "signatureMotion.reason", 12),
     };
   }
-  invariant(typeof config.candidateManifest === "string", "candidateManifest is required.");
-  config.candidateManifest = path.resolve(config.__configDir, config.candidateManifest);
+  if (!config.approvedDirection || config.candidateManifest !== undefined) {
+    config.candidateManifest = path.resolve(
+      config.__configDir,
+      text(config.candidateManifest, "candidateManifest", 1),
+    );
+  }
   if (config.webServer) {
     invariant(typeof config.webServer.command === "string" && config.webServer.command.trim(), "webServer.command is required.");
     config.webServer = {
@@ -262,6 +292,46 @@ export async function proveCommittedArtifact(value, workingDirectory) {
     await execFileAsync("git", ["-C", repository, "diff", "--cached", "--quiet", "--", value]);
   } catch {
     throw new Error(`Design artifact must be committed and unchanged before approval: ${value}`);
+  }
+}
+
+async function proveApprovedDirection(approval, selection, workingDirectory) {
+  const options = { cwd: workingDirectory, encoding: "utf8" };
+  const { stdout: root } = await execFileAsync("git", ["rev-parse", "--show-toplevel"], options);
+  const recordPath = path.relative(root.trim(), approval.recordPath).split(path.sep).join("/");
+  invariant(
+    recordPath && recordPath !== ".." && !recordPath.startsWith("../") && !path.isAbsolute(recordPath),
+    "approvedDirection.recordPath must be inside this project's Git repository.",
+  );
+  let record;
+  try {
+    const { stdout } = await execFileAsync(
+      "git",
+      ["-C", root.trim(), "ls-tree", "-z", `${approval.recordCommit}^{commit}`, "--", `:(literal)${recordPath}`],
+      options,
+    );
+    invariant(/^100(?:644|755) blob /.test(stdout), "Approval record must be a regular file.");
+    ({ stdout: record } = await execFileAsync(
+      "git",
+      ["-C", root.trim(), "show", `${approval.recordCommit}:${recordPath}`],
+      options,
+    ));
+  } catch {
+    throw new Error(`Approved direction record must be a committed file at ${approval.recordCommit}: ${recordPath}`);
+  }
+  let decision;
+  try {
+    decision = JSON.parse(record);
+  } catch {
+    throw new Error(`Approved direction record must be JSON: ${recordPath}`);
+  }
+  invariant(
+    isObject(decision) && decision.version === 1 && decision.decision === "approved",
+    "Approved direction record must contain an explicit version 1 approval.",
+  );
+  const expected = { ...selection, revision: approval.revision, scope: approval.scope };
+  for (const [field, value] of Object.entries(expected)) {
+    invariant(decision[field] === value, `Approved direction record does not match ${field}.`);
   }
 }
 
@@ -379,9 +449,14 @@ export async function proveStateEvidence(browser, baseURL, states) {
 }
 
 async function run(config) {
-  invariant(await exists(config.candidateManifest), `Candidate manifest not found: ${config.candidateManifest}`);
-  validateCandidateManifest(JSON.parse(await readFile(config.candidateManifest, "utf8")));
-  for (const direction of config.directions) {
+  if (config.candidateManifest) {
+    invariant(await exists(config.candidateManifest), `Candidate manifest not found: ${config.candidateManifest}`);
+    validateCandidateManifest(JSON.parse(await readFile(config.candidateManifest, "utf8")));
+  }
+  if (config.approvedDirection) {
+    await proveApprovedDirection(config.approvedDirection, config.selection, config.__configDir);
+  }
+  for (const direction of config.directions ?? []) {
     for (const [viewport, artifact] of Object.entries(direction.artifacts)) {
       try {
         await proveCommittedArtifact(artifact, config.__configDir);
@@ -420,12 +495,13 @@ async function run(config) {
       await browser.close();
     }
   });
-  process.stdout.write("PASS: candidate rounds and clickable prototype contract verified.\n");
+  process.stdout.write("PASS: direction evidence and clickable prototype contract verified.\n");
 }
 
 async function main() {
-  const configPath = path.resolve(process.argv[2] ?? "design-contract.config.mjs");
-  invariant(await exists(configPath), `Config file not found: ${configPath}`);
+  const requestedPath = path.resolve(process.argv[2] ?? "design-contract.config.mjs");
+  invariant(await exists(requestedPath), `Config file not found: ${requestedPath}`);
+  const configPath = path.join(realpathSync(path.dirname(requestedPath)), path.basename(requestedPath));
   const imported = await import(`${pathToFileURL(configPath).href}?t=${Date.now()}`);
   await run(normalizeDesignContract(imported.default, configPath));
 }

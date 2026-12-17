@@ -1,4 +1,4 @@
 interface:
   display_name: "Build Polished Apps"
   short_description: "Apply first-draft preferences, prototype and verify the layout"
-  default_prompt: "Use $build-polished-apps from the first app request. Apply the first-draft preferences, preserve any established identity and resolve only missing choices. Show the primary task and crowded phone case early, then verify the selected prototype and implementation."
+  default_prompt: "Start with $design-pass and reuse its intake. Use $build-polished-apps before layout for a new interface or substantial redesign. Apply the first-draft preferences, preserve an approved direction, and verify the selected prototype and implementation. For a small UI change, use focused design-pass checks."

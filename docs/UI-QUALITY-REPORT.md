@@ -140,7 +140,7 @@ npm audit
 
 ## Human test status
 
-Not yet applicable to the gallery as a product: it is a design and component reference, not a finished user-facing app. Every app that adopts it must run the no-instructions test described in the User Manual. A personal app requires Anthony plus one unfamiliar tester; a shared/public app requires 5–8 representative first-time users.
+The gallery is a design and component reference. Apps that adopt it run a first-use walkthrough and use representative feedback when available. Tester availability never blocks release.
 
 ## Known limitation
 

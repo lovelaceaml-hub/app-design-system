@@ -2,6 +2,9 @@ export default {
   version: 2,
   baseURL: "http://127.0.0.1:3000",
   candidateManifest: "docs/DESIGN-CANDIDATES.json",
+  // Set false for layout alternatives within an approved identity, or for approvedDirection reuse.
+  newIdentity: true,
+  // For approved-direction reuse, replace directions with approvedDirection as shown in README.md.
   directions: [
     {
       id: "direction-a",
@@ -15,6 +18,13 @@ export default {
       artifacts: {
         phone: "docs/design/directions/direction-b-phone.png",
         desktop: "docs/design/directions/direction-b-desktop.png",
+      },
+    },
+    {
+      id: "direction-c",
+      artifacts: {
+        phone: "docs/design/directions/direction-c-phone.png",
+        desktop: "docs/design/directions/direction-c-desktop.png",
       },
     },
   ],

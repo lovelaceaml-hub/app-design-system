@@ -23,6 +23,7 @@ test('the starter runs through the shared skill path and leaves a portable first
   assert.deepEqual(readdirSync(app),[]);
   const first=run();
   assert.equal(first.created.length,9);
+  assert.match(readFileSync(join(app,'AGENTS.md'),'utf8'),/Start interface work with `design-pass` and use one intake/);
   for(const file of first.created){
     const body=readFileSync(join(app,file),'utf8');
     assert.doesNotMatch(body,/lv-zion-duties|worship-duty-app|firebaseio\.com|@gmail\.com|\/Users\/anthony/);

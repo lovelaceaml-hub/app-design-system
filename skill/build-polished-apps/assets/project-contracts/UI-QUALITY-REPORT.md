@@ -26,7 +26,7 @@
 | Approved references and hashes are intact | Pass / Fail | | |
 | Design fidelity passes on phone | Pass / Fail | | |
 | Design fidelity passes on desktop | Pass / Fail | | |
-| Fresh reviewer compared approved and real screens | Pass / Fail | | |
+| Approved and real screens compared, with reviewer if available | Pass / Fail | | |
 | Long content and narrow screens | Pass / Fail | | |
 | Direction is recognizable and product-specific | Pass / Fail | | |
 | Generic AI/template patterns challenged | Pass / Fail | | |

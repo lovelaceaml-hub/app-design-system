@@ -27,8 +27,15 @@ test("the permanent workflow locks interview, local direction-board directions, 
 
   assert.equal(contracts.filter((name) => name.endsWith(".md")).length, 6);
   assert.ok(contracts.includes("HOSTING-DECISION.md"));
+  assert.match(skill, /`design-pass` is the entry point/i);
+  assert.match(skill, /reuse its brief, primary task, difficult case, fixtures, baseline and approval sources/i);
+  assert.match(skill, /for small UI changes, use the current design and `design-pass` focused checks/i);
   assert.match(skill, /groups of one to three/i);
-  assert.match(skill, /two or three.*directions/i);
+  assert.match(skill, /for a new identity, create \*\*three\*\* directions/i);
+  assert.match(skill, /show \*\*two or three\*\* layouts when they offer meaningfully different ways/i);
+  assert.match(skill, /a clear yes in chat approves the named revision and pattern/i);
+  assert.match(skill, /explicit approval on the complete clickable prototype before production implementation/i);
+  assert.match(skill, /tester availability never blocks release/i);
   assert.match(skill, /local browser direction board is the default/i);
   for (const [name, text] of Object.entries({ skill, visual, design })) {
     assert.doesNotMatch(text, /stitch/i, `${name} must not route direction work through Stitch`);

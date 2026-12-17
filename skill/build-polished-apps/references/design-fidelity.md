@@ -69,7 +69,7 @@ Live evidence is kept separately under `test-results/design-fidelity/live-<host>
 
 ## 5. Review and finish
 
-Run `npm run design:review` and give the local report to a fresh reviewer. The reviewer compares approved and real phone/desktop screens for composition, typography, spacing, color, imagery, responsive behavior, signature character, and any technically small but visually important simplification.
+Run `npm run design:review` and compare approved and real phone/desktop screens for composition, typography, spacing, color, imagery, responsive behavior and signature character. If the same difference appears in the unchanged revision under the same conditions, attach that comparison, record it as baseline drift and continue. Show Anthony any new visible change first. Preserve the strict results, approved images and thresholds. Additional reviewers are optional.
 
 Record every case, mismatch percentage, reviewer decision, and approved deviation in `UI-QUALITY-REPORT.md`. The fidelity gate supplements functional, accessibility, platform, and first-time-user tests; it does not replace them.
 

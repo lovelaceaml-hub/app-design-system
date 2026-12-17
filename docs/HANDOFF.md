@@ -1,5 +1,15 @@
 # App Design System Handoff
 
+## December 16, 2026 | Interview decisions
+
+The shared approval rules allow focused changes to proceed when meaning, consequence and behavior are preserved. When the primary action moves or the flow changes, show one representative phone before-and-after first and use a clickable preview for flow changes. A clear yes in chat approves the recorded revision and pattern. Apply it to all covered screens, verify each and ask only about exceptions. New identities get three phone and desktop directions. Established identities get options when they offer meaningfully different ways to use the app. Show the strongest asset options with the design. The complete clickable prototype requires approval before production implementation.
+
+The design-contract gate checks a committed approval JSON against the selection, date, revision and scope on the approved-direction path. For focused work without an approval on file, use the current screen as the baseline after checking the project records. For a screenshot difference reproduced on the unchanged revision, record it and continue. Show any new visible difference first. Use phone emulation when real phones are unavailable and record actual coverage.
+
+## December 16, 2026 | Shared intake and approved directions
+
+`design-pass` owns intake and the review scope. Small UI changes reuse the approved direction and focus verification on affected screens, states, interactions and breakpoints. A new interface or substantial redesign uses the same intake for the full `build-polished-apps` workflow. Its [contract validator](../skill/build-polished-apps/assets/design-contract/README.md) accepts either a new direction comparison or a project-owned approval record pinned to a Git commit. Both paths require the committed clickable prototype, phone and desktop interactions, and state coverage.
+
 ## December 16, 2026 | First-draft defaults
 
 The [initial profile](../skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md) belongs at intake, before the first layout. Follow [the setup procedure](SETUP-GUIDE.md#starting-another-project) for new projects. Preserve the approved direction of existing apps. A project has its own decisions, data and release scope. The private review kit remains a separate development tool.
@@ -28,11 +38,11 @@ On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prot
 
 ## Quality contract
 
-Production completion still requires the approved phone/desktop fidelity target, primary journey and state coverage, WCAG 2.2 AA checks, keyboard/focus evidence, browser function tests, production performance/load evidence, a human-craft review, and a no-instructions first-time-user test.
+Production completion requires the approved phone/desktop fidelity target, primary journey and state coverage, WCAG 2.2 AA checks, keyboard/focus evidence, browser function tests, production performance/load evidence, a human-craft review, and a first-use walkthrough. Tester availability never blocks release.
 
 ## Verification
 
-Full-suite testing needs Anthony's explicit approval (rule dated 2026-10-17 in `AGENTS.md`). `npm test` is the full suite, and running `npm run test:ui` plus `npm run test:system` together recreates it, so do not run that pair by default.
+Start with focused tests and follow the current `AGENTS.md` for broader verification. `npm test` runs the full UI and system suites.
 
 Focused checks, from `/Users/anthony/Projects/app-design-system`:
 
@@ -44,7 +54,7 @@ git diff --check
 
 The Playwright screenshot baselines are stored only for macOS (`*-chromium-darwin.png`), so the screenshot case cannot pass on Linux or in a cloud session without new, reviewed baselines.
 
-The design-contract tests specifically enforce two-or-three direction artifacts, Anthony's recorded choice, one selected clickable prototype, and the important states. The workflow-contract test enforces the committed handoff and frozen-plan rules.
+The design-contract tests enforce either two or three direction artifacts or a committed approval record at its cited revision. Both paths require Anthony's recorded choice, one selected clickable prototype, and the important states. The workflow-contract test covers the shared intake, focused small-change path, committed handoff, and frozen-plan rules.
 
 ## Boundaries and next work
 

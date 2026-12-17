@@ -22,7 +22,7 @@ When the shell is unavailable, use the first-draft guide directly. Native apps s
 1. Open the project in Codex, Claude, or Antigravity.
 2. Describe the product and its main task. The agent should apply the design system automatically when the shared instructions are available.
 3. Answer the design and hosting questions in groups of one to three; the agent discovers the technical facts.
-4. For a new identity, compare two or three structurally different directions on the local board. Reuse a direction you have already selected.
+4. For a new identity, compare three structurally different directions on the local board. Within an established identity, show two or three layouts when they offer meaningfully different ways to use the app.
 5. After choosing, use the selected direction's complete clickable phone/desktop journey before approving implementation.
 
 The direction lab in the local starter kit shows the direction-board pattern. Do not switch to an external design tool unless Anthony chooses one.
@@ -38,7 +38,7 @@ No paid service is required. For every new app or future redesign, the agent:
 1. Copies `assets/design-fidelity/` from the shared skill into the app.
 2. Adds Playwright, `pixelmatch`, and `pngjs` as development-only tools.
 3. Configures deterministic fictional phone and desktop cases.
-4. Commits phone and desktop exports of two or three directions from the local direction board, records Anthony's choice, and builds one runtime-neutral clickable prototype.
+4. Commits phone and desktop exports of all options from the local direction board, records Anthony's choice, and builds one runtime-neutral clickable prototype.
 5. Waits for Anthony to approve the complete prototype.
 6. Runs `design:approve`, commits the fidelity package, and freezes a target ID plus paths into the active plan.
 7. Makes every UI implementation section cite that target and runs `design:verify` until the real app passes.
@@ -103,7 +103,7 @@ The agent builds the directions as project-owned HTML and CSS and opens them sid
 
 1. Describe the app, the first successful moment, the three adjectives, the visual motif, and the device sizes you need.
 2. If useful, include an original sketch or permitted reference image.
-3. Build two or three directions on the board with realistic fictional content. Export privacy-safe phone and desktop evidence for each into the project's `docs/design/directions/`, then stop for Anthony to choose.
+3. For a new identity, build three directions on the board with realistic fictional content. Export privacy-safe phone and desktop evidence for each into the project's `docs/design/directions/`, then stop for Anthony to choose.
 4. Expand only the selected direction into a complete clickable journey and important states.
 5. Save runtime-neutral HTML/CSS/JavaScript/assets under the project's `docs/design/prototype/`, commit them, and record the paths in `DESIGN.md`.
 6. After Anthony approves the prototype, freeze its target ID, fidelity manifest, reference commit, viewports, fixture, and allowed deviations into the active plan before implementation.
@@ -132,7 +132,7 @@ These are Figma’s recommended Codex app steps; see [Figma’s remote-server in
 
 Create these pages:
 
-1. `00 Brief + references + two or three directions`
+1. `00 Brief + references + direction options`
 2. `01 Approved journey`
 3. `02 Components + handoff`
 
@@ -165,7 +165,7 @@ Then restart Claude Code, type `/mcp`, select **figma**, and follow the sign-in 
 
 **The generated design looks impressive but confusing.** Return to the first successful moment. Ask for one clear action, familiar labels, a visible success state, and fewer optional choices.
 
-**The design looks like a generic AI dashboard.** Ask the agent to run the distinctiveness test, name three anti-goals, replace fake content, remove unjustified cards/effects, and make the two or three directions differ on at least four axes.
+**The design looks like a generic AI dashboard.** Ask the agent to run the distinctiveness test, name three anti-goals, replace fake content, remove unjustified cards/effects, and make the new identity directions differ on at least four axes.
 
 **A design is pretty on desktop but fails on phone.** Treat the phone version as unfinished. Ask the agent to rebuild the hierarchy for narrow screens instead of simply shrinking the desktop layout.
 

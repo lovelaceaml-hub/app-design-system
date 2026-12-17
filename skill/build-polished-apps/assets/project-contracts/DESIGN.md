@@ -23,6 +23,8 @@ For each category that is relevant, record at least five exact links before narr
 
 ## Direction comparison
 
+Use this section when a new visual direction is needed. For approved-direction reuse, fill the approval source below.
+
 | Direction | Concept + three adjectives | Signature move | Composition + type voice | Color / material / imagery | Phone vs desktop | Anti-goals |
 | --- | --- | --- | --- | --- | --- | --- |
 | A | | | | | | |
@@ -40,6 +42,8 @@ For each category that is relevant, record at least five exact links before narr
 - **Approved by and date:**
 - **Approval revision and note:**
 - **Direction-selection note recorded before prototype work:**
+- **Existing approval JSON, commit, revision and covered scope (when reused):**
+- **Private source of explicit approval, including a clear yes in chat:**
 - **Direction and concept sentence:**
 - **Three precise adjectives:**
 - **Signature move:**
@@ -65,7 +69,7 @@ For each category that is relevant, record at least five exact links before narr
 - **Plan freeze status:** Pending / Frozen
 - **Plan records Anthony's approval date:** Yes / No
 - **Plan cites this `DESIGN.md`:** Yes / No
-- **Plan cites committed direction evidence:** Yes / No
+- **Plan cites committed direction artifacts or the existing approval record:** Yes / No
 - **Plan cites committed prototype files or route:** Yes / No
 - **Plan cites approved fidelity manifest and reference commit:** Yes / No
 - **UI implementation sections that cite this target ID:**

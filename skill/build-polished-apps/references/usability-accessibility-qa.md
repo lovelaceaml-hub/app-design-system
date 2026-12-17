@@ -25,4 +25,4 @@ Visual regression and design fidelity are different. Regression snapshots show t
 
 ## No-instructions test
 
-Give a first-time user a realistic goal without telling them how to use the app. Record completion, elapsed time, wrong turns, hesitation, false completion, errors, and confidence. Use Anthony plus one unfamiliar tester for a personal app; use 5–8 representative first-time users for shared/public work. Fix recurring blockers before release.
+Walk through a realistic first-use goal with fresh fictional data and no tutorial. Record completion, wrong turns, false completion, errors and any usability blockers. Use feedback from representative users when available. Tester availability never blocks release. Use phone emulation when hardware is unavailable and record actual device, keyboard and interaction coverage. Fix usability blockers found in the walkthrough before release.

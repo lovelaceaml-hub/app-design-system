@@ -20,7 +20,7 @@ Read this before the first wireframe, generated prototype or UI implementation. 
 
 ## First review and handoff
 
-Use the current direction for existing projects. For a new visual identity, compare two or three distinct directions using the same task before expanding the selected one. Put the recommended direction first. Start with realistic, clickable states. Show the first screen, its decisive action and its result at phone and desktop sizes. Include loading, empty, error, success and recovery early enough to affect layout.
+Use the current direction for existing projects. For a small UI change, use the affected states and breakpoints from `design-pass`. For a new visual identity, show three distinct directions on phone and desktop using the same task. Within an established identity, compare two or three layouts when they offer meaningfully different ways to use the app. Put the recommended direction first. For a new interface or substantial redesign, show the decisive action and its result at phone and desktop sizes. Include loading, empty, error, success and recovery early enough to affect layout.
 
 Before applying the pattern widely, check for overflow, obstructed controls, stray rows, mismatched actions, clipping and layout jumps at default and 200% text. Check actual breakpoints and keyboard behavior. Inspect screenshots. Fix recurring issues in shared components. Use the page reviewer and layout audit where appropriate. Record the version, exceptions, evidence and open decisions.
 

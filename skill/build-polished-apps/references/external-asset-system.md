@@ -8,9 +8,9 @@ The machine-readable, reviewed source list is `assets/external-assets/source-cat
 
 Organize suggestions by only the categories that perform a real job in this project: layout/templates, components, icons, typography, photography, illustration, or motion.
 
-1. **Reference round:** before direction creation, present at least five direct, viewable item links per relevant category. State the useful principle, cost starting point, and what must not be copied.
-2. **Adoption round:** after one direction is selected, present at least five exact asset, template, font, icon-family, or component candidates per still-relevant category. Each candidate needs its product job, exact source page, current free/paid status, license/terms link, dependency or file weight, accessibility/reduced-motion note, and phone/desktop behavior.
-3. **Audition:** place only the best one to three candidates inside the actual clickable composition. Do not install or retrieve five alternatives merely to satisfy the shortlist requirement.
+1. **Reference round:** before direction creation, record at least five direct, viewable item links per relevant category in the research evidence. State the useful principle, cost starting point, and what must not be copied.
+2. **Adoption round:** after one direction is selected, record at least five exact asset, template, font, icon-family, or component candidates per still-relevant category. Each candidate needs its product job, exact source page, current free/paid status, license/terms link, dependency or file weight, accessibility/reduced-motion note, and phone/desktop behavior.
+3. **Audition:** place only the best one to three candidates inside the clickable composition. Show Anthony the strongest options with the design. Keep the full shortlist in the evidence.
 
 Homepage links, search-result pages, and unnamed “inspiration” do not count as candidate links when an exact item page exists. Irrelevant categories are omitted rather than padded with weak options.
 

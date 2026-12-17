@@ -1,6 +1,6 @@
 # Design and Hosting Interview
 
-Read the [first-draft profile](../assets/first-draft/FIRST-DRAFT.md) before the interview. Pre-fill the known layout and interaction preferences. Use this interview for new apps and substantial redesigns. Ask only what the project files cannot answer. Work one topic at a time, ask one to three short questions per message, and recommend the technical choice after Anthony answers the product and usage questions.
+Use this checklist within the shared `design-pass` intake for new apps and substantial redesigns. Read the [first-draft profile](../assets/first-draft/FIRST-DRAFT.md) and pre-fill the known layout and interaction preferences. Ask only what the request, project files and intake leave unresolved. Work one topic at a time, ask one to three short questions per message, and recommend the technical choice after Anthony answers the product and usage questions.
 
 ## Required design answers
 

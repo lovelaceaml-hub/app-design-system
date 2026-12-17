@@ -5,7 +5,7 @@ This is the everyday playbook for turning an app idea into something that feels 
 ## Your 30-minute starting routine
 
 1. Open the app project in Codex or Claude.
-2. Say: “Use the `build-polished-apps` system for this app.”
+2. Describe the app and its main task. `design-pass` starts intake and brings in `build-polished-apps` before layout for a new interface or substantial redesign.
 3. Answer the short questions the agent asks, one to three at a time. It fills `PRODUCT-BRIEF.md` and `HOSTING-DECISION.md`, including:
    - Who will use the app?
    - What is the first useful thing they should accomplish?
@@ -13,13 +13,13 @@ This is the everyday playbook for turning an app idea into something that feels 
    - What could confuse, frustrate, or harm them?
    - What is deliberately out of scope for this first version?
 4. Work with the agent to choose three precise adjectives, one concept sentence, one signature move, and three anti-goals. Avoid vague words such as “modern,” “clean,” or “premium.”
-5. Ask the agent to build **two or three structurally different visual directions** on a local browser direction board, with phone and desktop evidence. They must differ on at least four visual axes and pass the silhouette test.
+5. For a new identity, review **three directions** with phone and desktop evidence for each. For an established identity, review two or three layouts when they offer meaningfully different ways to use the app.
 6. Pick the one that makes the main task clearest. The agent then builds only that direction into a full clickable prototype.
 
 For the shortest version, say:
 
 ```text
-Use build-polished-apps and the fresh-art-direction process. Make two or three
+Start with design-pass, then use build-polished-apps for this new identity. Make three
 structurally different directions on a local direction board with realistic
 fictional content, phone and desktop compositions, and clear anti-goals. Stop so
 I can choose one before you build its complete clickable prototype. Do not write
@@ -28,13 +28,15 @@ production code yet.
 
 See the [Fresh Design Playbook](FRESH-DESIGN-PLAYBOOK.md) when you want the full two-minute version.
 
+For a small UI revision, name the affected screen and issue. For example, “Keep the approved design and fix the check-in button wrapping at 390 px.” The agent checks the rendered change and affected sizes and states.
+
 ## Asking for refined external assets and motion
 
 Claude and Codex now share a reviewed external source catalog. You do not need to find or download assets yourself. Say:
 
-> Use the external asset system. Organize at least five exact links for each category that matters to this app, then show only the best one to three finalists inside the clickable design.
+> Use the external asset system. Show me the strongest options inside the clickable design.
 
-The agent first gives five or more direct item links per relevant category, then narrows. It checks the exact license and dependencies, customizes selected work, tests phone/desktop and reduced motion, and records shipped items in `ASSET-SOURCES.md`. An external component cannot become the app’s identity or override the approved design.
+The agent keeps the full research shortlist in the project evidence and presents only the strongest candidates with the design. It checks the exact license and dependencies, customizes selected work, tests phone/desktop and reduced motion, and records shipped items in `ASSET-SOURCES.md`.
 
 The free-first sources include 21st.dev, React Bits, Motion Primitives, Motion, Iconify, LottieFiles, unDraw, Pexels, Unsplash, and Google Fonts. The agent may search and retrieve from 21st.dev, but paid generation and publishing are not part of this permission.
 
@@ -63,7 +65,7 @@ The agent records the selection and builds only that direction into the complete
 ## The message to paste into Codex or Claude
 
 ```text
-Use the build-polished-apps system.
+Start with design-pass and use build-polished-apps for this new app.
 
 This app is for: [people]
 The first successful moment is: [one clear task]
@@ -73,7 +75,7 @@ Concept and signature move: [one product-specific idea and one concrete detail]
 Anti-goals: [three things it must not resemble]
 Constraints: [for example: simple, professional, mobile-first, no emoji]
 
-First use a local browser direction board to create two or three structurally
+First use a local browser direction board to create three structurally
 different visual directions. Do not build production code yet. Each direction must differ on at
 least four visual axes and include committed phone and desktop evidence. Explain
 why it belongs to this product and which AI defaults it challenges. Stop so I
@@ -129,9 +131,9 @@ Run `performance:verify` with the production build. The app must meet the Core W
 
 The agent can create these from the included templates. Keep them up to date as the app changes; they are the plain-language memory of why the interface is the way it is.
 
-## The final real-person check
+## The first-use walkthrough
 
-Before sharing the app broadly, ask someone unfamiliar with it to complete one realistic goal. For example: “You are trying to find and save Saturday’s event. Please show me how you would do that.”
+Before sharing the app broadly, walk through one realistic goal. If a representative user is available, invite them to try it. For example: “You are trying to find and save Saturday’s event. Please show me how you would do that.”
 
 Do not explain the menu or point at controls. Watch quietly and write down:
 
@@ -142,7 +144,7 @@ Do not explain the menu or point at controls. Watch quietly and write down:
 - What did they expect to happen?
 - How confident did they feel, from 1 to 5?
 
-For a personal app, Anthony plus one unfamiliar person is the minimum. For a public/shared app, use 5–8 people who resemble the intended audience. Ask the coding agent to turn those findings into clear improvements, then repeat the check after meaningful changes.
+Record coverage even when nobody is available to test. Fix issues found in the walkthrough and use feedback from representative users when available. Tester availability never blocks release.
 
 ## A few rules worth keeping
 

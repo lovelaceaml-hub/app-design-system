@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { chromium } from "@playwright/test";
 
@@ -97,7 +98,7 @@ test("direction and prototype artifacts must already be committed and unchanged"
   }
 });
 
-test("prototype evidence requires two or three direction artifacts, Anthony's choice, one clickable journey, and states", () => {
+function contractFixture() {
   const directions = ["alpha", "bravo"].map((id) => ({
     id,
     artifacts: {
@@ -105,7 +106,7 @@ test("prototype evidence requires two or three direction artifacts, Anthony's ch
       desktop: `docs/design/directions/${id}-desktop.png`,
     },
   }));
-  const config = {
+  return {
     version: 2,
     baseURL: "http://127.0.0.1:3000",
     candidateManifest: "docs/DESIGN-CANDIDATES.json",
@@ -135,6 +136,11 @@ test("prototype evidence requires two or three direction artifacts, Anthony's ch
       reason: "No signature motion is part of this approved fixture.",
     },
   };
+}
+
+test("new-direction evidence requires two or three direction artifacts, Anthony's choice, one clickable journey, and states", () => {
+  const config = contractFixture();
+  const { directions } = config;
   assert.doesNotThrow(() => normalizeDesignContract(config, "/tmp/design-contract.config.mjs"));
   assert.doesNotThrow(() => normalizeDesignContract({
     ...config,
@@ -158,6 +164,15 @@ test("prototype evidence requires two or three direction artifacts, Anthony's ch
     /Two or three directions/,
   );
   assert.throws(
+    () => normalizeDesignContract({ ...config, newIdentity: true }),
+    /requires exactly three directions/,
+  );
+  assert.doesNotThrow(() => normalizeDesignContract({
+    ...config,
+    newIdentity: true,
+    directions: [...directions, { ...directions[1], id: "charlie" }],
+  }));
+  assert.throws(
     () => normalizeDesignContract({
       ...config,
       selection: { ...config.selection, selectedBy: "agent" },
@@ -178,6 +193,120 @@ test("prototype evidence requires two or three direction artifacts, Anthony's ch
     }),
     /must be unique/,
   );
+});
+
+test("approved-direction reuse requires a committed record, scope and complete prototype", { timeout: 60_000 }, async () => {
+  const repository = await mkdtemp(path.join(tmpdir(), "approved-direction-"));
+  const configPath = path.join(repository, "design-contract.config.mjs");
+  const validator = fileURLToPath(new URL(
+    "../skill/build-polished-apps/assets/design-contract/scripts/design-contract.mjs",
+    import.meta.url,
+  ));
+  const server = createServer((request, response) => {
+    response.setHeader("content-type", "text/html");
+    if (request.url.startsWith("/states/")) {
+      response.end(`<p data-prototype-screen="${request.url.split("/").pop()}">Sample state</p>`);
+      return;
+    }
+    response.end(`
+      <button data-prototype-primary-action onclick="document.querySelector('p').hidden = false">Continue</button>
+      <p data-prototype-screen="next" hidden>Next step</p>
+    `);
+  });
+  try {
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const git = (...args) => execFileAsync("git", args, { cwd: repository });
+    await git("init");
+    const config = contractFixture();
+    const approval = {
+      version: 1,
+      decision: "approved",
+      ...config.selection,
+      revision: "review-v2",
+      scope: "Approved primary journey and responsive composition.",
+    };
+    await writeFile(path.join(repository, "approval.json"), JSON.stringify(approval));
+    await writeFile(path.join(repository, "prototype.html"), "Clickable fixture entry point.\n");
+    await git("add", "approval.json", "prototype.html");
+    await git(
+      "-c", "user.name=Design Contract Test",
+      "-c", "user.email=design-contract@example.invalid",
+      "commit", "-m", "Commit approved direction and prototype",
+    );
+    const { stdout } = await git("rev-parse", "HEAD");
+    delete config.directions;
+    delete config.candidateManifest;
+    config.baseURL = `http://127.0.0.1:${server.address().port}`;
+    config.prototype.artifactPath = "prototype.html";
+    config.approvedDirection = {
+      recordPath: "approval.json",
+      recordCommit: stdout.trim(),
+      revision: approval.revision,
+      scope: approval.scope,
+    };
+    const verify = async (input) => {
+      await writeFile(configPath, `export default ${JSON.stringify(input)};\n`);
+      return execFileAsync(process.execPath, [validator, configPath], { cwd: repository });
+    };
+
+    assert.throws(() => normalizeDesignContract({ ...config, directions: [] }), /one per contract/);
+    assert.throws(() => normalizeDesignContract({ ...config, newIdentity: true }), /requires a direction comparison/);
+    assert.throws(() => normalizeDesignContract({ ...config, prototype: undefined }), /clickable prototype/);
+    assert.throws(() => normalizeDesignContract({
+      ...config,
+      approvedDirection: { ...config.approvedDirection, scope: "" },
+    }), /approvedDirection.scope is required/);
+    assert.throws(() => normalizeDesignContract({
+      ...config,
+      approvedDirection: { ...config.approvedDirection, recordCommit: "HEAD" },
+    }), /full Git commit hash/);
+
+    await writeFile(path.join(repository, "draft.md"), "Uncommitted draft approval.\n");
+    await assert.rejects(() => verify({
+      ...config,
+      approvedDirection: { ...config.approvedDirection, recordPath: "draft.md" },
+    }), /Approved direction record must be a committed file/);
+    await assert.rejects(() => verify({
+      ...config,
+      approvedDirection: { ...config.approvedDirection, recordPath: "../other-project/DESIGN.md" },
+    }), /inside this project's Git repository/);
+
+    for (const [field, value] of Object.entries({
+      directionId: "bravo",
+      selectedOn: "2026-08-11",
+      note: "A different approval note that the reviewer did not approve.",
+    })) {
+      await assert.rejects(() => verify({
+        ...config,
+        selection: { ...config.selection, [field]: value },
+      }), new RegExp(`does not match ${field}`));
+    }
+    for (const [field, value] of Object.entries({
+      revision: "review-v3",
+      scope: "Additional screens outside the original approval.",
+    })) {
+      await assert.rejects(() => verify({
+        ...config,
+        approvedDirection: { ...config.approvedDirection, [field]: value },
+      }), new RegExp(`does not match ${field}`));
+    }
+    await writeFile(path.join(repository, "approval.json"), JSON.stringify({ ...approval, decision: "pending" }));
+    await git("add", "approval.json");
+    await git(
+      "-c", "user.name=Design Contract Test",
+      "-c", "user.email=design-contract@example.invalid",
+      "commit", "-m", "Record pending revision",
+    );
+    const latest = await git("rev-parse", "HEAD");
+    await assert.rejects(() => verify({
+      ...config,
+      approvedDirection: { ...config.approvedDirection, recordCommit: latest.stdout.trim() },
+    }), /must contain an explicit version 1 approval/);
+    assert.match((await verify(config)).stdout, /PASS: direction evidence and clickable prototype/);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await rm(repository, { recursive: true, force: true });
+  }
 });
 
 test("state proof rejects a page that shows multiple important states", { timeout: 30_000 }, async () => {

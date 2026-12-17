@@ -89,7 +89,7 @@ Test the person’s understanding, not their ability to follow your explanation.
 5. Ask: “What did you expect would happen?” and “What, if anything, was confusing?”
 6. Improve the interface, then retest the same kind of person with the changed screen.
 
-For a personal/internal app, Anthony and one person unfamiliar with the app are the minimum check. For a shared or public app, test with 5–8 representative first-time users. An AI reviewer can identify likely issues, but it cannot certify that real people will understand the app.
+Use a first-use walkthrough and record what it covers. Add sessions with representative users when available, especially when the outcome is hard to judge from a walkthrough. Tester availability never blocks release. Report user feedback and walkthrough evidence according to how each was gathered.
 
 ## AI tools: what each is best for
 

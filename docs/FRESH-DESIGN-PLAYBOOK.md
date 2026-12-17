@@ -10,7 +10,7 @@ Open the app project in Codex or Claude and say:
 Use build-polished-apps and the fresh-art-direction process.
 
 Design for the real people and content in this project. Use a local browser
-direction board to create two or three directions that are structurally
+direction board to create three directions for a new identity that are structurally
 different, not color variations. Show phone and desktop evidence for each, then stop so I can choose.
 Do not build the full prototype or production code until I choose one.
 ```
@@ -72,4 +72,4 @@ Before sharing the app, ask:
 
 Color, rounded corners, and shadows do not count by themselves. The answer should include choices such as typography, content rhythm, platform behavior, a useful signature interaction, carefully written feedback, or an intentional phone composition.
 
-The finished app must also pass phone/desktop fidelity, function, WCAG 2.2 AA accessibility, keyboard/focus, production performance/load, and a no-instructions first-time-user test.
+The finished app must also pass phone/desktop fidelity, function, WCAG 2.2 AA accessibility, keyboard/focus, production performance/load, and a first-use walkthrough. Use feedback from representative users when available.

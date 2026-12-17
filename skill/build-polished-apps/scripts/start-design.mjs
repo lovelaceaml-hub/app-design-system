@@ -8,7 +8,7 @@ const guide = "docs/design/FIRST-DRAFT.md";
 const contracts = ["PRODUCT-BRIEF","USER-JOURNEYS","DESIGN","HOSTING-DECISION","ASSET-SOURCES","UI-QUALITY-REPORT"];
 const projectPointer = `# Project instructions
 
-For app and interface work, read [the first design brief](${guide}) before choosing a layout or writing UI code. Use the project's existing design lock and approved direction. Record the first user task and product-specific constraints in [the product brief](docs/PRODUCT-BRIEF.md). Keep the review separate from production.
+Start interface work with \`design-pass\` and use one intake. For a new interface or substantial redesign, use \`build-polished-apps\` and read [the first design brief](${guide}) before layout. Record the first user task and product constraints in [the product brief](docs/PRODUCT-BRIEF.md). For small revisions, use the existing design lock, approved direction and focused checks on the affected screens. Keep the review separate from production.
 `;
 
 function entry(file) {

@@ -100,7 +100,7 @@ Do not imitate platform chrome in a web screenshot. Use the real target platform
 
 ## Local direction-board workflow
 
-Use the local browser direction board as Anthony's default direction workspace. Build two or three privacy-safe structural directions, export phone and desktop evidence, and let Anthony choose before building the full clickable journey. Expand only the selected direction, then export a runtime-neutral prototype and commit it with the design record.
+Use the local browser direction board as Anthony's default direction workspace. Build three privacy-safe structural directions for a new identity. For an established identity, compare two or three layouts when they offer meaningfully different ways to use the app. Export phone and desktop evidence for every option. After Anthony chooses, expand the selection into a runtime-neutral clickable prototype and commit it with the design record.
 
 Do not switch to an external design tool without Anthony's choice, and do not let production code become the first place a design decision is made.
 
@@ -110,8 +110,8 @@ Do not switch to an external design tool without Anthony's choice, and do not le
 
 ```text
 Use the build-polished-apps skill and its fresh-art-direction reference.
-Use the real product brief and content below. Create two or three directions on a
-local browser direction board that differ on at least four axes and pass the
+Use the real product brief and fictional content below. For a new identity,
+create three directions on a local browser board. Make them differ on at least four axes and pass the
 silhouette test. Give each a concept sentence, signature move, composition rule,
 type voice, color/material logic, phone and desktop composition, and three
 anti-goals. Challenge generic AI defaults. Export the direction evidence, then
