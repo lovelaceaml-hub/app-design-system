@@ -120,13 +120,13 @@ function size() {
   const w = Number($('#size').value);
   let h = w === 390 ? 844 : w < 480 ? Math.round(w * 2.04) : w < 768 ? 460 : w < 1180 ? 1000 : 900;
   const split = mode === 'both' && !editing;
-  const actual = editing ? 'after' : mode;
+  const actual = editing ? basis : mode;
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === actual);
   const room = $('.lane').clientWidth;
   const space = split ? (room - parseFloat(getComputedStyle($('.lane')).gap)) / 2 : room;
   const short = innerHeight <= 570 && innerWidth >= 610 && innerWidth <= 1140;
   const heightLimit = editing
-    ? Math.max(304, innerHeight - (innerWidth >= 700 ? 60 : 326))
+    ? Math.max(304, innerHeight - (innerWidth >= 700 ? 60 : 382))
     : innerWidth > 1140 ? Math.max(440, innerHeight - 324) : Infinity;
   const ratio = Math.min(1, space/w, short && !editing ? .86 : heightLimit/h);
 
@@ -152,7 +152,7 @@ function display() {
   document.body.classList.toggle('dark',theme==='dark');
   const row=(editing ? draft() : decisions.get(current())) || {};
   versions.forEach((frame,i)=>post(i,{kind:'display',theme,overlay,type:Number($('#type').value),
-    adjustments:i ? {spacing:row.spacing,font:row.font,corners:row.corners} : {}}));
+    adjustments:(i?'after':'before')===adjustmentSide(row) ? {spacing:row.spacing,font:row.font,corners:row.corners} : {}}));
 }
 // A high-density embedded browser may send the tap to the outer frame
 // rather than its content. Forward only unhandled, trusted taps on that frame.
@@ -184,7 +184,7 @@ window.addEventListener('message',event=>{
       updateReview(true);
       rememberPage();
     }
-  } else if (m.kind==='point' && i===1 && editing && !$('#aim').hidden && typeof m.label==='string') {
+  } else if (m.kind==='point' && i===basisIndex() && editing && !$('#aim').hidden && typeof m.label==='string') {
     markPoint(m.label.slice(0,145));
     aim(false);
     $('#comment').scrollIntoView({block:'nearest'});
