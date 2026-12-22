@@ -1,5 +1,9 @@
 # App Design System Handoff
 
+## December 21, 2026 | Compact layouts and foldables
+
+Anthony asked for persistent design preferences after reviewing core screens and the open Duo. The [first-draft profile](../skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md#compact-layouts-and-foldables) now covers concise labels, common status text, readable rows, shared controls and approved theme boundaries. Check useful paired views, hinge clearance, the on-screen keyboard and continuity while folding or rotating. The existing review and approval steps still apply.
+
 ## December 16, 2026 | Interview decisions
 
 The shared approval rules allow focused changes to proceed when meaning, consequence and behavior are preserved. When the primary action moves or the flow changes, show one representative phone before-and-after first and use a clickable preview for flow changes. A clear yes in chat approves the recorded revision and pattern. Apply it to all covered screens, verify each and ask only about exceptions. New identities get three phone and desktop directions. Established identities get options when they offer meaningfully different ways to use the app. Show the strongest asset options with the design. The complete clickable prototype requires approval before production implementation.

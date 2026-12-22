@@ -17,6 +17,10 @@ Follow the approval boundary in `design-pass`. A clearer label with the same mea
 
 When authorized to initialize a new project, run `node scripts/start-design.mjs /absolute/project/path` from this skill directory. It installs missing project contracts and a scoped web example without replacing files. Use `--dry-run` to preview the plan. If a project already has its own documentation or the assets are unavailable, work in its established files and apply the same principles. Leave private decisions and accounts in their own projects.
 
+## Compact, consistent screens
+
+Use the [first-draft preferences](assets/first-draft/FIRST-DRAFT.md#compact-layouts-and-foldables) to check the crowded screen before repeating a pattern. Compare core screens as a set and preserve approved themed experiences. On Duo, plan both panes and verify the transition between closed and open while an edit is in progress. Include that check in the existing review.
+
 ## Delivery order
 
 Follow a UI-first delivery order. Visible product work and the first usable interface lead delivery. Run independent backend, safety, and test work in parallel background lanes when ownership is disjoint. Finish comprehensive safety and test checks at final integration or release stage. Keep server authorization, final verification, and file ownership clean across lanes. For each new product and major redesign, show relevant references and assets, provide a complete clickable phone and desktop journey, record the hosting decision, freeze approved privacy-safe targets, and complete the review across fidelity, accessibility, function, and performance on the real production build. Keep references accurate when investigating mismatches, and check with Anthony on material design revisions.

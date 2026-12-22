@@ -71,3 +71,15 @@ test("the hosting interview keeps signed-in static apps off public Spark hosting
   const interview = await read("skill/build-polished-apps/references/design-hosting-interview.md");
   assert.match(interview, /static app that needs sign-in or organization-only\/role-based access does not/i);
 });
+
+test("the shared first draft preserves compact layouts and folding continuity", async () => {
+  const skill = await read("skill/build-polished-apps/SKILL.md");
+  const profile = await read("skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md");
+  assert.match(skill, /FIRST-DRAFT\.md#compact-layouts-and-foldables/);
+  assert.match(profile, /^## Compact layouts and foldables$/m);
+  for (const preference of [
+    /compact rows/, /oversized tiles/, /common status once/, /accessible description/,
+    /themed experiences/, /both sides/, /clear of the hinge/, /keyboard/,
+    /draft, selection, scroll position, focus/, /native simulator/
+  ]) assert.match(profile, preference);
+});
