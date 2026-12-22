@@ -7,7 +7,11 @@ Read this before the first wireframe, generated prototype or UI implementation. 
 1. Identify the exact product and audience. Name the task someone came to finish, the action they will take and the visible sign of success. Start there. An overview is useful only when assessing an overview is the task.
 2. Read any existing design lock, current implementation, private review for this project and supplied examples. Capture the baseline when revising. For a new product, label the first proposal honestly. Do not invent a previous release.
 3. Pre-fill the product brief from the request and existing evidence. Ask only about missing choices that materially change the outcome. Offer a recommendation and a concrete example. Never require the user to repeat the preferences below.
-4. Choose a realistic crowded case before laying out the easy one. Use long titles and names, meaningful dates, different permissions, multiple actions and an on-screen keyboard where applicable. Use fictional content in previews.
+4. Choose a realistic crowded case before laying out the easy one. Use long titles and names, meaningful dates, different permissions, multiple actions and an on-screen keyboard where applicable. Use the actual data and permissions available to the authorized audience.
+
+## Data for design and verification
+
+Use authorized real data by default in live interfaces, private previews and verification. Use empty or unavailable states when data is missing or access is unavailable. Use synthetic data only in isolated tests when real data cannot safely or permissibly be used. Keep sensitive values out of Git, logs, public fixtures and screenshots, and away from unauthorized audiences.
 
 ## Default design preferences
 

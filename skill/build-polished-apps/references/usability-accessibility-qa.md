@@ -25,4 +25,4 @@ Visual regression and design fidelity are different. Regression snapshots show t
 
 ## No-instructions test
 
-Walk through a realistic first-use goal with fresh fictional data and no tutorial. Record completion, wrong turns, false completion, errors and any usability blockers. Use feedback from representative users when available. Tester availability never blocks release. Use phone emulation when hardware is unavailable and record actual device, keyboard and interaction coverage. Fix usability blockers found in the walkthrough before release.
+Walk through a realistic first-use goal with authorized real data and no tutorial. Use an isolated test if the task cannot safely or permissibly use real data. Record completion, wrong turns, false completion, errors and any usability blockers. Use feedback from representative users when available. Tester availability never blocks release. Use phone emulation when hardware is unavailable and record actual device, keyboard and interaction coverage. Fix usability blockers found in the walkthrough before release.

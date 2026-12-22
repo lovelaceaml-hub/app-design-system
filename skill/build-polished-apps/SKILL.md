@@ -17,6 +17,10 @@ Follow the approval boundary in `design-pass`. A clearer label with the same mea
 
 When authorized to initialize a new project, run `node scripts/start-design.mjs /absolute/project/path` from this skill directory. It installs missing project contracts and a scoped web example without replacing files. Use `--dry-run` to preview the plan. If a project already has its own documentation or the assets are unavailable, work in its established files and apply the same principles. Leave private decisions and accounts in their own projects.
 
+## Use authorized real data
+
+Use authorized real data by default in live interfaces, private previews and verification. Use empty or unavailable states when data is missing or access is unavailable. Use synthetic data only in isolated tests when real data cannot safely or permissibly be used. Keep sensitive values out of Git, logs, public fixtures and screenshots, and away from unauthorized audiences. Use verified records and permissions from the owning project. Keep preview access to live records scoped and read-only.
+
 ## Compact, consistent screens
 
 Use the [first-draft preferences](assets/first-draft/FIRST-DRAFT.md#compact-layouts-and-foldables) to check the crowded screen before repeating a pattern. Compare core screens as a set and preserve approved themed experiences. On Duo, plan both panes and verify the transition between closed and open while an edit is in progress. Include that check in the existing review.
@@ -33,11 +37,11 @@ Use these six stages for new apps and substantial redesigns. Start at the existi
 
 Use the six files in `assets/project-contracts/` or their project equivalents. Use [design-hosting-interview.md](references/design-hosting-interview.md) as a checklist for the shared intake. Resolve any remaining material product and usage questions in groups of one to three. Reuse the product brief, primary user journey, and `HOSTING-DECISION.md` when current. Fill gaps before committing to a provider.
 
-Use realistic fictional content, keeping credentials, personal data, member names, patient information, private contacts, and production records out of visual tools.
+Record the authorized data source, review audience and unavailable states in the brief. Keep sensitive records within the owning project's approved access controls.
 
 ### 2. Compare directions when they change how the product works
 
-Read [fresh-art-direction.md](references/fresh-art-direction.md) and [visual-workflow.md](references/visual-workflow.md). The local browser direction board is the default workspace. For a new identity, create **three** directions for the same primary start moment. For a substantial redesign that keeps an approved identity, show **two or three** layouts when they offer meaningfully different ways to use the app. Otherwise, continue with the approved direction. Use fictional content and permitted references.
+Read [fresh-art-direction.md](references/fresh-art-direction.md) and [visual-workflow.md](references/visual-workflow.md). The local browser direction board is the default workspace. For a new identity, create **three** directions for the same primary start moment. For a substantial redesign that keeps an approved identity, show **two or three** layouts when they offer meaningfully different ways to use the app. Otherwise, continue with the approved direction. Use the same authorized data and permitted references across directions.
 
 Each direction needs a concept, signature move, composition rule, type voice, color/material logic, phone composition, desktop composition, and anti-goals. Directions differ on at least four visual axes and pass the silhouette and generic-AI tests. This round is for choosing the point of view, so keep directions lightweight rather than building every direction into a full prototype.
 
@@ -63,7 +67,7 @@ Copy [the design contract](assets/design-contract/README.md) for the full workfl
 
 #### Compare and collect decisions page by page
 
-Read [Page review](assets/page-review/README.md) before the approval round. Use an existing project reviewer when available. Otherwise copy the reusable viewer and its layout audit into the project. Keep the selected product identity and use fictional, matched fixtures. Start with the most crowded phone cases. Review all meaningful pages, roles, states and responsive transitions including tablet and desktop. Explicitly group decisions, separate navigation and destructive actions and keep long content readable at 200% text. Repair failed geometry and inspect the rendered results.
+Read [Page review](assets/page-review/README.md) before the approval round. Use an existing project reviewer when available. Otherwise copy the reusable viewer and its layout audit into the project. Keep the selected product identity and use matched authorized data. Use the project reviewer for any data that cannot be included in portable artifacts. Start with the most crowded phone cases. Review all meaningful pages, roles, states and responsive transitions including tablet and desktop. Explicitly group decisions, separate navigation and destructive actions and keep long content readable at 200% text. Repair failed geometry and inspect the rendered results.
 
 Give Anthony a comparison he can use on his phone or a local clickable preview on his Mac when private phone access is unavailable. Provide private, versioned feedback sync and direct retrieval where authorized. A clear yes in chat is enough when recorded with the exact revision and scope. Apply an approved pattern across affected screens and verify each one. Reopen only exceptions that need different treatment. Release authorization is separate.
 

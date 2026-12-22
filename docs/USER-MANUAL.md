@@ -20,8 +20,8 @@ For the shortest version, say:
 
 ```text
 Start with design-pass, then use build-polished-apps for this new identity. Make three
-structurally different directions on a local direction board with realistic
-fictional content, phone and desktop compositions, and clear anti-goals. Stop so
+structurally different directions on a local direction board with authorized
+real data where available, phone and desktop compositions, and clear anti-goals. Stop so
 I can choose one before you build its complete clickable prototype. Do not write
 production code yet.
 ```
@@ -90,7 +90,7 @@ Record my prototype approval, commit the runtime-neutral prototype, and freeze
 the approved phone and desktop references. Add a stable target ID, committed
 paths, manifest, and reference commit under ## Frozen design targets in the
 active plan; make every UI implementation section cite them. Build against those
-references using deterministic fictional content. Do not invent or simplify the
+references using the same safe comparison data. Do not invent or simplify the
 design. Run design:verify, performance:verify, browser function, WCAG 2.2 AA,
 human-craft, hosting, and UI-QUALITY-REPORT checks. Never replace references to
 hide a failure.

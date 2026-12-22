@@ -6,7 +6,7 @@ Copy these files into a new app or future redesign alongside the design-fidelity
 - `performance-quality.config.mjs`
 - the `performance:verify` package script
 
-Configure the production build command, deterministic fictional routes, and one safe representative load route, then run:
+Configure the production build command, stable measurement routes with authorized data or isolated fixtures where real data is unsafe or unauthorized, and one safe representative load route, then run:
 
 ```text
 npm run performance:verify

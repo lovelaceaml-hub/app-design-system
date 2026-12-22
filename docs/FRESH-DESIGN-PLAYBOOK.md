@@ -24,7 +24,7 @@ Each direction must show:
 - A name and one-sentence concept
 - Three precise adjectives and three anti-goals
 - A different composition, type voice, density, and visual character
-- Realistic fictional content from the app
+- Authorized data source and unavailable states
 - Intentional phone and desktop compositions for the same start moment
 - The reason it belongs to this audience instead of any generic app
 

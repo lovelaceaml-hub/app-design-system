@@ -4,7 +4,7 @@ Use this gate for every new app and every future redesign that begins with an ap
 
 ## 1. Make the design eligible for approval
 
-Do not ask Anthony to approve a hero screen alone. Show the complete primary journey, decisive action, useful empty state, bounded loading state, recoverable error, visible success, and intentional phone and desktop compositions. Use realistic but fictional content with no personal data.
+Do not ask Anthony to approve a hero screen alone. Show the complete primary journey, decisive action, useful empty state, bounded loading state, recoverable error, visible success, and intentional phone and desktop compositions. Use authorized real data in private review. Keep sensitive values out of committed references.
 
 The config assigns every screenshot one role: `primary`, `decisive-action`, `empty`, `loading`, `error`, or `success`. Approval requires all six roles, with separate canonical phone and desktop cases for `primary`. Additional cases may cover more journey screens or target platforms.
 
@@ -33,7 +33,7 @@ The command refuses to overwrite an existing approved manifest. Use `--replace-a
 
 ## 3. Build against deterministic content
 
-The design source and real implementation must render the same fictional content, state, viewport, locale, timezone, color scheme, reduced-motion setting, and device scale. Use a development/test fixture, intercepted network response, or sample-only preview that cannot expose or mutate production data.
+Match the data, state, viewport, locale, timezone, color scheme, reduced-motion setting, and device scale across the design and implementation. Freeze only evidence safe for the repository audience. Use permissible, non-sensitive real data for reference captures or capture the empty or unavailable state. Use synthetic fixtures only in isolated tests when real data cannot safely or permissibly be used. Keep captures and tests disconnected from production writes.
 
 Preserve the approved:
 
