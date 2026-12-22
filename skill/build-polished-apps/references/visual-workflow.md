@@ -1,6 +1,6 @@
 # Visual Workflow
 
-Use the [page review workflow](../assets/page-review/README.md) on the selected prototype before freezing the target. Confirm each changed state with fictional data. Treat release authorization as a separate decision.
+Use the [page review workflow](../assets/page-review/README.md) on the selected prototype before freezing the target. Verify each changed state with authorized real data where available. Use isolated tests for cases that cannot safely use real data. Treat release authorization as a separate decision.
 
 Start with the shared intake from `design-pass`. Stage 1 applies to a new identity and when an established identity has meaningfully different layout options. Otherwise, for a substantial redesign covered by an existing approved direction, cite the committed approval, revision and scope, then proceed to the prototype. For a small change, use the focused `design-pass` review.
 
@@ -12,7 +12,7 @@ Do not require a paid account, install another design service, or substitute Fig
 
 ## Stage 1 — compare design options
 
-Before generating anything, read `fresh-art-direction.md` and write: audience, first successful moment, primary task, constraints, concept sentence, three precise visual adjectives, signature move, composition rule, type voice, color/material logic, anti-goals, and realistic fictional content.
+Before generating anything, read `fresh-art-direction.md` and write: audience, first successful moment, primary task, constraints, concept sentence, three precise visual adjectives, signature move, composition rule, type voice, color/material logic, anti-goals, and the authorized data source.
 
 Generate **three** directions for a new identity, or **two or three** layouts within an established identity when they change how the app can be used. Use the same start moment. Show intentional phone and desktop compositions for each option. Compare visual choices on at least four axes for a new identity and use the silhouette test.
 

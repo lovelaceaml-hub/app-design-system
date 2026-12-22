@@ -77,7 +77,7 @@ Use this section when a new visual direction is needed. For approved-direction r
 
 ## Frozen fidelity references
 
-- **Deterministic fictional fixture:**
+- **Matched data source and safe reference case:**
 - **Design source route, frame, or exported file:**
 - **Approved manifest:** `tests/design-fidelity/approved/manifest.json`
 - **Committed reference milestone:**

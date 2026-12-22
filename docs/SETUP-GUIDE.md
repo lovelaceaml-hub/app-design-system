@@ -37,7 +37,7 @@ No paid service is required. For every new app or future redesign, the agent:
 
 1. Copies `assets/design-fidelity/` from the shared skill into the app.
 2. Adds Playwright, `pixelmatch`, and `pngjs` as development-only tools.
-3. Configures deterministic fictional phone and desktop cases.
+3. Configures matched, privacy-safe phone and desktop cases.
 4. Commits phone and desktop exports of all options from the local direction board, records Anthony's choice, and builds one runtime-neutral clickable prototype.
 5. Waits for Anthony to approve the complete prototype.
 6. Runs `design:approve`, commits the fidelity package, and freezes a target ID plus paths into the active plan.
@@ -103,7 +103,7 @@ The agent builds the directions as project-owned HTML and CSS and opens them sid
 
 1. Describe the app, the first successful moment, the three adjectives, the visual motif, and the device sizes you need.
 2. If useful, include an original sketch or permitted reference image.
-3. For a new identity, build three directions on the board with realistic fictional content. Export privacy-safe phone and desktop evidence for each into the project's `docs/design/directions/`, then stop for Anthony to choose.
+3. For a new identity, build three directions on the board with authorized real data where available. Export privacy-safe phone and desktop evidence for each into the project's `docs/design/directions/`, then stop for Anthony to choose.
 4. Expand only the selected direction into a complete clickable journey and important states.
 5. Save runtime-neutral HTML/CSS/JavaScript/assets under the project's `docs/design/prototype/`, commit them, and record the paths in `DESIGN.md`.
 6. After Anthony approves the prototype, freeze its target ID, fidelity manifest, reference commit, viewports, fixture, and allowed deviations into the active plan before implementation.

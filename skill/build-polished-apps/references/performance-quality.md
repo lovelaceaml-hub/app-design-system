@@ -32,7 +32,7 @@ Core metrics use current Google Core Web Vitals definitions. Development measure
 
 ## Free package
 
-Copy `assets/performance-quality/` into the project and add `performance:verify`. Configure at least one primary phone route, one safe interaction for INP, deterministic fictional data, a primary-data readiness selector, a production build command, and a safe load-test route. Phone routes default to simulated fast mobile networking. Every route is measured on a first visit and a repeat visit in the same browser context; both must pass.
+Copy `assets/performance-quality/` into the project and add `performance:verify`. Configure at least one primary phone route, one safe interaction for INP, stable authorized data or an isolated test fixture where real data is unsafe or unauthorized, a primary-data readiness selector, a production build command, and a safe load-test route. Phone routes default to simulated fast mobile networking. Every route is measured on a first visit and a repeat visit in the same browser context; both must pass.
 
 The command writes JSON and Markdown evidence. Core failures block completion. JavaScript or transfer-size warnings require a specific exception approved by Anthony; the tool does not accept blanket exceptions or exceptions for Core Web Vitals.
 

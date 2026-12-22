@@ -83,3 +83,19 @@ test("the shared first draft preserves compact layouts and folding continuity", 
     /draft, selection, scroll position, focus/, /native simulator/
   ]) assert.match(profile, preference);
 });
+
+test("the skill and first draft default to real data within review permissions", async () => {
+  const [skill, profile, review] = await Promise.all([
+    read("skill/build-polished-apps/SKILL.md"),
+    read("skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md"),
+    read("skill/build-polished-apps/assets/page-review/README.md"),
+  ]);
+  for (const guidance of [skill, profile]) {
+    assert.match(guidance, /authorized real data by default in live interfaces, private previews and verification/i);
+    assert.match(guidance, /empty or unavailable states/i);
+    assert.match(guidance, /synthetic data only in isolated tests/i);
+    assert.match(guidance, /sensitive values out of Git, logs/i);
+  }
+  assert.match(review, /access-controlled reviewer with authorization checked for each viewer/i);
+  assert.match(review, /never attach the kit to a production database/i);
+});

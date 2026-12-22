@@ -110,7 +110,7 @@ Do not switch to an external design tool without Anthony's choice, and do not le
 
 ```text
 Use the build-polished-apps skill and its fresh-art-direction reference.
-Use the real product brief and fictional content below. For a new identity,
+Use the real product brief and authorized project data. For a new identity,
 create three directions on a local browser board. Make them differ on at least four axes and pass the
 silhouette test. Give each a concept sentence, signature move, composition rule,
 type voice, color/material logic, phone and desktop composition, and three

@@ -10,7 +10,7 @@ Resolve the following from the brief, project evidence and shared preferences. A
 2. The first successful moment and the complete primary journey.
 3. The two or three other important jobs and the important empty, loading, error, and success states.
 4. Phone, tablet, desktop, installed-PWA, and native-platform priorities.
-5. Realistic fictional content that makes the design judgeable.
+5. Authorized data source, reviewer access and empty or unavailable cases.
 6. Three precise character words, one product concept, one signature move, and three anti-goals.
 7. Existing brand material, content, or behavior that must be preserved.
 8. Accessibility, language, privacy, safety, and permission constraints.

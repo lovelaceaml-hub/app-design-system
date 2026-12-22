@@ -1,5 +1,9 @@
 # App Design System Handoff
 
+## Real data by default
+
+Use authorized real data in live interfaces, private previews and verification. Show empty or unavailable states when data cannot be shown. Use isolated synthetic tests for cases that cannot safely use real data. Keep sensitive values out of Git, captures shared outside the authorized audience and logs. The portable review kit stays disconnected from production.
+
 ## December 21, 2026 | Compact layouts and foldables
 
 Anthony asked for persistent design preferences after reviewing core screens and the open Duo. The [first-draft profile](../skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md#compact-layouts-and-foldables) now covers concise labels, common status text, readable rows, shared controls and approved theme boundaries. Check useful paired views, hinge clearance, the on-screen keyboard and continuity while folding or rotating. The existing review and approval steps still apply.
@@ -24,7 +28,7 @@ The [review kit](../skill/build-polished-apps/assets/page-review/README.md) adds
 
 ## Current state
 
-The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` and is the source for shared design guidance. Verify skill discovery on the target runtime. The repository is a local tool backed up to the existing private `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
+The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` and is the source for shared design guidance. Verify skill discovery on the target runtime. The repository is a local tool backed up to the `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
 
 On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prototypes"), Section 7 of a Codex-run workflow plan rebuilt the workflow around this fixed planning sequence. That plan file is no longer on this Mac; the commit and this repository's tests hold what it decided.
 
@@ -63,6 +67,6 @@ The design-contract tests enforce either two or three direction artifacts or a c
 ## Boundaries and next work
 
 - Keep `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` canonical and preserve every linked copy as a symlink.
-- Keep credentials in Keychain/runtime wrappers and real personal or production data out of visual tools and committed fixtures.
+- Keep credentials in Keychain or runtime wrappers. Review sensitive data only through the owning project's approved access controls and exclude it from committed fixtures.
 - The skills/plugins/connectors roster decision is still open. Redundant wrappers may be refined or archived only after Anthony approves.
 - Reviews: the 2026-11-03 end-to-end review is in [reviews/2026-11-03-review.md](reviews/2026-11-03-review.md).

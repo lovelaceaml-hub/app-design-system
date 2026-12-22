@@ -40,7 +40,7 @@ Check the [compact layout and foldable guidance](skill/build-polished-apps/asset
 
 ## Review layouts on a phone
 
-[Start a page review](skill/build-polished-apps/assets/page-review/README.md) using matched, self-contained fictional samples. The portable comparison includes per-page decisions, visual adjustment previews, a checklist and an optional private Firebase connection. Run the layout audit across narrow phones, tablets, desktop, dark mode and enlarged text. Continue to use the approved visual references for fidelity.
+[Start a page review](skill/build-polished-apps/assets/page-review/README.md) using matched content safe for the review audience. Use authorized real data in the project's private reviewer, with empty or unavailable states when data cannot be shown. Keep sensitive data out of portable review files and committed evidence. The portable comparison includes per-page decisions, visual adjustment previews, a checklist and an optional private Firebase connection. Run the layout audit across narrow phones, tablets, desktop, dark mode and enlarged text. Continue to use the approved visual references for fidelity.
 
 ## The workflow
 

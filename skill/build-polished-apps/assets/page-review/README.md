@@ -13,7 +13,7 @@ Ask for **a design pass on the named project, starting with the most crowded pho
 
 ## Start a new review
 
-Copy this directory into a development-only path in the target repository. Use a dedicated folder for trusted, self-contained fictional fixtures. Keep live records, credentials, private comments, real account sessions, tracking and production integrations out of both samples. Review file contents before sharing. The sandbox is defense in depth. It does not redact content.
+Copy this directory into a development-only path in the target repository. Use trusted, self-contained comparison files with data safe for every recipient. For private real data, use the project's access-controlled reviewer with authorization checked for each viewer. If data is unavailable, capture the empty or unavailable state. The bundled fictional example is an isolated test of the reviewer. Keep live records, credentials, private comments, real account sessions, tracking and production integrations out of both samples. Review file contents before sharing. The sandbox is defense in depth. It does not redact content.
 
 ```sh
 node build.mjs example/review.json review.html
@@ -30,11 +30,11 @@ An HTML fixture begins with `<html>` and an explicit `<head>`, optionally after 
 | --- | --- |
 | `data-review-panel` | Try tighter or roomier padding on the selected version |
 | `data-review-group` | Check for overflow, orphaned buttons and inconsistent peer dimensions. Use `mixed` only for intentionally different controls |
-| `data-review-action="reserve"` | Mirror an equivalent fictional click in the other pane. Use distinct stable values. Leave different or destructive operations unpaired |
+| `data-review-action="reserve"` | Mirror an equivalent local review action in the other pane. Use distinct stable values. Leave different or destructive operations unpaired |
 | `data-review-icon` | Keep a circular tool out of button shape adjustments |
 | `data-review-button` | Include an action link in button checks |
 
-Scrolling and unpaired interactions are independent. Reset restores the fictional state. Build separate cases for form states, menus and errors that must be matched exactly. Visual adjustments indicate intent. Implement the chosen pattern in the product's source, rebuild and recheck it.
+Scrolling and unpaired interactions are independent. Reset restores the starting review state. Build separate cases for form states, menus and errors that must be matched exactly. Visual adjustments indicate intent. Implement the chosen pattern in the product's source, rebuild and recheck it.
 
 ## Check before requesting approval
 

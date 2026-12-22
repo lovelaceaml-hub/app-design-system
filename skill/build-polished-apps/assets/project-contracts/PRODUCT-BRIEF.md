@@ -39,7 +39,7 @@ Use [the initial design profile](design/FIRST-DRAFT.md) for unspecified choices.
 - **Concept sentence:**
 - **Signature move:**
 - **Three anti-goals:**
-- **Realistic fictional content:**
+- **Authorized data source, audience and unavailable states:**
 - **References Anthony likes / dislikes and why:**
 - **Photography / illustration / icons / templates / motion that have a useful job:**
 - **Existing visual or behavioral decisions that must remain:**
