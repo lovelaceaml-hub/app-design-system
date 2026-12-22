@@ -18,6 +18,14 @@ Read this before the first wireframe, generated prototype or UI implementation. 
 - **Actions.** Keep the primary decision explicit. Pair related buttons at equal height and shape. Move variable names into the content. Use balanced grids or deliberate full-group stacking instead of stray final buttons. Put navigation in the heading or row. Compact familiar tools into named icons with keyboard focus and tooltips. Keep consequential labels visible. Separate destructive actions and preserve confirmation or undo.
 - **Comfort.** Make status and selection understandable without color. Support enlarged text, keyboard focus, reduced motion and transparency, and non-gesture alternatives. Keep important content clear of sticky controls, floating controls, keyboards and safe areas.
 
+## Compact layouts and foldables
+
+- Lead with the next task and the information needed to finish it. Prefer compact rows and short action labels. Remove filler, repeated headings, oversized tiles and nested cards. Compare visible rows, taps and scrolling before and after. Keep names, text and touch targets comfortable.
+- Show a common status once. Mark exceptions when the list is mixed. Keep a meaningful accessible description on each affected row. Leave important warnings and consequences beside the action.
+- Use one set of controls, pickers, spacing and navigation patterns across core screens. Keep approved campaign, event and other themed experiences distinct. Check their boundaries when changing shared styles.
+- On Duo and other foldables, put related tasks on both sides when open. Pair a list with details or a calendar with the selected day. Keep content and controls clear of the hinge. When an assistant uses one side, fit the current task into the other. For a continuous workspace, use the available width and keep actions within easy reach.
+- Start editing, open the keyboard, fold and reopen, then rotate. Preserve the draft, selection, scroll position, focus and Back behavior. Test closed, partly open and open in the native simulator when available. Check enlarged text, loading and error states at each affected width.
+
 ## First review and handoff
 
 Use the current direction for existing projects. For a small UI change, use the affected states and breakpoints from `design-pass`. For a new visual identity, show three distinct directions on phone and desktop using the same task. Within an established identity, compare two or three layouts when they offer meaningfully different ways to use the app. Put the recommended direction first. For a new interface or substantial redesign, show the decisive action and its result at phone and desktop sizes. Include loading, empty, error, success and recovery early enough to affect layout.

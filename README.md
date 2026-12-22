@@ -36,6 +36,8 @@ The completed starter-kit verification is recorded in [UI Quality Report](docs/U
 
 For a new repository, the agent can run `node skill/build-polished-apps/scripts/start-design.mjs /absolute/project/path`. The starter adds only missing files, including the initial profile, opt-in prototype CSS, six project contracts and an instruction pointer if needed. Existing project choices and records take priority. See [setup and portability](docs/SETUP-GUIDE.md#starting-another-project).
 
+Check the [compact layout and foldable guidance](skill/build-polished-apps/assets/first-draft/FIRST-DRAFT.md#compact-layouts-and-foldables) on the most crowded screen. Use consistent controls on core screens, preserve intentional themes and test an in-progress edit across open and closed layouts.
+
 ## Review layouts on a phone
 
 [Start a page review](skill/build-polished-apps/assets/page-review/README.md) using matched, self-contained fictional samples. The portable comparison includes per-page decisions, visual adjustment previews, a checklist and an optional private Firebase connection. Run the layout audit across narrow phones, tablets, desktop, dark mode and enlarged text. Continue to use the approved visual references for fidelity.
