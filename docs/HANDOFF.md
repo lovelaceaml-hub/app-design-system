@@ -28,7 +28,7 @@ The [review kit](../skill/build-polished-apps/assets/page-review/README.md) adds
 
 ## Current state
 
-The canonical shared skill lives at `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` and is the source for shared design guidance. Verify skill discovery on the target runtime. The repository is a local tool backed up to the `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
+The canonical shared skill lives at `~/Projects/app-design-system/skill/build-polished-apps` and is the source for shared design guidance. Verify skill discovery on the target runtime. The repository is a local tool backed up to the `lovelaceaml-hub/app-design-system` remote; it has no deployed website.
 
 On 2026-08-10 (commit `eaf1aa4`, "Rebuild the design workflow around frozen prototypes"), Section 7 of a Codex-run workflow plan rebuilt the workflow around this fixed planning sequence. That plan file is no longer on this Mac; the commit and this repository's tests hold what it decided.
 
@@ -52,7 +52,7 @@ Production completion requires the approved phone/desktop fidelity target, prima
 
 Start with focused tests and follow the current `AGENTS.md` for broader verification. `npm test` runs the full UI and system suites.
 
-Focused checks, from `/Users/anthony/Projects/app-design-system`:
+Focused checks, from `~/Projects/app-design-system`:
 
 ```text
 node --test tests/<area>.test.mjs   # only the area you changed
@@ -66,7 +66,7 @@ The design-contract tests enforce either two or three direction artifacts or a c
 
 ## Boundaries and next work
 
-- Keep `/Users/anthony/Projects/app-design-system/skill/build-polished-apps` canonical and preserve every linked copy as a symlink.
+- Keep `~/Projects/app-design-system/skill/build-polished-apps` canonical and preserve every linked copy as a symlink.
 - Keep credentials in Keychain or runtime wrappers. Review sensitive data only through the owning project's approved access controls and exclude it from committed fixtures.
 - The skills/plugins/connectors roster decision is still open. Redundant wrappers may be refined or archived only after Anthony approves.
 - Reviews: the 2026-11-03 end-to-end review is in [reviews/2026-11-03-review.md](reviews/2026-11-03-review.md).
