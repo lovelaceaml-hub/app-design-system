@@ -70,7 +70,7 @@ Anthony does not need to run them. Codex or Claude owns the setup and verificati
 The reviewed 21st.dev connector is installed once at:
 
 ```text
-/Users/anthony/.local/bin/21st
+~/.local/bin/21st
 ```
 
 Claude and Codex share its sign-in from `~/.config/21st`, so Anthony signs in once rather than configuring every project. The token stays local and must never be printed, copied into a prompt, committed, or stored in an app.
